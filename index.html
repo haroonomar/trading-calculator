@@ -115,19 +115,29 @@ table.mini td{padding:.5rem 0;border-top:1px solid var(--border)}
 .tfbar{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0}
 .tfbar button{border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:.3rem .7rem;font-weight:800;font-size:.85rem;min-height:2.25rem;direction:ltr}
 .tfbar button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-.chartwrap{position:relative;background:#0d1119;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.chartwrap{position:relative;background:#0d1119;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;overscroll-behavior:contain}
 .chartwrap.fs{position:fixed;inset:0;z-index:90;border-radius:0;border:0}
-.chartwrap canvas{display:block;width:100%;height:480px;touch-action:none;cursor:crosshair}
+.chartwrap canvas{display:block;width:100%;height:480px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:none}
+.chartwrap canvas:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
 .chartwrap.fs canvas{height:100dvh}
 @media(max-width:640px){.chartwrap canvas{height:420px}.chartwrap.fs canvas{height:100dvh}}
-.toolbar{position:absolute;top:.5rem;inset-inline-start:.5rem;z-index:5;display:flex;flex-direction:column;gap:.3rem;max-height:calc(100% - 1rem);overflow-y:auto;scrollbar-width:none}
+/* drawing toolbar physically left (TradingView-style) so the price axis on the
+   right stays free to drag for vertical scaling */
+.toolbar{position:absolute;top:.5rem;left:.5rem;z-index:5;display:flex;flex-direction:column;gap:.3rem;max-height:calc(100% - 1rem);overflow-y:auto;scrollbar-width:none}
 .toolbar::-webkit-scrollbar{display:none}
 .toolbar button{width:40px;height:40px;min-height:40px;border-radius:10px;border:1px solid var(--border);background:rgba(18,22,31,.92);display:flex;align-items:center;justify-content:center;color:var(--dim);padding:0;flex-shrink:0}
 .toolbar button.on{border-color:var(--accent);color:var(--accent);background:var(--surface2)}
-.chart-top{position:absolute;top:.5rem;inset-inline-end:.5rem;z-index:5;display:flex;gap:.35rem;align-items:center}
+.chart-top{position:absolute;top:.5rem;left:3.6rem;z-index:5;display:flex;gap:.35rem;align-items:center}
 .chart-top .tfselect{background:rgba(18,22,31,.92);border:1px solid var(--border);border-radius:10px;padding:.35rem .6rem;font-weight:800;min-height:40px;direction:ltr}
 .chart-top button{width:40px;height:40px;min-height:40px;border-radius:10px;border:1px solid var(--border);background:rgba(18,22,31,.92);color:var(--text);display:flex;align-items:center;justify-content:center;padding:0}
-.ohlc{position:absolute;top:3.4rem;inset-inline-end:.5rem;z-index:4;background:rgba(18,22,31,.85);border:1px solid var(--border);border-radius:10px;padding:.3rem .6rem;font-size:.75rem;direction:ltr;pointer-events:none;max-width:calc(100% - 4rem)}
+.ohlc{position:absolute;top:3.4rem;left:3.6rem;z-index:4;background:rgba(18,22,31,.85);border:1px solid var(--border);border-radius:10px;padding:.3rem .6rem;font-size:.75rem;direction:ltr;pointer-events:none;max-width:calc(100% - 8.5rem)}
+.zoombar{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:.3rem}
+.zoombar button{width:42px;height:42px;min-height:42px;border-radius:10px;border:1px solid var(--border);background:rgba(18,22,31,.92);color:var(--text);display:flex;align-items:center;justify-content:center;padding:0;font-size:1.25rem;font-weight:800;direction:ltr}
+.zoombar button:active{border-color:var(--accent);color:var(--accent)}
+.go-latest{position:absolute;bottom:5.1rem;left:50%;transform:translateX(-50%);z-index:6;border:1px solid var(--accent);background:rgba(18,22,31,.95);color:var(--accent);border-radius:999px;padding:.45rem 1rem;font-weight:900;font-size:.88rem;min-height:2.5rem;white-space:nowrap;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+.go-latest:active{transform:translateX(-50%) scale(.97)}
+.chartwrap.fs .zoombar{bottom:calc(2rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.chartwrap.fs .go-latest{bottom:calc(5.1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .editbar{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;background:var(--surface);border:1px solid var(--accent);border-radius:var(--radius);padding:.6rem;margin-top:.5rem}
 .editbar .sw{width:30px;height:30px;min-height:30px;border-radius:50%;border:2px solid transparent;padding:0}
 .editbar .sw.on{border-color:#fff}
@@ -280,13 +290,19 @@ footer a{color:var(--accent);font-weight:800}
 
   <div id="ownchart">
     <div class="chartwrap" id="chartwrap">
-      <canvas id="chartcv" aria-label="چارت کندلی رسم‌پذیر"></canvas>
+      <canvas id="chartcv" tabindex="0" aria-label="چارت کندلی رسم‌پذیر؛ با یک انگشت در هر جهت بکش، دو انگشت افقی برای زوم زمان و عمودی برای زوم قیمت"></canvas>
       <div class="toolbar" id="toolbar" role="group" aria-label="ابزارهای رسم"></div>
       <div class="chart-top">
         <select class="tfselect" id="tfselect" aria-label="تایم‌فریم چارت"></select>
         <button type="button" id="fsbtn" aria-label="تمام‌صفحه چارت"></button>
       </div>
       <div class="ohlc num" id="ohlc" hidden></div>
+      <button type="button" class="go-latest" id="go-latest" aria-label="رفتن به آخرین کندل" hidden>آخرین کندل ←</button>
+      <div class="zoombar" role="group" aria-label="زوم و بازنشانی نمای چارت">
+        <button type="button" id="zoom-out" aria-label="کوچک‌نمایی چارت" title="کوچک‌نمایی">−</button>
+        <button type="button" id="zoom-in" aria-label="بزرگ‌نمایی چارت" title="بزرگ‌نمایی">+</button>
+        <button type="button" id="zoom-reset" aria-label="بازنشانی نمای چارت" title="بازنشانی نما"></button>
+      </div>
     </div>
     <div id="textrow" hidden style="margin-top:.5rem">
       <div style="display:flex;gap:.5rem">
@@ -298,7 +314,8 @@ footer a{color:var(--accent);font-weight:800}
     <div id="editbar"></div>
     <div class="smcbar" id="smcbar" aria-label="تحلیل خودکار SMC"></div>
     <div id="drawlist"></div>
-    <p class="small dim">رسم‌ها (خط روند، خط افقی، ناحیه، اندازه‌گیری و متن) برای هر دارایی در مرورگر همین گوشی/کامپیوتر ذخیره می‌شوند و با بستن و باز کردن صفحه می‌مانند. روی رسم بزن تا انتخاب شود؛ می‌توانی جابه‌جایش کنی، سرهایش را بکشی، رنگ و ضخامتش را عوض کنی، قفل یا پنهانش کنی. برای جابه‌جایی چارت ابزار «دست» را انتخاب کن و بکش؛ با دو انگشت زوم کن.</p>
+    <p class="small dim"><b style="color:var(--text)">حرکت در چارت:</b> با ابزار «دست» (اولین ابزار سمت چپ) چارت را با یک انگشت در هر جهت بکش؛ با همان زوم به هر جای چارت می‌روی و مقیاس عوض نمی‌شود. دو انگشت را <b style="color:var(--text)">افقی</b> باز و بسته کن برای بزرگ و کوچک کردن کندل‌ها (زوم زمان) و <b style="color:var(--text)">عمودی</b> برای زوم قیمت. عددهای محور قیمت در سمت راست را بالا و پایین بکش تا مقیاس عمودی عوض شود و محور زمان در پایین را چپ و راست بکش برای مقیاس افقی. دکمه‌های + و − و بازنشانی پایین چارت‌اند و دوبار زدن روی چارت بزرگ‌نمایی و بازگشت است. وقتی از آخرین کندل دور شوی، دکمهٔ «آخرین کندل» می‌آید و قیمت لایو نمای تو را جابه‌جا نمی‌کند.</p>
+    <p class="small dim">رسم‌ها (خط روند، خط افقی، ناحیه، اندازه‌گیری و متن) برای هر دارایی در مرورگر همین گوشی/کامپیوتر ذخیره می‌شوند و با بستن و باز کردن صفحه می‌مانند. روی رسم بزن تا انتخاب شود؛ می‌توانی جابه‌جایش کنی، سرهایش را بکشی، رنگ و ضخامتش را عوض کنی، قفل یا پنهانش کنی. رسم‌ها به زمان و قیمت چسبیده‌اند و هنگام جابه‌جایی و زوم سر جایشان می‌مانند.</p>
   </div>
 
   <div id="tvchart" hidden>
@@ -1190,8 +1207,13 @@ var TFS=[["1m",60000,"1"],["5m",300000,"5"],["15m",900000,"15"],["30m",1800000,"
 function tfMs(tf){for(var i=0;i<TFS.length;i++)if(TFS[i][0]===tf)return TFS[i][1];return 3600000;}
 var DRAW_KEY="gh-trade-drawings-v1";
 var chart={mode:"own",symbol:"XBRUSD",tf:"1h",candles:[],source:"",loading:false,error:"",
-  view:{end:0,count:90},tool:"pan",magnet:true,drawings:load(DRAW_KEY,{}),selectedId:null,
+  /* view: end/count are floats (smooth pan/zoom). priceSpan/priceCenter null =
+     auto price scale; once the user pans or zooms they are materialised and the
+     scale stays exactly as set until reset. follow = glued to the live edge. */
+  view:{end:0,count:90,priceSpan:null,priceCenter:null,autoPrice:true,follow:true},
+  tool:"pan",magnet:true,drawings:load(DRAW_KEY,{}),selectedId:null,
   draft:null,drag:null,pointers:{},pinch:null,cross:null,undoStack:[],showList:false,
+  frozenScale:null,lastTap:null,inertia:null,
   smc:{bos:true,ob:true,fvg:true,liq:true},pendingText:null,tvLoaded:false,tvKey:""};
 if(!chart.drawings||typeof chart.drawings!=="object")chart.drawings={};
 function drawingsOf(){return chart.drawings[chart.symbol]||[];}
@@ -1216,9 +1238,11 @@ function renderToolbar(){
   }).join("");
   document.querySelectorAll("[data-tool]").forEach(function(b){b.addEventListener("click",function(){pickTool(b.getAttribute("data-tool"));});});
   $("fsbtn").innerHTML=toolIcon("M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5");
+  $("zoom-reset").innerHTML=toolIcon("M4 10a8 8 0 1 1 2 6M4 4v6h6");
 }
 var clearArm=false;
 function pickTool(tool){
+  cancelInertia();
   if(tool==="magnet"){chart.magnet=!chart.magnet;renderToolbar();return;}
   if(tool==="undo"){
     var prev=chart.undoStack.pop();
@@ -1321,7 +1345,8 @@ function loadCandles(){
     attempts[i]().then(function(res){
       if(sym!==chart.symbol||tf!==chart.tf)return;
       chart.candles=res.candles;chart.source=res.source;chart.candleSymbol=sym;chart.candleTf=tf;
-      chart.view.end=res.candles.length-1;chart.view.count=Math.min(90,res.candles.length);
+      chart.drag=null;chart.pinch=null;chart.draft=null;chart.frozenScale=null;chart.lastTap=null;
+      resetView(false);
       chart.loading=false;renderChartNote();resizeChart();
     }).catch(function(e){if(!/^no (Bitget|Gate|OKX)/.test(e.message))errors.push(e.message);next(i+1);});
   })(0);
@@ -1329,32 +1354,167 @@ function loadCandles(){
 function updateChartLiveCandle(){
   if(!chart.candles.length||chart.candleSymbol!==chart.symbol)return;
   var q=state.quotes[chart.symbol];if(!q||q.price==null||q.stale)return;
+  /* Inspecting history: freeze the price scale before the live candle can
+     rescale the view under the user. */
+  if(!chart.view.follow&&chart.view.priceSpan==null){
+    var r=visibleRange();
+    if(r.end>=chart.candles.length-1)materializePrice();
+  }
   var last=chart.candles[chart.candles.length-1],now=Date.now(),bucket=Math.floor(now/tfMs(chart.tf))*tfMs(chart.tf);
   if(bucket>last.t&&bucket-last.t<=tfMs(chart.tf)*2){
     chart.candles.push({t:bucket,o:last.c,h:q.price,l:q.price,c:q.price});
-    if(chart.view.end>=chart.candles.length-2)chart.view.end=chart.candles.length-1;
+    /* only a view glued to the live edge advances, keeping its exact offset */
+    if(chart.view.follow)chart.view.end+=1;
   }else{
     last.c=q.price;last.h=Math.max(last.h,q.price);last.l=Math.min(last.l,q.price);
   }
-  if(state.tab==="chart"&&chart.mode==="own")drawChart();
+  /* while a finger is down the gesture redraws; a live tick must not yank it */
+  if(state.tab==="chart"&&chart.mode==="own"&&!chart.drag&&!chart.pinch)drawChart();
 }
 /* ---- geometry ---- */
 var plot={w:0,h:0,axisW:66,timeH:24,min:0,max:1};
+function clampNum(v,a,b){return Math.max(a,Math.min(b,v));}
 function visibleRange(){
-  var n=chart.candles.length;
-  var end=Math.max(0,Math.min(n-1+Math.round(chart.view.count*0.15),chart.view.end));
-  var start=end-chart.view.count+1;
-  return{start:start,end:end};
+  var end=chart.view.end;
+  return{start:end-chart.view.count+1,end:end};
 }
-function computeScale(){
-  var r=visibleRange(),min=Infinity,max=-Infinity;
-  for(var i=Math.max(0,r.start);i<=Math.min(chart.candles.length-1,r.end);i++){
+function dataPriceRange(){
+  var min=Infinity,max=-Infinity;
+  chart.candles.forEach(function(c){min=Math.min(min,c.l);max=Math.max(max,c.h);});
+  if(!isFinite(min)){min=0;max=1;}
+  if(max<=min)max=min+Math.abs(min)*0.01+1;
+  return{min:min,max:max};
+}
+function autoPriceRange(r){
+  var min=Infinity,max=-Infinity;
+  for(var i=Math.max(0,Math.ceil(r.start));i<=Math.min(chart.candles.length-1,Math.floor(r.end));i++){
     min=Math.min(min,chart.candles[i].l);max=Math.max(max,chart.candles[i].h);
   }
-  if(!isFinite(min)){min=0;max=1;}
-  var pad=(max-min)*0.08||max*0.01||1;
-  plot.min=min-pad;plot.max=max+pad;
+  if(!isFinite(min)){var d=dataPriceRange();min=d.min;max=d.max;}
+  var pad=(max-min)*0.08||Math.abs(max)*0.01||1;
+  return{min:min-pad,max:max+pad};
+}
+function computeScale(){
+  var r=visibleRange(),v=chart.view;
+  if(v.priceSpan>0&&isFinite(v.priceCenter)){
+    plot.min=v.priceCenter-v.priceSpan/2;plot.max=v.priceCenter+v.priceSpan/2;
+  }else if(chart.frozenScale){
+    plot.min=chart.frozenScale.min;plot.max=chart.frozenScale.max;
+  }else{
+    var ar=autoPriceRange(r);plot.min=ar.min;plot.max=ar.max;
+  }
   return r;
+}
+/* Freeze the current (possibly auto) price scale into the view so pan/zoom
+   preserves it exactly instead of rescaling to whatever scrolls into view. */
+function materializePrice(){
+  var v=chart.view;
+  if(v.priceSpan>0&&isFinite(v.priceCenter))return;
+  computeScale();
+  v.priceSpan=plot.max-plot.min;
+  v.priceCenter=(plot.max+plot.min)/2;
+  v.autoPrice=false;
+}
+function spanLimits(){
+  var d=dataPriceRange(),range=d.max-d.min,a=assetOf(chart.symbol);
+  return{
+    min:Math.max(a.pipSize*4,range*0.001,Math.abs(d.max)*1e-6),
+    max:Math.max(range*6,range+Math.abs(d.max)*0.05)
+  };
+}
+function clampView(){
+  var v=chart.view,n=chart.candles.length;
+  if(!n)return;
+  v.count=clampNum(v.count,8,Math.max(400,Math.min(1200,n*1.25)));
+  /* generous overscroll both ways (future space for projections, empty space
+     before the first candle) without ever losing the data entirely */
+  v.end=clampNum(v.end,Math.min(n-1,v.count*0.2),n-1+v.count*0.8);
+  if(v.priceSpan>0&&isFinite(v.priceCenter)){
+    var lim=spanLimits(),d=dataPriceRange();
+    v.priceSpan=clampNum(v.priceSpan,lim.min,lim.max);
+    v.priceCenter=clampNum(v.priceCenter,d.min-v.priceSpan*0.9,d.max+v.priceSpan*0.9);
+  }
+}
+function liveMargin(){return Math.min(6,chart.view.count*0.07);}
+function refreshFollow(){
+  var n=chart.candles.length;
+  chart.view.follow=n>0&&chart.view.end>=n-1-2;
+}
+function resetView(draw){
+  cancelInertia();
+  var n=chart.candles.length,v=chart.view;
+  v.count=Math.min(90,n||90);
+  v.end=n?n-1+liveMargin():0;
+  v.priceSpan=null;v.priceCenter=null;v.autoPrice=true;v.follow=true;
+  chart.frozenScale=null;
+  if(draw!==false)drawChart();
+}
+function goLatest(){
+  var n=chart.candles.length;if(!n)return;
+  cancelInertia();
+  var v=chart.view;
+  v.end=n-1+liveMargin();v.follow=true;
+  /* keep the user's vertical zoom, just recentre it on the live price */
+  if(v.priceSpan>0)v.priceCenter=chart.candles[n-1].c;
+  clampView();drawChart();
+}
+function updateGoLatest(){
+  var btn=$("go-latest");if(!btn)return;
+  var n=chart.candles.length,show=false;
+  if(n){
+    var last=chart.candles[n-1];
+    show=chart.view.end<n-1-2.5||
+      (chart.view.priceSpan>0&&(last.c<plot.min||last.c>plot.max));
+  }
+  btn.hidden=!show;
+}
+/* Zoom by factors (>1 = in) anchored at a screen point. When glued to the
+   live edge and keepLiveEdge is set, the right-edge offset is preserved so
+   button/wheel zoom does not push the live candle off screen. */
+function zoomAt(factorX,factorY,cx,cy,keepLiveEdge){
+  var n=chart.candles.length;if(!n)return;
+  cancelInertia();
+  var r=computeScale(),pw=plot.w-plot.axisW,ph=plot.h-plot.timeH,v=chart.view;
+  var anchorIndex=indexOfX(cx,r),anchorPrice=priceOfY(cy);
+  var wasFollow=v.follow,endOffset=v.end-(n-1);
+  materializePrice();
+  v.count=v.count/factorX;
+  v.priceSpan=v.priceSpan/factorY;
+  clampView();
+  var spacing=pw/v.count;
+  v.end=anchorIndex+0.5-cx/spacing+v.count-1;
+  v.priceCenter=anchorPrice+v.priceSpan*(cy/ph-0.5);
+  if(keepLiveEdge&&wasFollow)v.end=n-1+endOffset;
+  clampView();
+  if(keepLiveEdge&&wasFollow)v.follow=true;else refreshFollow();
+  drawChart();
+}
+function cancelInertia(){
+  if(chart.inertia){cancelAnimationFrame(chart.inertia.raf);chart.inertia=null;}
+}
+function startInertia(vx,vy){
+  cancelInertia();
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  if(Math.hypot(vx,vy)<0.35)return;
+  var state={vx:clampNum(vx,-2.5,2.5),vy:clampNum(vy,-2.5,2.5),last:performance.now(),raf:0};
+  chart.inertia=state;
+  function frame(now){
+    if(chart.inertia!==state)return;
+    var dt=Math.min(50,now-state.last);state.last=now;
+    var v=chart.view,pw=plot.w-plot.axisW,ph=plot.h-plot.timeH;
+    var spacing=pw/v.count,beforeEnd=v.end,beforeCenter=v.priceCenter;
+    v.end-=state.vx*dt/spacing;
+    if(v.priceSpan>0&&isFinite(v.priceCenter))v.priceCenter+=state.vy*dt/ph*v.priceSpan;
+    clampView();
+    if(v.end===beforeEnd)state.vx=0;
+    if(v.priceCenter===beforeCenter)state.vy=0;
+    var decay=Math.pow(0.94,dt/16.7);
+    state.vx*=decay;state.vy*=decay;
+    refreshFollow();drawChart();
+    if(Math.hypot(state.vx,state.vy)>0.02)state.raf=requestAnimationFrame(frame);
+    else chart.inertia=null;
+  }
+  state.raf=requestAnimationFrame(frame);
 }
 function xOfIndex(i,r){var pw=plot.w-plot.axisW;return (i-r.start+0.5)*(pw/chart.view.count);}
 function indexOfX(x,r){var pw=plot.w-plot.axisW;return r.start+(x/(pw/chart.view.count))-0.5;}
@@ -1467,26 +1627,34 @@ function drawChart(){
   ctx.fillStyle="#0d1119";ctx.fillRect(0,0,plot.w,plot.h);
   var a=assetOf(chart.symbol);
   if(!chart.candles.length){
+    var gl=$("go-latest");if(gl)gl.hidden=true;
     ctx.fillStyle="#9aa3b5";ctx.font="700 15px Vazirmatn, Tahoma, sans-serif";ctx.textAlign="center";
     ctx.fillText(chart.loading?"در حال گرفتن کندل‌ها…":chart.error?"کندل‌ها نیامدند؛ تلاش دوباره را بزن":"کندلی نیست",plot.w/2,plot.h/2);
     return;
   }
   var r=computeScale(),pw=plot.w-plot.axisW,ph=plot.h-plot.timeH;
-  /* grid + price axis */
+  updateGoLatest();
+  /* clip candles/drawings to the plot area so panning past the edges never
+     paints over the axes */
+  ctx.save();ctx.beginPath();ctx.rect(0,0,pw,ph);ctx.clip();
+  /* grid + price axis (extra decimals when zoomed in vertically) */
+  var span=plot.max-plot.min,stepP=span/5;
+  var axisDec=a.decimals;
+  if(stepP>0&&stepP<1)axisDec=clampNum(Math.max(a.decimals,Math.ceil(-Math.log10(stepP))+1),a.decimals,8);
   ctx.font="11px Vazirmatn, Tahoma, sans-serif";
   for(var g=0;g<=5;g++){
-    var p=plot.min+(plot.max-plot.min)*g/5,y=yOfPrice(p);
+    var p=plot.min+span*g/5,y=yOfPrice(p);
     ctx.strokeStyle="rgba(35,42,58,.7)";ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(pw,y);ctx.stroke();
-    ctx.fillStyle="#9aa3b5";ctx.textAlign="left";ctx.fillText(fmt(p,a.decimals),pw+6,y+4);
   }
-  /* time axis */
-  ctx.textAlign="center";
-  var step=Math.max(1,Math.round(chart.view.count/5));
-  for(var i=Math.max(0,r.start);i<=Math.min(chart.candles.length-1,r.end);i+=step){
-    var cd=chart.candles[i],x=xOfIndex(i,r);
-    if(x<20||x>pw-20)continue;
-    var label=new Date(cd.t).toLocaleString("fa-IR",{timeZone:"Asia/Kabul",month:"short",day:"numeric",hour:tfMs(chart.tf)<86400000?"2-digit":undefined,minute:tfMs(chart.tf)<86400000?"2-digit":undefined});
-    ctx.fillStyle="#9aa3b5";ctx.fillText(label,x,plot.h-7);
+  /* time axis labels + faint vertical grid */
+  var iStart=Math.max(0,Math.ceil(r.start)),iEnd=Math.min(chart.candles.length-1,Math.floor(r.end));
+  var step=Math.max(1,Math.round(chart.view.count/6));
+  var firstLabel=Math.ceil(iStart/step)*step;
+  ctx.strokeStyle="rgba(35,42,58,.45)";
+  for(var i=firstLabel;i<=iEnd;i+=step){
+    var gx=xOfIndex(i,r);
+    if(gx<0||gx>pw)continue;
+    ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,ph);ctx.stroke();
   }
   /* SMC zones under candles */
   var smc=computeSMC();
@@ -1497,11 +1665,11 @@ function drawChart(){
     ctx.fillStyle=z.color+"0.13)";ctx.fillRect(x1,y1,x2-x1,Math.max(2,y2-y1));
     ctx.strokeStyle=z.color+"0.45)";ctx.strokeRect(x1,y1,x2-x1,Math.max(2,y2-y1));
     ctx.fillStyle=z.color+"0.95)";ctx.font="800 11px Vazirmatn, Tahoma, sans-serif";ctx.textAlign="center";
-    ctx.fillText(z.label,(x1+x2)/2,(y1+y2)/2+4);
+    ctx.fillText(z.label,clampNum((x1+x2)/2,24,Math.max(24,pw-24)),clampNum((y1+y2)/2+4,14,ph-4));
   });
   /* candles */
-  var spacing=pw/chart.view.count,bodyW=Math.max(1,Math.min(14,spacing*0.65));
-  for(var i2=Math.max(0,r.start);i2<=Math.min(chart.candles.length-1,r.end);i2++){
+  var spacing=pw/chart.view.count,bodyW=clampNum(spacing*0.65,1,36);
+  for(var i2=iStart;i2<=iEnd;i2++){
     var c=chart.candles[i2],x2=xOfIndex(i2,r),up=c.c>=c.o,col=up?"#16c784":"#ea3943";
     ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=1;
     ctx.beginPath();ctx.moveTo(x2,yOfPrice(c.h));ctx.lineTo(x2,yOfPrice(c.l));ctx.stroke();
@@ -1516,28 +1684,58 @@ function drawChart(){
     ctx.strokeStyle=l.color;ctx.lineWidth=1.2;ctx.setLineDash(l.kind==="liq"?[5,4]:[]);
     ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x2,y);ctx.stroke();ctx.setLineDash([]);
     ctx.fillStyle=l.color;ctx.font="800 11px Vazirmatn, Tahoma, sans-serif";ctx.textAlign="center";
-    ctx.fillText(l.label,(x1+x2)/2,y-5);
+    if(y>-6&&y<ph+14)ctx.fillText(l.label,clampNum((x1+x2)/2,30,Math.max(30,pw-30)),y-5);
   });
-  /* last price */
-  var last=chart.candles[chart.candles.length-1];
-  if(last){
-    var ly=yOfPrice(last.c);
-    if(ly>0&&ly<ph){
-      ctx.strokeStyle="rgba(214,177,94,.7)";ctx.setLineDash([4,4]);
-      ctx.beginPath();ctx.moveTo(0,ly);ctx.lineTo(pw,ly);ctx.stroke();ctx.setLineDash([]);
-      ctx.fillStyle="#d6b15e";ctx.fillRect(pw+2,ly-10,plot.axisW-4,20);
-      ctx.fillStyle="#1a1405";ctx.font="800 11px Vazirmatn, Tahoma, sans-serif";ctx.textAlign="center";
-      ctx.fillText(fmt(last.c,a.decimals),pw+plot.axisW/2,ly+4);
-    }
+  /* last price line */
+  var last=chart.candles[chart.candles.length-1],ly=last?yOfPrice(last.c):-1;
+  if(last&&ly>0&&ly<ph){
+    ctx.strokeStyle="rgba(214,177,94,.7)";ctx.setLineDash([4,4]);
+    ctx.beginPath();ctx.moveTo(0,ly);ctx.lineTo(pw,ly);ctx.stroke();ctx.setLineDash([]);
   }
-  /* user drawings */
+  /* user drawings (anchored to time+price, so they track pan/zoom exactly) */
   drawingsOf().forEach(function(d){if(!d.hidden)drawOne(ctx,d,r,d.id===chart.selectedId);});
   if(chart.draft)drawOne(ctx,chart.draft,r,true);
   /* crosshair */
-  if(chart.cross){
+  if(chart.cross&&chart.cross.x<=pw&&chart.cross.y<=ph){
     ctx.strokeStyle="rgba(154,163,181,.55)";ctx.setLineDash([4,4]);
     ctx.beginPath();ctx.moveTo(chart.cross.x,0);ctx.lineTo(chart.cross.x,ph);ctx.stroke();
     ctx.beginPath();ctx.moveTo(0,chart.cross.y);ctx.lineTo(pw,chart.cross.y);ctx.stroke();ctx.setLineDash([]);
+  }
+  ctx.restore();
+  /* axes: separators + labels (draggable scale zones) */
+  ctx.strokeStyle="rgba(35,42,58,.9)";
+  ctx.beginPath();ctx.moveTo(pw,0);ctx.lineTo(pw,plot.h);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(0,ph);ctx.lineTo(plot.w,ph);ctx.stroke();
+  ctx.font="11px Vazirmatn, Tahoma, sans-serif";ctx.textAlign="left";
+  for(var g2=0;g2<=5;g2++){
+    var p2=plot.min+span*g2/5,y2=yOfPrice(p2);
+    ctx.fillStyle="#9aa3b5";ctx.fillText(fmt(p2,axisDec),pw+6,y2+4);
+  }
+  ctx.textAlign="center";
+  for(var i3=firstLabel;i3<=iEnd;i3+=step){
+    var cd=chart.candles[i3],x3=xOfIndex(i3,r);
+    if(x3<26||x3>pw-26)continue;
+    var short=chart.view.count<=36&&tfMs(chart.tf)<86400000;
+    var label=new Date(cd.t).toLocaleString("fa-IR",{timeZone:"Asia/Kabul",
+      month:short?undefined:"short",day:short?undefined:"numeric",
+      hour:tfMs(chart.tf)<86400000?"2-digit":undefined,
+      minute:tfMs(chart.tf)<86400000?"2-digit":undefined});
+    ctx.fillStyle="#9aa3b5";ctx.fillText(label,x3,plot.h-7);
+  }
+  /* last price tag, clamped to the edge with the direction when off-scale */
+  if(last){
+    var tagY=clampNum(ly,11,ph-11);
+    ctx.fillStyle="#d6b15e";ctx.fillRect(pw+2,tagY-10,plot.axisW-4,20);
+    ctx.fillStyle="#1a1405";ctx.font="800 11px Vazirmatn, Tahoma, sans-serif";ctx.textAlign="center";
+    ctx.fillText((ly<0?"▲ ":ly>ph?"▼ ":"")+fmt(last.c,a.decimals),pw+plot.axisW/2,tagY+4);
+  }
+  /* crosshair price tag on the axis */
+  if(chart.cross&&chart.cross.x<=pw&&chart.cross.y<=ph){
+    var cy=clampNum(chart.cross.y,11,ph-11);
+    ctx.fillStyle="#1a1f2b";ctx.fillRect(pw+2,cy-10,plot.axisW-4,20);
+    ctx.strokeStyle="#232a3a";ctx.strokeRect(pw+2,cy-10,plot.axisW-4,20);
+    ctx.fillStyle="#f5f0e6";ctx.font="700 11px Vazirmatn, Tahoma, sans-serif";ctx.textAlign="center";
+    ctx.fillText(fmt(priceOfY(chart.cross.y),axisDec),pw+plot.axisW/2,cy+4);
   }
 }
 function drawOne(ctx,d,r,selected){
@@ -1696,27 +1894,90 @@ function updateOhlc(x,y,r){
 function bindChart(){
   var cv=$("chartcv");
   function pos(e){var rect=cv.getBoundingClientRect();return{x:e.clientX-rect.left,y:e.clientY-rect.top};}
+  function plotW(){return plot.w-plot.axisW;}
+  function plotH(){return plot.h-plot.timeH;}
+  function startPan(p){
+    materializePrice();
+    chart.drag={kind:"pan",startX:p.x,startY:p.y,end0:chart.view.end,
+      center0:chart.view.priceCenter,span0:chart.view.priceSpan,count0:chart.view.count,
+      lastX:p.x,lastY:p.y,lastT:performance.now(),vx:0,vy:0,moved:0,downT:performance.now()};
+  }
+  function revertDrag(){
+    var drag=chart.drag;
+    if(drag&&(drag.kind==="move"||drag.kind==="endpoint")){
+      var d=drawingsOf().filter(function(x){return x.id===drag.id;})[0];
+      if(d){d.p1=drag.orig.p1;d.p2=drag.orig.p2;}
+    }
+    if(drag&&drag.kind==="draw")chart.draft=null;
+  }
+  function startPinch(){
+    revertDrag();
+    var ids=Object.keys(chart.pointers),a=chart.pointers[ids[0]],b=chart.pointers[ids[1]];
+    var center={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+    var r=computeScale();
+    materializePrice();
+    chart.pinch={dx0:Math.abs(a.x-b.x),dy0:Math.abs(a.y-b.y),center0:center,
+      count0:chart.view.count,span0:chart.view.priceSpan,
+      anchorIndex:indexOfX(center.x,r),anchorPrice:priceOfY(center.y),
+      wasFollow:chart.view.follow,endOffset:chart.view.end-(chart.candles.length-1)};
+    chart.drag=null;chart.cross=null;$("ohlc").hidden=true;
+  }
+  function doubleTap(p){
+    var n=chart.candles.length,v=chart.view;
+    if(p.x>=plotW()){ /* price axis: back to auto scale */
+      v.priceSpan=null;v.priceCenter=null;v.autoPrice=true;drawChart();return;
+    }
+    if(p.y>=plotH()){ /* time axis: default density at the live edge */
+      v.count=Math.min(90,n||90);v.end=n-1+liveMargin();v.follow=true;clampView();drawChart();return;
+    }
+    if(v.count<=30)resetView();
+    else zoomAt(1.9,1.9,p.x,p.y,false);
+  }
+  cv.addEventListener("contextmenu",function(e){e.preventDefault();});
   cv.addEventListener("pointerdown",function(e){
-    cv.setPointerCapture(e.pointerId);
+    cancelInertia();
+    try{cv.setPointerCapture(e.pointerId);}catch(err){}
     var p=pos(e);chart.pointers[e.pointerId]=p;
     var ids=Object.keys(chart.pointers);
-    if(ids.length===2){
-      var a=chart.pointers[ids[0]],b=chart.pointers[ids[1]];
-      chart.pinch={dist:Math.hypot(a.x-b.x,a.y-b.y),count:chart.view.count,end:chart.view.end};
-      chart.drag=null;chart.draft=null;return;
+    if(ids.length===2){if(chart.candles.length)startPinch();return;}
+    if(ids.length>2||!chart.candles.length)return;
+    var r=computeScale(),pw=plotW(),ph=plotH(),onAxis=p.x>=pw||p.y>=ph;
+    chart.frozenScale={min:plot.min,max:plot.max};
+    /* double-tap: zoom in / reset (axes reset their own scale) */
+    if((chart.tool==="pan"||onAxis)&&chart.lastTap&&
+       performance.now()-chart.lastTap.t<380&&
+       Math.hypot(p.x-chart.lastTap.x,p.y-chart.lastTap.y)<46){
+      var hit0=(!onAxis&&chart.tool==="pan")?hitTest(p.x,p.y,r):null;
+      if(!hit0){
+        chart.lastTap=null;chart.frozenScale=null;
+        doubleTap(p);chart.drag={kind:"none",startX:p.x,startY:p.y,moved:0,downT:performance.now()};
+        return;
+      }
     }
-    if(!chart.candles.length)return;
-    var r=computeScale();
+    /* axis drags scale one axis only, whatever tool is selected */
+    if(p.x>=pw){
+      materializePrice();chart.cross=null;$("ohlc").hidden=true;
+      chart.drag={kind:"priceAxis",startX:p.x,startY:p.y,span0:chart.view.priceSpan,
+        anchorPrice:priceOfY(p.y),moved:0,downT:performance.now()};
+      cv.style.cursor="ns-resize";drawChart();return;
+    }
+    if(p.y>=ph){
+      materializePrice();chart.cross=null;$("ohlc").hidden=true;
+      chart.drag={kind:"timeAxis",startX:p.x,startY:p.y,count0:chart.view.count,
+        anchorIndex:indexOfX(p.x,r),wasFollow:chart.view.follow,
+        endOffset:chart.view.end-(chart.candles.length-1),moved:0,downT:performance.now()};
+      cv.style.cursor="ew-resize";drawChart();return;
+    }
     chart.cross=p;updateOhlc(p.x,p.y,r);
     if(chart.tool==="text"){
-      chart.pendingText=snapPoint(p.x,p.y,r);
+      chart.pendingText=snapPoint(p.x,p.y,r);chart.frozenScale=null;
       $("textrow").hidden=false;$("textlabel").value="";$("textlabel").focus();
       drawChart();return;
     }
     if(chart.tool!=="pan"){
       var s=snapPoint(p.x,p.y,r);
       chart.draft={id:Date.now(),type:chart.tool,p1:{t:s.t,price:s.price},p2:{t:s.t,price:s.price},color:"#d6b15e",width:2,dashed:false,label:""};
-      chart.drag={kind:"draw"};
+      chart.drag={kind:"draw",startX:p.x,startY:p.y,moved:0,downT:performance.now()};
       drawChart();return;
     }
     var hit=hitTest(p.x,p.y,r);
@@ -1725,77 +1986,173 @@ function bindChart(){
       if(!hit.d.locked){
         pushUndo();
         chart.drag={kind:hit.part==="body"?"move":"endpoint",part:hit.part,id:hit.d.id,startX:p.x,startY:p.y,
-          orig:JSON.parse(JSON.stringify(hit.d)),r:r};
+          orig:JSON.parse(JSON.stringify(hit.d)),r:r,moved:0,downT:performance.now()};
+      }else{
+        chart.drag={kind:"none",startX:p.x,startY:p.y,moved:0,downT:performance.now()};
       }
       drawChart();return;
     }
     chart.selectedId=null;renderEditBar();
-    chart.drag={kind:"pan",startX:p.x,end:chart.view.end};
+    startPan(p);cv.style.cursor="grabbing";
     drawChart();
   });
   cv.addEventListener("pointermove",function(e){
     var p=pos(e);
     if(chart.pointers[e.pointerId])chart.pointers[e.pointerId]=p;
-    var ids=Object.keys(chart.pointers);
+    var ids=Object.keys(chart.pointers),pw=plotW(),ph=plotH(),v=chart.view;
     if(chart.pinch&&ids.length===2){
+      /* horizontal pinch = time scale, vertical pinch = price scale,
+         centre movement pans; the two axes never interfere */
       var a=chart.pointers[ids[0]],b=chart.pointers[ids[1]];
-      var dist=Math.hypot(a.x-b.x,a.y-b.y);
-      if(dist>0){
-        chart.view.count=Math.max(15,Math.min(400,Math.round(chart.pinch.count*chart.pinch.dist/dist)));
+      var dx=Math.abs(a.x-b.x),dy=Math.abs(a.y-b.y);
+      var center={x:(a.x+b.x)/2,y:(a.y+b.y)/2},pinch=chart.pinch;
+      var fx=Math.max(dx,28)/Math.max(pinch.dx0,28);
+      var fy=Math.max(dy,28)/Math.max(pinch.dy0,28);
+      v.count=pinch.count0/fx;
+      v.priceSpan=pinch.span0/fy;
+      clampView();
+      var spacing=pw/v.count;
+      v.end=pinch.anchorIndex+0.5-center.x/spacing+v.count-1;
+      v.priceCenter=pinch.anchorPrice+v.priceSpan*(center.y/ph-0.5);
+      var keepLive=pinch.wasFollow&&Math.abs(center.x-pinch.center0.x)<48;
+      if(keepLive)v.end=chart.candles.length-1+pinch.endOffset;
+      clampView();
+      if(keepLive)v.follow=true;else refreshFollow();
+      drawChart();return;
+    }
+    if(!chart.candles.length)return;
+    if(!chart.drag){
+      if(e.pointerType==="mouse"){
+        var r0=computeScale();
+        if(p.x<pw&&p.y<ph){chart.cross=p;updateOhlc(p.x,p.y,r0);}
+        else{chart.cross=null;$("ohlc").hidden=true;}
+        cv.style.cursor=p.x>=pw?"ns-resize":p.y>=ph?"ew-resize":chart.tool==="pan"?"grab":"crosshair";
         drawChart();
       }
       return;
     }
-    if(!chart.candles.length)return;
-    var r=computeScale();
-    chart.cross=p;updateOhlc(p.x,p.y,r);
-    if(!chart.drag){drawChart();return;}
     var drag=chart.drag;
+    if(drag.startX!=null)drag.moved=Math.max(drag.moved||0,Math.hypot(p.x-drag.startX,p.y-drag.startY));
+    var r=computeScale();
     if(drag.kind==="pan"){
-      var pw=plot.w-plot.axisW,spacing=pw/chart.view.count;
-      chart.view.end=drag.end-Math.round((p.x-drag.startX)/spacing);
-      var maxEnd=chart.candles.length-1+Math.round(chart.view.count*0.15);
-      chart.view.end=Math.max(Math.min(chart.view.count,chart.candles.length)-1,Math.min(maxEnd,chart.view.end));
+      /* free pan both ways at exactly the current zoom */
+      var spacing2=pw/drag.count0;
+      v.end=drag.end0-(p.x-drag.startX)/spacing2;
+      v.priceCenter=drag.center0+(p.y-drag.startY)/ph*drag.span0;
+      clampView();refreshFollow();
+      var now=performance.now(),dt=now-drag.lastT;
+      if(dt>=8){
+        drag.vx=clampNum(drag.vx*0.7+((p.x-drag.lastX)/dt)*0.3,-3,3);
+        drag.vy=clampNum(drag.vy*0.7+((p.y-drag.lastY)/dt)*0.3,-3,3);
+        drag.lastX=p.x;drag.lastY=p.y;drag.lastT=now;
+      }
+      if(drag.moved>4){chart.cross=null;$("ohlc").hidden=true;}
+      else{chart.cross=p;updateOhlc(p.x,p.y,visibleRange());}
+    }else if(drag.kind==="priceAxis"){
+      v.priceSpan=drag.span0*Math.exp(-(p.y-drag.startY)/140);
+      clampView();
+      v.priceCenter=drag.anchorPrice+v.priceSpan*(drag.startY/ph-0.5);
+      clampView();
+    }else if(drag.kind==="timeAxis"){
+      v.count=drag.count0*Math.exp(-(p.x-drag.startX)/160);
+      clampView();
+      var spacing3=pw/v.count;
+      v.end=drag.anchorIndex+0.5-drag.startX/spacing3+v.count-1;
+      if(drag.wasFollow)v.end=chart.candles.length-1+drag.endOffset;
+      clampView();
+      if(drag.wasFollow)v.follow=true;else refreshFollow();
     }else if(drag.kind==="draw"&&chart.draft){
+      chart.cross=p;updateOhlc(p.x,p.y,r);
       var s=snapPoint(p.x,p.y,r);
       chart.draft.p2={t:s.t,price:s.price};
       if(chart.draft.type==="hline")chart.draft.p1={t:s.t,price:s.price};
     }else if(drag.kind==="move"||drag.kind==="endpoint"){
+      chart.cross=p;updateOhlc(p.x,p.y,r);
       var d=drawingsOf().filter(function(x){return x.id===drag.id;})[0];
       if(d){
         if(drag.kind==="endpoint"){
           var s2=snapPoint(p.x,p.y,r);
           d[drag.part]={t:s2.t,price:s2.price};
         }else{
-          var dt=timeOfIndex(indexOfX(p.x,r))-timeOfIndex(indexOfX(drag.startX,r));
+          var dt2=timeOfIndex(indexOfX(p.x,r))-timeOfIndex(indexOfX(drag.startX,r));
           var dp=priceOfY(p.y)-priceOfY(drag.startY);
-          d.p1={t:drag.orig.p1.t+dt,price:drag.orig.p1.price+dp};
-          if(d.p2&&drag.orig.p2)d.p2={t:drag.orig.p2.t+dt,price:drag.orig.p2.price+dp};
+          d.p1={t:drag.orig.p1.t+dt2,price:drag.orig.p1.price+dp};
+          if(d.p2&&drag.orig.p2)d.p2={t:drag.orig.p2.t+dt2,price:drag.orig.p2.price+dp};
         }
       }
     }
     drawChart();
   });
-  function endPointer(e){
+  function endPointer(e,cancelled){
+    var wasPinch=!!chart.pinch;
     delete chart.pointers[e.pointerId];
-    if(Object.keys(chart.pointers).length<2)chart.pinch=null;
-    if(chart.drag&&chart.drag.kind==="draw"&&chart.draft){
-      var d=chart.draft,r=computeScale(),p1=pointXY(d.p1,r),p2=pointXY(d.p2,r);
-      var big=d.type==="hline"||Math.hypot(p2.x-p1.x,p2.y-p1.y)>8;
-      if(big){pushUndo();drawingsOf().push(d);chart.selectedId=d.id;saveDrawings();renderEditBar();renderDrawList();renderChartNote();}
+    var remaining=Object.keys(chart.pointers);
+    if(wasPinch&&remaining.length===1&&!cancelled){
+      /* one finger lifted mid-pinch: keep panning with the other, no jump */
+      chart.pinch=null;
+      startPan(chart.pointers[remaining[0]]);
+      drawChart();return;
+    }
+    if(remaining.length<2)chart.pinch=null;
+    var drag=chart.drag;
+    if(drag&&drag.kind==="draw"&&chart.draft){
+      if(!cancelled){
+        var d=chart.draft,r=computeScale(),p1=pointXY(d.p1,r),p2=pointXY(d.p2,r);
+        var big=d.type==="hline"||Math.hypot(p2.x-p1.x,p2.y-p1.y)>8;
+        if(big){pushUndo();drawingsOf().push(d);chart.selectedId=d.id;saveDrawings();renderEditBar();renderDrawList();renderChartNote();}
+      }
       chart.draft=null;
     }
-    if(chart.drag&&(chart.drag.kind==="move"||chart.drag.kind==="endpoint"))saveDrawings();
-    chart.drag=null;drawChart();
+    if(drag&&(drag.kind==="move"||drag.kind==="endpoint"))saveDrawings();
+    if(drag&&!cancelled&&(drag.kind==="pan"||drag.kind==="priceAxis"||drag.kind==="timeAxis")){
+      var quick=performance.now()-(drag.downT||0)<350;
+      if((drag.moved||0)<7&&quick)chart.lastTap={t:performance.now(),x:drag.startX,y:drag.startY};
+      else if(drag.kind==="pan"&&(drag.moved||0)>=7&&performance.now()-(drag.lastT||0)<90)
+        startInertia(drag.vx||0,drag.vy||0);
+    }
+    chart.drag=null;
+    if(!remaining.length)chart.frozenScale=null;
+    cv.style.cursor="";
+    drawChart();
   }
-  cv.addEventListener("pointerup",endPointer);
-  cv.addEventListener("pointercancel",endPointer);
-  cv.addEventListener("pointerleave",function(){chart.cross=null;$("ohlc").hidden=true;drawChart();});
+  cv.addEventListener("pointerup",function(e){endPointer(e,false);});
+  cv.addEventListener("pointercancel",function(e){endPointer(e,true);});
+  cv.addEventListener("pointerleave",function(e){
+    if(e.pointerType==="mouse"&&!chart.drag){chart.cross=null;$("ohlc").hidden=true;drawChart();}
+  });
   cv.addEventListener("wheel",function(e){
     e.preventDefault();
-    chart.view.count=Math.max(15,Math.min(400,Math.round(chart.view.count*(e.deltaY>0?1.15:0.87))));
-    drawChart();
+    if(!chart.candles.length)return;
+    var p=pos(e);
+    if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&!e.ctrlKey){
+      materializePrice();
+      chart.view.end+=e.deltaX/(plotW()/chart.view.count);
+      clampView();refreshFollow();drawChart();return;
+    }
+    var factor=Math.exp(clampNum(-e.deltaY,-240,240)*0.0016);
+    if(e.shiftKey||e.ctrlKey||e.metaKey)zoomAt(1,factor,p.x,p.y,false);
+    else zoomAt(factor,1,p.x,p.y,true);
   },{passive:false});
+  $("zoom-in").addEventListener("click",function(){zoomAt(1.4,1.4,plotW()/2,plotH()/2,true);});
+  $("zoom-out").addEventListener("click",function(){zoomAt(1/1.4,1/1.4,plotW()/2,plotH()/2,true);});
+  $("zoom-reset").addEventListener("click",function(){resetView();});
+  $("go-latest").addEventListener("click",function(){goLatest();});
+  cv.addEventListener("keydown",function(e){
+    if(!chart.candles.length)return;
+    var v=chart.view,handled=true;
+    if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+      materializePrice();v.end+=(e.key==="ArrowRight"?1:-1)*Math.max(1,v.count*0.1);
+      clampView();refreshFollow();drawChart();
+    }else if(e.key==="ArrowUp"||e.key==="ArrowDown"){
+      materializePrice();v.priceCenter+=(e.key==="ArrowUp"?1:-1)*v.priceSpan*0.1;
+      clampView();drawChart();
+    }else if(e.key==="+"||e.key==="=")zoomAt(1.3,1.3,plotW()/2,plotH()/2,true);
+    else if(e.key==="-"||e.key==="_")zoomAt(1/1.3,1/1.3,plotW()/2,plotH()/2,true);
+    else if(e.key==="0")resetView();
+    else if(e.key==="End")goLatest();
+    else handled=false;
+    if(handled)e.preventDefault();
+  });
   $("textok").addEventListener("click",function(){
     var label=$("textlabel").value.trim();
     if(label&&chart.pendingText){

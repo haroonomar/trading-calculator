@@ -1,0 +1,1906 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="ماشین‌حساب ترید: قیمت لایو، چارت تریدینگ‌ویو و چارت رسم‌پذیر، دفتر معامله و اخبار بازار">
+<link rel="icon" href="data:,">
+<title>ماشین‌حساب ترید</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0e14;--surface:#12161f;--surface2:#1a1f2b;--text:#f5f0e6;--dim:#9aa3b5;--border:#232a3a;--accent:#d6b15e;--on-accent:#1a1405;--green:#16c784;--red:#ea3943;--blue:#3b82f6;--radius:14px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Vazirmatn",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,summary{font:inherit;color:inherit}
+button{cursor:pointer;min-height:2.75rem;transition:transform .12s,background-color .15s,border-color .15s}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.45;cursor:default}
+input,select{min-height:2.75rem}
+.num{font-variant-numeric:tabular-nums;unicode-bidi:isolate}
+main{max-width:72rem;margin:0 auto;padding:1rem 1rem 7rem}
+@media(min-width:768px){main{padding-bottom:2rem}}
+h2.sec{font-size:1rem;font-weight:800;margin:1.5rem 0 .5rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem}
+.dim{color:var(--dim)} .small{font-size:.8rem;line-height:1.7} .gold{color:var(--accent)} .green{color:var(--green)} .red{color:var(--red)}
+/* nav */
+.topnav{display:none}
+@media(min-width:768px){.topnav{display:flex;gap:.25rem;position:sticky;top:0;z-index:40;background:var(--bg);padding:.25rem 0 .5rem}
+.topnav .bar{flex:1;display:flex;gap:.25rem;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:.25rem}
+.topnav button{flex:1;border:0;background:transparent;border-radius:999px;padding:.6rem .5rem;font-weight:800;font-size:.9rem;color:var(--dim);white-space:nowrap}
+.topnav button.on{background:var(--accent);color:var(--on-accent);box-shadow:0 0 18px rgba(214,177,94,.35)}}
+.botnav{position:fixed;inset-inline:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--border);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.botnav .grid{display:grid;grid-template-columns:repeat(5,1fr)}
+.botnav button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:.45rem 0 .3rem;font-size:11px;font-weight:800;color:var(--dim);min-height:56px}
+.botnav button.on{color:var(--accent)}
+.botnav .dot{height:4px;width:24px;border-radius:999px;background:transparent}
+.botnav button.on .dot{background:var(--accent)}
+@media(min-width:768px){.botnav{display:none}}
+/* status + ticker */
+.statusrow{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;margin-bottom:.75rem}
+.live-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green);margin-inline-end:6px;animation:pulse 1.6s infinite;vertical-align:middle}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(22,199,132,.5)}50%{opacity:.55;box-shadow:0 0 0 5px rgba(22,199,132,0)}}
+.pillbtn{flex-shrink:0;border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:.45rem 1rem;font-weight:700;font-size:.9rem}
+details.diag{margin:-.25rem 0 .75rem}
+details.diag summary{cursor:pointer;font-size:.8rem;font-weight:700;color:var(--dim);min-height:2rem}
+details.diag pre{white-space:pre-wrap;word-break:break-word;font-size:11px;line-height:1.6;color:var(--dim);direction:ltr;text-align:left;margin:.25rem 0}
+.ticker{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-bottom:.75rem}
+@media(min-width:768px){.ticker{display:flex;flex-wrap:wrap}}
+.ticker button{display:flex;align-items:center;gap:.4rem;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:.25rem .6rem .25rem .3rem;min-height:2.25rem;font-size:.75rem;font-weight:800;min-width:0}
+@media(max-width:767px){.ticker .chg{display:none}}
+.ticker .tname{flex:1;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ticker button.on{border-color:var(--accent);background:var(--surface2)}
+@keyframes flashUp{0%{color:var(--green)}100%{color:inherit}}
+@keyframes flashDown{0%{color:var(--red)}100%{color:inherit}}
+.flash-up{animation:flashUp .9s ease both}.flash-down{animation:flashDown .9s ease both}
+/* asset grid */
+.assets{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+@media(min-width:640px){.assets{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1024px){.assets{grid-template-columns:repeat(5,1fr)}}
+.asset{text-align:right;border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:.75rem;min-height:0}
+.asset.on{border-color:var(--accent);background:var(--surface2);box-shadow:0 0 16px rgba(214,177,94,.25)}
+.asset .top{display:flex;align-items:center;gap:.6rem}
+.asset .name{font-size:.88rem;font-weight:800;line-height:1.45}
+.asset .sym{font-size:.72rem;font-weight:700;color:var(--dim);direction:ltr;text-align:right}
+.asset .pricerow{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;margin-top:.35rem;flex-wrap:wrap}
+.asset .price{font-size:1.1rem;font-weight:800;direction:ltr}
+.badge{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;flex-shrink:0}
+/* forms */
+.field label{display:block;font-size:.88rem;font-weight:500;color:var(--dim);margin-bottom:.35rem}
+.field .wrap{position:relative}
+.field input,.field select,.txtinput{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:.65rem .75rem;font-weight:700;font-size:1.05rem;outline:none}
+.field input:focus,.field select:focus,.txtinput:focus{border-color:var(--accent)}
+.field input.big{font-size:1.5rem;padding:.85rem .75rem}
+.field .suffix{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);font-size:.85rem;color:var(--dim);pointer-events:none}
+.field .hint{font-size:.75rem;color:var(--dim);margin-top:.25rem;line-height:1.6}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+@media(max-width:380px){.grid2{grid-template-columns:1fr 1fr;gap:.5rem}}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.chips button{min-width:3.5rem;border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:.45rem .75rem;font-weight:800}
+.chips button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.dirgrid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:1rem}
+.dirgrid button{border-radius:var(--radius);padding:.75rem;font-size:1.05rem;font-weight:800;border:1px solid var(--border);background:var(--surface2);color:var(--dim)}
+.dirgrid button.buy-on{background:var(--green);border-color:var(--green);color:#fff}
+.dirgrid button.sell-on{background:var(--red);border-color:var(--red);color:#fff}
+.rows>div{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.65rem 0}
+.rows>div+div{border-top:1px solid var(--border)}
+.rows .lab{font-size:.88rem;color:var(--dim)}
+.rows .val{font-weight:800;direction:ltr;text-align:left}
+.rows .val.strong{font-size:1.2rem;font-weight:900}
+.hero{border:1px solid var(--accent);background:var(--surface);border-radius:var(--radius);padding:1rem}
+.hero .two{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;text-align:center}
+.hero .big{font-size:1.7rem;font-weight:900;color:var(--accent);direction:ltr;margin-top:.25rem}
+.primary{width:100%;background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius);padding:.8rem;font-weight:900;font-size:1rem}
+.ghost{border:1px solid var(--border);background:transparent;border-radius:var(--radius);padding:.7rem 1.1rem;font-weight:800}
+.ghost.gold-b{border-color:var(--accent);color:var(--accent)}
+.ghost.red-b{border-color:var(--red);color:var(--red)}
+.warn{border:1px solid var(--red);background:rgba(234,57,67,.08);border-radius:var(--radius);padding:1rem;font-weight:700;line-height:1.8;color:var(--red);margin-top:.75rem}
+details.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;margin-top:1.5rem}
+details.panel summary{cursor:pointer;font-weight:800;font-size:1rem;min-height:2.25rem}
+details.panel .body{margin-top:.75rem;font-size:.9rem;line-height:1.9}
+.specbox{background:var(--surface2);border-radius:10px;padding:.75rem;margin-top:.75rem;font-size:.9rem;line-height:1.9}
+table.mini{width:100%;border-collapse:collapse;font-size:.9rem}
+table.mini th{color:var(--dim);font-weight:500;padding:.4rem 0;text-align:right}
+table.mini td{padding:.5rem 0;border-top:1px solid var(--border)}
+.tabpage{display:none}.tabpage.on{display:block;animation:fadeIn .35s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* chart */
+.modebar{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.75rem}
+.modebar button{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:.7rem;font-weight:900}
+.modebar button.on{border-color:var(--accent);background:var(--surface2);color:var(--accent)}
+.tfbar{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0}
+.tfbar button{border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:.3rem .7rem;font-weight:800;font-size:.85rem;min-height:2.25rem;direction:ltr}
+.tfbar button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.chartwrap{position:relative;background:#0d1119;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.chartwrap.fs{position:fixed;inset:0;z-index:90;border-radius:0;border:0}
+.chartwrap canvas{display:block;width:100%;height:480px;touch-action:none;cursor:crosshair}
+.chartwrap.fs canvas{height:100dvh}
+@media(max-width:640px){.chartwrap canvas{height:420px}.chartwrap.fs canvas{height:100dvh}}
+.toolbar{position:absolute;top:.5rem;inset-inline-start:.5rem;z-index:5;display:flex;flex-direction:column;gap:.3rem;max-height:calc(100% - 1rem);overflow-y:auto;scrollbar-width:none}
+.toolbar::-webkit-scrollbar{display:none}
+.toolbar button{width:40px;height:40px;min-height:40px;border-radius:10px;border:1px solid var(--border);background:rgba(18,22,31,.92);display:flex;align-items:center;justify-content:center;color:var(--dim);padding:0;flex-shrink:0}
+.toolbar button.on{border-color:var(--accent);color:var(--accent);background:var(--surface2)}
+.chart-top{position:absolute;top:.5rem;inset-inline-end:.5rem;z-index:5;display:flex;gap:.35rem;align-items:center}
+.chart-top .tfselect{background:rgba(18,22,31,.92);border:1px solid var(--border);border-radius:10px;padding:.35rem .6rem;font-weight:800;min-height:40px;direction:ltr}
+.chart-top button{width:40px;height:40px;min-height:40px;border-radius:10px;border:1px solid var(--border);background:rgba(18,22,31,.92);color:var(--text);display:flex;align-items:center;justify-content:center;padding:0}
+.ohlc{position:absolute;top:3.4rem;inset-inline-end:.5rem;z-index:4;background:rgba(18,22,31,.85);border:1px solid var(--border);border-radius:10px;padding:.3rem .6rem;font-size:.75rem;direction:ltr;pointer-events:none;max-width:calc(100% - 4rem)}
+.editbar{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;background:var(--surface);border:1px solid var(--accent);border-radius:var(--radius);padding:.6rem;margin-top:.5rem}
+.editbar .sw{width:30px;height:30px;min-height:30px;border-radius:50%;border:2px solid transparent;padding:0}
+.editbar .sw.on{border-color:#fff}
+.editbar button.small-b{border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:.3rem .7rem;font-weight:800;font-size:.82rem;min-height:2.25rem}
+.editbar button.small-b.on{border-color:var(--accent);color:var(--accent)}
+.editbar input[type=text]{flex:1;min-width:110px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.4rem .6rem;min-height:2.25rem}
+.smcbar{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-top:.5rem}
+.smcbar button{border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:.3rem .7rem;font-weight:800;font-size:.82rem;min-height:2.25rem;color:var(--dim)}
+.smcbar button.on{border-color:var(--blue);color:#93c5fd}
+#tvbox{height:560px;background:#0d1119;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+@media(max-width:640px){#tvbox{height:480px}}
+#tvbox iframe{width:100%;height:100%;border:0}
+/* journal / news */
+.trade{margin-top:.75rem}
+.trade .head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.pnl-big{text-align:center;font-size:2.1rem;font-weight:900;direction:ltr;margin:.4rem 0 0}
+.tpsl{border-radius:10px;padding:.5rem .75rem;font-size:.88rem;font-weight:700;line-height:1.8;margin-top:.4rem}
+.tpsl.tp{background:rgba(22,199,132,.09)} .tpsl.sl{background:rgba(234,57,67,.09)} .tpsl.none{background:var(--surface2);color:var(--dim);font-weight:500}
+.btnrow{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.btnrow button{flex:1;min-width:6.5rem}
+.linkbtn{background:none;border:0;color:var(--accent);font-weight:900;text-decoration:underline;min-height:2rem;padding:0 .2rem}
+.news-card{margin-top:.75rem}
+.news-card h3{margin:.5rem 0 .25rem;font-size:1rem;line-height:1.7;direction:ltr;text-align:left}
+.news-card .sum{font-size:.88rem;color:var(--dim);line-height:1.8;direction:ltr;text-align:left}
+.dirbadge{display:inline-flex;align-items:center;gap:.35rem;border-radius:999px;padding:.2rem .7rem;font-size:.85rem;font-weight:900;color:#fff}
+.probbar{display:flex;height:12px;border-radius:999px;overflow:hidden;direction:ltr;margin-top:.5rem}
+.filterbar{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0}
+.filterbar button{border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:.3rem .75rem;font-weight:800;font-size:.85rem;min-height:2.25rem;color:var(--dim)}
+.filterbar button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:130px;direction:ltr;margin-top:.75rem}
+.bars .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.bars .bar{width:100%;max-width:26px;border-radius:4px 4px 0 0}
+.bars .dlab{font-size:9px;color:var(--dim);margin-top:3px}
+footer{margin-top:2rem;border-top:1px solid var(--border);padding:1rem 0 .5rem;text-align:center}
+footer a{color:var(--accent);font-weight:800}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="بخش‌های برنامه"><div class="bar" id="topnav"></div></nav>
+
+<div class="statusrow">
+  <p class="small" id="livestatus" style="margin:0">در حال گرفتن قیمت‌های لایو…</p>
+  <button type="button" class="pillbtn" id="refreshbtn" aria-label="تازه‌سازی قیمت‌ها">تازه‌سازی</button>
+</div>
+<details class="diag" id="diagbox" hidden>
+  <summary>علت نیامدن قیمت لایو</summary>
+  <pre id="diagtext"></pre>
+</details>
+<div class="ticker" id="ticker" aria-label="نوار قیمت زنده دارایی‌ها"></div>
+
+<!-- ===== calculator ===== -->
+<section class="tabpage on" id="page-calc">
+  <h2 class="sec" style="margin-top:.25rem">۱) دارایی را انتخاب کن</h2>
+  <div class="assets" id="assetgrid"></div>
+  <p class="small dim">قیمت لایو، قیمت بازار جهانی است و مستقیم از مرورگر تو گرفته می‌شود؛ قیمت CFD در Gate ممکن است کمی فرق داشته باشد. اگر خواستی، قیمت دقیق Gate را خودت در کادر قیمت ورود بنویس.</p>
+
+  <h2 class="sec">۲) عددهای معامله را وارد کن</h2>
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem" id="selhead"></div>
+    <div style="display:flex;align-items:flex-end;gap:.5rem">
+      <div class="field" style="flex:1">
+        <label for="in-price" id="price-label">قیمت ورود</label>
+        <div class="wrap"><input id="in-price" class="big num" inputmode="decimal" dir="ltr" style="text-align:left"></div>
+        <p class="hint" id="price-hint"></p>
+      </div>
+      <button type="button" class="pillbtn gold-b ghost" id="backlive" hidden style="margin-bottom:1.4rem">قیمت لایو</button>
+    </div>
+    <div class="dirgrid" role="group" aria-label="جهت معامله">
+      <button type="button" id="dir-buy" aria-label="بای، خرید">بای (خرید)</button>
+      <button type="button" id="dir-sell" aria-label="سل، فروش">سل (فروش)</button>
+    </div>
+    <div class="grid2" style="margin-top:1rem">
+      <div class="field"><label for="in-capital">سرمایه حساب</label><div class="wrap"><input id="in-capital" class="num" inputmode="decimal" dir="ltr" style="text-align:left;padding-left:3.2rem" value="5"><span class="suffix">USD</span></div><p class="hint">کل پولی که در حساب TradFi داری؛ همه‌اش پشتوانهٔ معامله است.</p></div>
+      <div class="field"><label for="in-lot">حجم لات</label><div class="wrap"><input id="in-lot" class="num" inputmode="decimal" dir="ltr" style="text-align:left" value="0.01"></div><p class="hint">حجم معامله؛ برای شروع و سرمایهٔ کم ۰٫۰۱ بگذار.</p></div>
+    </div>
+    <div class="chips" id="lotchips" role="group" aria-label="لات سریع"></div>
+    <div class="field" style="margin-top:1rem"><label for="in-lev">لوریج (اهرم)</label><div class="wrap"><input id="in-lev" class="num" inputmode="decimal" dir="ltr" style="text-align:left;padding-left:2rem" value="20"><span class="suffix">x</span></div><p class="hint">فقط مارجین قفل‌شده را کم می‌کند؛ سود و زیان هر حرکت را عوض نمی‌کند.</p></div>
+    <div class="chips" id="levchips" role="group" aria-label="لوریج سریع"></div>
+  </div>
+
+  <h2 class="sec">۳) نتیجه</h2>
+  <div id="calcresult"></div>
+
+  <h2 class="sec">۴) حد سود و حد ضرر (اختیاری)</h2>
+  <div class="card">
+    <div class="grid2">
+      <div class="field"><label for="in-tp">فاصله حد سود TP</label><div class="wrap"><input id="in-tp" class="num" inputmode="decimal" dir="ltr" style="text-align:left"></div><p class="hint">به واحد قیمت، مثلاً ۰٫۶۰</p></div>
+      <div class="field"><label for="in-sl">فاصله حد ضرر SL</label><div class="wrap"><input id="in-sl" class="num" inputmode="decimal" dir="ltr" style="text-align:left"></div><p class="hint">به واحد قیمت، مثلاً ۰٫۳۰</p></div>
+      <div class="field"><label for="in-spread">اسپرد (اختیاری)</label><div class="wrap"><input id="in-spread" class="num" inputmode="decimal" dir="ltr" style="text-align:left"></div><p class="hint">در اپ Gate: صفحهٔ دارایی ← Info ← Spread؛ یا Ask منهای Bid</p></div>
+      <div class="field"><label for="in-fee">کارمزد باز+بستن (اختیاری)</label><div class="wrap"><input id="in-fee" class="num" inputmode="decimal" dir="ltr" style="text-align:left;padding-left:3.2rem"><span class="suffix">USD</span></div><p class="hint">خودکار از جدول کارمزد Gate حساب می‌شود؛ قابل ویرایش است</p></div>
+    </div>
+    <div id="tpslresult"></div>
+  </div>
+
+  <details class="panel" id="specpanel">
+    <summary id="specsummary">تنظیمات قرارداد</summary>
+    <div class="body">
+      <div class="grid2">
+        <div class="field"><label for="in-contract" id="contract-label">اندازه قرارداد (هر ۱ لات)</label><div class="wrap"><input id="in-contract" class="num" inputmode="decimal" dir="ltr" style="text-align:left"></div></div>
+        <div class="field"><label for="in-pip">اندازه هر پیپ</label><div class="wrap"><input id="in-pip" class="num" inputmode="decimal" dir="ltr" style="text-align:left"></div></div>
+      </div>
+      <div id="gatespec"></div>
+    </div>
+  </details>
+
+  <details class="panel">
+    <summary>راهنمای ساده: چطور عددها را تنظیم کنم؟</summary>
+    <div class="body">
+      <p><b>سرمایه:</b> کل پولی که در حساب TradFi داری، مثلاً ۵ دلار. همه‌اش پشتوانهٔ معامله است (کراس مارجین)؛ سود و زیان از همان کم و زیاد می‌شود.</p>
+      <p><b>قیمت ورود:</b> قیمت زنده خودکار می‌آید. اگر در Gate قیمت دیگری دیدی، دستی واردش کن. خرید (Buy) با قیمت Ask و فروش (Sell) با قیمت Bid انجام می‌شود.</p>
+      <p><b>لات:</b> حجم معامله است. ۰٫۰۱ کوچک‌ترین حجم و برای شروع بهترین است. لات دو برابر یعنی سود و زیان هم دو برابر.</p>
+      <p><b>اهرم (لوریج):</b> فقط پولی را که قفل می‌شود کم می‌کند، سود و زیان هر حرکت را عوض نمی‌کند. مثال: ارزش معامله ۹۱٫۵۲ دلار با اهرم ۲۰ یعنی ۴٫۵۸ دلار قفل می‌شود. اهرم بالا خطر لیکویید شدن را زیاد می‌کند.</p>
+      <p><b>جهت:</b> اگر فکر می‌کنی قیمت بالا می‌رود Buy و اگر پایین می‌رود Sell. <b>حد سود (TP)</b> جایی است که سودت را می‌گیری و <b>حد ضرر (SL)</b> جایی است که ضرر را متوقف می‌کنی؛ همیشه حد ضرر بگذار.</p>
+      <p><b>اسپرد و کارمزد از کجا پیدا می‌شود؟</b> اسپرد اختلاف قیمت خرید (Ask) و فروش (Bid) است؛ در اپ Gate روی دارایی بزن و در بخش <b>Info</b> عدد Spread را ببین، یا خودت Ask را منهای Bid کن. کارمزد جدول ثابت Gate دارد: فارکس و فلزات (طلا و نقره) هر لات ۶ دلار، نفت و شاخص‌ها هر لات ۳ دلار، برای هر طرف معامله. مثال: یورو/دلار با لات ۰٫۰۱ کارمزد هر طرفش ۰٫۰۶ دلار و رفت‌وبرگشتش ۰٫۱۲ دلار است.</p>
+      <div class="specbox">
+        <p style="margin:0"><b>مثال قدم‌به‌قدم (نفت برنت)</b></p>
+        <ol style="margin:.4rem 0;padding-inline-start:1.4rem">
+          <li>دارایی را انتخاب کن: نفت خام برنت.</li>
+          <li>سرمایه را بنویس: ۵ دلار.</li>
+          <li>لات را ۰٫۰۱ بگذار.</li>
+          <li>اهرم را طوری بگذار که مارجین از سرمایه کمتر شود؛ مثلاً ۲۰.</li>
+          <li>حد ضرر و حد سود را ببین.</li>
+          <li>اگر ضرر حد ضرر از ۱ تا ۲ درصد سرمایه بیشتر بود، معامله نکن یا لات را کم کن.</li>
+        </ol>
+        <p style="margin:0">با قیمت ۹۱٫۵۲ و لات ۰٫۰۱ و اهرم ۲۰: ارزش معامله ۹۱٫۵۲ دلار، مارجین قفل‌شده ۴٫۵۸ دلار، هر ۱ دلار حرکت نفت = ۱ دلار سود یا زیان. اگر قیمت نیم دلار برخلاف تو حرکت کند، ۰٫۵۰ دلار ضرر می‌کنی؛ یعنی ۱۰٪ حسابت.</p>
+      </div>
+      <p><b>مثال طلا:</b> با لات ۰٫۰۱، هر ۱ دلار حرکت طلا = ۱ دلار سود یا زیان.</p>
+      <p><b>مثال یورو/دلار:</b> با لات ۰٫۰۱، هر ۱ پیپ = ۰٫۱۰ دلار؛ حرکت ۵۰ پیپی = ۵ دلار.</p>
+      <p><b>مثال شاخص اس‌اندپی ۵۰۰:</b> با لات ۰٫۰۱، هر ۱ پوینت حرکت = ۰٫۱۰ دلار.</p>
+    </div>
+  </details>
+
+  <div class="card" style="margin-top:1.5rem;font-size:.9rem;line-height:1.9">
+    <p style="margin:0"><b>نکته مهم</b></p>
+    <p>لوریج سود و زیان را تعیین نمی‌کند؛ <b>حجم لات</b> تعیین می‌کند. لوریج بالاتر فقط مارجین کمتری قفل می‌کند. خطر وقتی شروع می‌شود که به‌خاطر لوریج بالا، لات را بزرگ کنی.</p>
+    <p class="dim" style="margin-bottom:0">این فقط یک ماشین‌حساب است، نه سیگنال خرید و فروش. معامله CFD با لوریج می‌تواند تمام سرمایه‌ات را از بین ببرد؛ با پولی معامله کن که از دست دادنش برایت قابل تحمل باشد و همیشه حد ضرر بگذار.</p>
+  </div>
+</section>
+
+<!-- ===== chart ===== -->
+<section class="tabpage" id="page-chart">
+  <div class="modebar" role="group" aria-label="نوع چارت">
+    <button type="button" id="mode-own" aria-label="چارت رسم‌پذیر خود سایت">چارت من (رسم و ذخیره)</button>
+    <button type="button" id="mode-tv" aria-label="چارت تریدینگ‌ویو">تریدینگ‌ویو</button>
+  </div>
+  <div class="filterbar" id="chartassets" aria-label="انتخاب دارایی چارت"></div>
+  <p class="small dim" id="chartnote" style="margin:.25rem 0 .5rem"></p>
+
+  <div id="ownchart">
+    <div class="chartwrap" id="chartwrap">
+      <canvas id="chartcv" aria-label="چارت کندلی رسم‌پذیر"></canvas>
+      <div class="toolbar" id="toolbar" role="group" aria-label="ابزارهای رسم"></div>
+      <div class="chart-top">
+        <select class="tfselect" id="tfselect" aria-label="تایم‌فریم چارت"></select>
+        <button type="button" id="fsbtn" aria-label="تمام‌صفحه چارت"></button>
+      </div>
+      <div class="ohlc num" id="ohlc" hidden></div>
+    </div>
+    <div id="textrow" hidden style="margin-top:.5rem">
+      <div style="display:flex;gap:.5rem">
+        <input type="text" class="txtinput" id="textlabel" placeholder="متن روی چارت را بنویس…" aria-label="متن برچسب چارت" style="flex:1">
+        <button type="button" class="ghost gold-b" id="textok">ثبت متن</button>
+        <button type="button" class="ghost" id="textcancel">لغو</button>
+      </div>
+    </div>
+    <div id="editbar"></div>
+    <div class="smcbar" id="smcbar" aria-label="تحلیل خودکار SMC"></div>
+    <div id="drawlist"></div>
+    <p class="small dim">رسم‌ها (خط روند، خط افقی، ناحیه، اندازه‌گیری و متن) برای هر دارایی در مرورگر همین گوشی/کامپیوتر ذخیره می‌شوند و با بستن و باز کردن صفحه می‌مانند. روی رسم بزن تا انتخاب شود؛ می‌توانی جابه‌جایش کنی، سرهایش را بکشی، رنگ و ضخامتش را عوض کنی، قفل یا پنهانش کنی. برای جابه‌جایی چارت ابزار «دست» را انتخاب کن و بکش؛ با دو انگشت زوم کن.</p>
+  </div>
+
+  <div id="tvchart" hidden>
+    <div class="tfbar" id="tvtf" aria-label="تایم‌فریم تریدینگ‌ویو"></div>
+    <div id="tvbox" aria-label="چارت تریدینگ‌ویو"></div>
+    <p class="small dim" id="tvstatus">چارت رسمی تریدینگ‌ویو؛ ابزار رسم خودش را دارد، ولی رسم‌های داخل تریدینگ‌ویو در این سایت ذخیره نمی‌شوند. برای رسمِ ذخیره‌شونده از «چارت من» استفاده کن. قیمت تریدینگ‌ویو ممکن است با Gate کمی فرق داشته باشد.</p>
+  </div>
+</section>
+
+<!-- ===== journal ===== -->
+<section class="tabpage" id="page-journal">
+  <h2 class="sec" style="margin-top:.25rem">معامله‌های من</h2>
+  <p class="small dim">این دفتر ثبت شخصی توست؛ به Gate.io وصل نیست و هیچ معامله‌ای اجرا نمی‌کند. معامله‌ها در <b>مرورگر همین گوشی/کامپیوتر</b> ذخیره می‌شوند؛ با بستن صفحه نمی‌روند، ولی اگر حافظهٔ مرورگر پاک شود یا با گوشی دیگری باز کنی، آنجا نیستند.</p>
+  <div id="journal"></div>
+</section>
+
+<!-- ===== monthly ===== -->
+<section class="tabpage" id="page-monthly">
+  <h2 class="sec" style="margin-top:.25rem">گزارش ماهانه</h2>
+  <p class="small dim">از معامله‌های بسته‌شدهٔ دفتر تو ساخته می‌شود (همان‌هایی که در مرورگرت ذخیره شده‌اند).</p>
+  <div id="monthly"></div>
+</section>
+
+<!-- ===== news ===== -->
+<section class="tabpage" id="page-news">
+  <h2 class="sec" style="margin-top:.25rem">اخبار بازار</h2>
+  <p class="small dim" id="newsstatus">خبرها مستقیم از مرورگر تو از CNBC، OilPrice.com و FXStreet گرفته می‌شوند. تیترها انگلیسی‌اند و تحلیل اثرشان به فارسی نوشته می‌شود؛ تحلیل‌ها برآورد خودکارند، نه سیگنال قطعی.</p>
+  <div class="filterbar" id="newsassets" aria-label="فیلتر دارایی خبر"></div>
+  <div class="filterbar" id="newsdirs" aria-label="فیلتر جهت اثر خبر"></div>
+  <div id="newslist"></div>
+  <details class="panel">
+    <summary>راهنمای اثر خبرها بر هر دارایی</summary>
+    <div class="body">
+      <p><b>نفت برنت و WTI:</b> تصمیم اوپک، موجودی نفت آمریکا (EIA، معمولاً چهارشنبه)، جنگ و تنش در خاورمیانه، تقاضای چین و قدرت دلار.</p>
+      <p><b>طلا و نقره:</b> نرخ بهره آمریکا، تورم (CPI)، قدرت دلار، جنگ و بحران (دارایی امن). نرخ بهره پایین‌تر و دلار ضعیف‌تر معمولاً به نفع طلاست.</p>
+      <p><b>یورو/دلار و پوند/دلار:</b> نرخ بهره اروپا (ECB) و انگلیس (BoE) در برابر آمریکا، تورم و رشد اقتصادی دو طرف.</p>
+      <p><b>دلار/ین:</b> نرخ بهره ژاپن (BoJ) در برابر آمریکا؛ نرخ بهره بالاتر ژاپن ین را قوی و این جفت را پایین می‌آورد.</p>
+      <p><b>داوجونز، نزدک و اس‌اندپی:</b> نرخ بهره و تورم آمریکا، گزارش اشتغال (NFP)، سود شرکت‌ها و ترس از رکود.</p>
+      <p><b>سه خبر مهم آمریکا:</b> تصمیم نرخ بهره فدرال رزرو، تورم CPI و اشتغال NFP (معمولاً جمعهٔ اول ماه). در لحظهٔ انتشار این‌ها قیمت‌ها خیلی سریع و پرنوسان حرکت می‌کنند؛ برای تازه‌کار بهتر است در آن لحظه معامله باز نکند یا حجم خیلی کم بگذارد.</p>
+      <p><b>سناریوها:</b> تورم/اشتغال قوی‌تر از انتظار ← دلار معمولاً قوی‌تر، طلا و شاخص‌ها زیر فشار. تورم/اشتغال ضعیف‌تر ← دلار ضعیف‌تر، طلا معمولاً بالا، ولی نگرانی رکود می‌تواند شاخص‌ها را پایین بکشد. کاهش تولید اوپک یا کاهش موجودی نفت ← نفت معمولاً بالا؛ برعکسش نفت را پایین می‌آورد.</p>
+    </div>
+  </details>
+</section>
+
+<footer>
+  <p style="margin:0;font-size:.92rem">ساخته‌شده توسط <b class="gold">هارون عمر</b> · <a href="https://haroonomar.github.io/" target="_blank" rel="noreferrer" dir="ltr">haroonomar.github.io</a></p>
+  <p class="small dim" style="margin:.35rem 0 0">قیمت‌ها و خبرها از منابع عمومی گرفته می‌شوند؛ تحلیل‌ها برآوردی‌اند و سیگنال قطعی خرید/فروش نیستند.</p>
+</footer>
+</main>
+<nav class="botnav" aria-label="ناوبری اصلی"><div class="grid" id="botnav"></div></nav>
+<script>
+"use strict";
+
+/* ================= data ================= */
+var ASSETS=[
+{symbol:"XBRUSD",nameFa:"نفت خام برنت",color:"#2563eb",unitFa:"بشکه",contractSize:100,pipSize:0.01,decimals:2,commission:3,bitget:"BZUSDT",gate:"BZ_USDT",tv:"TVC:UKOIL",gateSpec:{minLot:0.01,maxLot:5,maxLeverage:500,tickSize:0.01,spreadPoints:6,spreadPrice:0.06,swapLong:5.95,swapShort:-10.13,tripleSwap:"جمعه",stopOut:"50%"}},
+{symbol:"XTIUSD",nameFa:"نفت خام آمریکا (WTI)",color:"#b45309",unitFa:"بشکه",contractSize:100,pipSize:0.01,decimals:2,commission:3,bitget:"CLUSDT",gate:"CL_USDT",okx:"CL-USDT-SWAP",tv:"TVC:USOIL",gateSpec:{minLot:0.01,maxLot:5,maxLeverage:500,tickSize:0.01,verifyInApp:true}},
+{symbol:"XAUUSD",nameFa:"طلا",color:"#a16207",unitFa:"اونس",contractSize:100,pipSize:0.01,decimals:2,commission:6,bitget:"XAUUSDT",gate:"XAU_USDT",okx:"XAU-USDT-SWAP",tv:"OANDA:XAUUSD",gateSpec:{minLot:0.01,maxLot:3,maxLeverage:1000,tickSize:0.01,spreadPoints:10,spreadPrice:0.10,swapLong:-61.33,swapShort:26.36,stopOut:"50%"}},
+{symbol:"XAGUSD",nameFa:"نقره",color:"#64748b",unitFa:"اونس",contractSize:5000,pipSize:0.001,decimals:3,commission:6,bitget:"XAGUSDT",gate:"XAG_USDT",okx:"XAG-USDT-SWAP",tv:"OANDA:XAGUSD",gateSpec:{minLot:0.01,maxLot:5,maxLeverage:100,tickSize:0.001,spreadPoints:28,spreadPrice:0.028,swapLong:-7.25,swapShort:2.84,tripleSwap:"چهارشنبه",stopOut:"50%"}},
+{symbol:"EURUSD",nameFa:"یورو / دلار آمریکا",color:"#1d4ed8",unitFa:"یورو",contractSize:100000,pipSize:0.0001,decimals:5,commission:6,forex:true,bitget:"EURUSDUSDT",gate:"EURUSD_USDT",tv:"FX:EURUSD",gateSpec:{minLot:0.01,maxLot:5,maxLeverage:500,tickSize:0.00001,verifyInApp:true}},
+{symbol:"GBPUSD",nameFa:"پوند انگلیس / دلار آمریکا",color:"#6d28d9",unitFa:"پوند",contractSize:100000,pipSize:0.0001,decimals:5,commission:6,forex:true,bitget:"GBPUSDUSDT",gate:"GBPUSD_USDT",tv:"FX:GBPUSD",gateSpec:{minLot:0.01,maxLot:5,maxLeverage:500,tickSize:0.00001,verifyInApp:true}},
+{symbol:"USDJPY",nameFa:"دلار آمریکا / ین ژاپن",color:"#be123c",unitFa:"دلار",contractSize:100000,pipSize:0.01,decimals:3,commission:6,forex:true,quoteJpy:true,bitget:"USDJPYUSDT",tv:"FX:USDJPY",gateSpec:{minLot:0.01,maxLot:5,maxLeverage:500,tickSize:0.001,spreadPoints:3,spreadPrice:0.003,swapLong:7.87,swapShort:-18.16,tripleSwap:"چهارشنبه",stopOut:"50%"}},
+{symbol:"US30",nameFa:"شاخص داوجونز آمریکا",color:"#0f766e",unitFa:"واحد شاخص",contractSize:10,pipSize:1,decimals:2,commission:3,gate:"US30_USDT",tv:"CAPITALCOM:US30",gateSpec:{minLot:0.01,maxLot:5,maxLeverage:500,tickSize:0.01,verifyInApp:true}},
+{symbol:"NAS100",nameFa:"شاخص نزدک ۱۰۰",color:"#0369a1",unitFa:"واحد شاخص",contractSize:10,pipSize:1,decimals:2,commission:3,bitget:"NDX100USDT",gate:"NAS100_USDT",tv:"CAPITALCOM:US100",gateSpec:{minLot:0.01,maxLot:5,maxLeverage:500,tickSize:0.01,verifyInApp:true}},
+{symbol:"US500",nameFa:"شاخص اس‌اندپی ۵۰۰",color:"#15803d",unitFa:"واحد شاخص",contractSize:10,pipSize:1,decimals:2,commission:3,bitget:"SP500USDT",gate:"SPX500_USDT",okx:"US500-USDT-SWAP",tv:"CAPITALCOM:US500",gateSpec:{minLot:0.01,maxLot:5,maxLeverage:500,tickSize:0.01,spreadPoints:40,spreadPrice:0.40,swapLong:-127.38,swapShort:43.49,tripleSwap:"جمعه",stopOut:"50%"}}
+];
+var LEVERAGES=[5,10,20,50,100,200,500],LOTS=[0.01,0.02,0.05,0.1,0.5,1];
+/* Dated real snapshot (Bitget/Gate, 2026-12-23 16:41 UTC). Final fallback only, always labeled stale. */
+var SNAPSHOT_AT="2026-12-23T16:41:00.000Z";
+var SNAPSHOT={XBRUSD:[88.67,-3.00],XTIUSD:[81.50,-3.69],XAUUSD:[3593.34,-0.20],XAGUSD:[41.37,-0.05],EURUSD:[1.06900,-0.17],GBPUSD:[1.27530,-0.26],USDJPY:[161.910,0.18],US30:[49948.62,0.29],NAS100:[27715.00,0.97],US500:[7337.10,0.51]};
+
+function assetOf(s){for(var i=0;i<ASSETS.length;i++)if(ASSETS[i].symbol===s)return ASSETS[i];return ASSETS[0];}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function parseNum(s){if(typeof s==="number")return s;var en=String(s||"").replace(/[۰-۹]/g,function(d){return String("۰۱۲۳۴۵۶۷۸۹".indexOf(d));}).replace(/[٠-٩]/g,function(d){return String("٠١٢٣٤٥٦٧٨٩".indexOf(d));}).replace(/[,٬\s]/g,"").replace("٫",".");var n=Number(en);return isFinite(n)?n:NaN;}
+function fmt(n,d){if(!isFinite(n))return"—";if(d==null)d=2;return n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fmtUsd(n){if(!isFinite(n))return"—";var a=Math.abs(n),d=a>0&&a<0.01?4:a<1?3:2;return"$"+fmt(n,d);}
+function fmtSignedUsd(n){if(!isFinite(n))return"—";return(n>0?"+":n<0?"−":"")+fmtUsd(Math.abs(n));}
+function fmtPrice(n,d){return n==null||!isFinite(n)?"—":fmt(n,d);}
+function faNum(n){return Number(n).toLocaleString("fa-IR");}
+function kabulTime(iso,sec){try{return new Date(iso).toLocaleTimeString("fa-IR",{timeZone:"Asia/Kabul",hour:"2-digit",minute:"2-digit",second:sec?"2-digit":undefined});}catch(e){return"";}}
+function kabulDateTime(iso){try{return new Date(iso).toLocaleString("fa-IR",{timeZone:"Asia/Kabul",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});}catch(e){return"";}}
+function store(key,val){try{localStorage.setItem(key,JSON.stringify(val));}catch(e){}}
+function load(key,fallback){try{var r=localStorage.getItem(key);return r?JSON.parse(r):fallback;}catch(e){return fallback;}}
+
+function iconSVG(symbol,size){
+  var a=assetOf(symbol),inner="";
+  if(symbol==="XBRUSD"||symbol==="XTIUSD"){
+    inner='<path d="M7 4h10l1 3v10l-1 3H7l-1-3V7l1-3Z" fill="#0f172a" stroke="#fff" stroke-width="1.2"/><path d="M6.2 9h11.6M6.2 15h11.6" stroke="#fff" stroke-width="1.2"/><path d="M12 10.2c1.1 1.4 1.7 2.3 1.7 3.1a1.7 1.7 0 1 1-3.4 0c0-.8.6-1.7 1.7-3.1Z" fill="'+(symbol==="XBRUSD"?"#fbbf24":"#fb923c")+'"/>';
+  }else if(symbol==="XAUUSD"||symbol==="XAGUSD"){
+    var fill=symbol==="XAUUSD"?"#facc15":"#e2e8f0",line=symbol==="XAUUSD"?"#a16207":"#94a3b8";
+    inner='<path d="M8 8h8l2.5 8h-13L8 8Z" fill="'+fill+'" stroke="#fff"/><path d="M8 8l1.5 8M16 8l-1.5 8" stroke="'+line+'"/><path d="M10.5 5.5h3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>';
+  }else if(symbol==="EURUSD"||symbol==="GBPUSD"||symbol==="USDJPY"){
+    var pair=symbol==="EURUSD"?["€","$"]:symbol==="GBPUSD"?["£","$"]:["$","¥"];
+    inner='<circle cx="9" cy="10" r="5.2" fill="#fff"/><circle cx="15.5" cy="14.5" r="5.2" fill="#0f172a" stroke="#fff" stroke-width="1.1"/><text x="9" y="13" text-anchor="middle" font-size="7.5" font-weight="800" fill="#0f172a">'+pair[0]+'</text><text x="15.5" y="17.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff">'+pair[1]+'</text>';
+  }else if(symbol==="US30"){
+    inner='<path d="M5 20V10M9.7 20V6M14.3 20v-8M19 20V4" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>';
+  }else if(symbol==="NAS100"){
+    inner='<path d="M4 17l5-5 3.5 3L19 7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 6.5H19V11" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
+  }else{
+    inner='<path d="M4 16l4.5-6 4 3.5L17 8l3 2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.5" cy="10" r="1.8" fill="#fff"/><circle cx="12.5" cy="13.5" r="1.8" fill="#fff"/><circle cx="17" cy="8" r="1.8" fill="#fff"/>';
+  }
+  return '<span class="badge" aria-hidden="true" style="width:'+size+'px;height:'+size+'px;background:'+a.color+'"><svg width="'+Math.round(size*0.78)+'" height="'+Math.round(size*0.78)+'" viewBox="0 0 24 24">'+inner+'</svg></span>';
+}
+
+/* ================= state ================= */
+var state={tab:"calc",symbol:"XBRUSD",direction:"buy",priceManual:false,feeManual:false,spreadManual:false,specs:{},quotes:{},prevPrices:{},fetchedAt:null,diagnostics:[],fetching:false};
+ASSETS.forEach(function(a){state.quotes[a.symbol]={symbol:a.symbol,price:SNAPSHOT[a.symbol][0],changePercent:SNAPSHOT[a.symbol][1],marketTime:SNAPSHOT_AT,stale:true,source:"snapshot"};});
+
+var TABS=[
+{id:"calc",label:"ماشین‌حساب",icon:"M5 3h14v18H5zM8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"},
+{id:"chart",label:"نمودار",full:"نمودار زنده",icon:"M4 20V10M9.5 20V4M15 20v-9M20 20V7"},
+{id:"journal",label:"معامله‌ها",full:"معامله‌های من",icon:"M4 6h16v12H4zM4 10h16M8 15h4"},
+{id:"monthly",label:"گزارش",full:"گزارش ماهانه",icon:"M5 20V12M10 20V6M15 20v-7M20 20V9"},
+{id:"news",label:"اخبار",full:"اخبار بازار",icon:"M4 5h13v14H4zM17 9h3v10h-3M7 9h7M7 13h7M7 17h5"}];
+function renderNav(){
+  $("topnav").innerHTML=TABS.map(function(t){return '<button type="button" data-tab="'+t.id+'" aria-label="رفتن به '+(t.full||t.label)+'" aria-pressed="'+(state.tab===t.id)+'" class="'+(state.tab===t.id?"on":"")+'">'+(t.full||t.label)+'</button>';}).join("");
+  $("botnav").innerHTML=TABS.map(function(t){return '<button type="button" data-tab="'+t.id+'" aria-label="رفتن به '+(t.full||t.label)+'" aria-pressed="'+(state.tab===t.id)+'" class="'+(state.tab===t.id?"on":"")+'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+t.icon+'"/></svg>'+t.label+'<span class="dot"></span></button>';}).join("");
+  document.querySelectorAll("[data-tab]").forEach(function(b){b.addEventListener("click",function(){setTab(b.getAttribute("data-tab"));});});
+}
+function setTab(tab){
+  state.tab=tab;renderNav();
+  TABS.forEach(function(t){$("page-"+t.id).classList.toggle("on",t.id===tab);});
+  window.scrollTo({top:0});
+  if(tab==="chart"){syncChartAsset();if(chart.mode==="own"){resizeChart();if(!chart.candles.length)loadCandles();}else loadTV();}
+  if(tab==="journal")renderJournal();
+  if(tab==="monthly")renderMonthly();
+  if(tab==="news")loadNews(false);
+}
+
+/* ================= live prices (browser-direct) ================= */
+function fetchJson(url,timeoutMs){
+  var ctrl=("AbortController" in window)?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},timeoutMs||12000):null;
+  return fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(res){
+    if(timer)clearTimeout(timer);
+    if(!res.ok)throw new Error("HTTP "+res.status);
+    return res.json();
+  }).catch(function(e){
+    if(timer)clearTimeout(timer);
+    if(e&&e.name==="AbortError")throw new Error("timeout");
+    if(e instanceof TypeError)throw new Error("network/CSP blocked ("+e.message+")");
+    throw e;
+  });
+}
+function putQuote(out,symbol,price,changePercent,marketTime,source,stale){
+  if(out[symbol]||!(price>0)||!isFinite(price))return;
+  out[symbol]={symbol:symbol,price:price,changePercent:isFinite(changePercent)?changePercent:null,marketTime:marketTime||new Date().toISOString(),stale:!!stale,source:source};
+}
+function bitgetStage(out,errors){
+  return Promise.all(ASSETS.filter(function(a){return a.bitget;}).map(function(a){
+    return fetchJson("https://api.bitget.com/api/v2/mix/market/ticker?productType=USDT-FUTURES&symbol="+a.bitget)
+    .then(function(data){var t=data&&data.data&&data.data[0];if(!t)throw new Error("no price");
+      putQuote(out,a.symbol,Number(t.lastPr),Number(t.change24h)*100,t.ts?new Date(Number(t.ts)).toISOString():null,"Bitget");})
+    .catch(function(e){errors.push("Bitget "+a.symbol+": "+e.message);});
+  }));
+}
+function gateStage(out,errors,onlyMissing){
+  return Promise.all(ASSETS.filter(function(a){return a.gate&&(!onlyMissing||!out[a.symbol]);}).map(function(a){
+    return fetchJson("https://api.gateio.ws/api/v4/futures/usdt/tickers?contract="+a.gate)
+    .then(function(data){var t=Array.isArray(data)&&data[0];if(!t)throw new Error("no price");
+      putQuote(out,a.symbol,Number(t.last),Number(t.change_percentage),t.cur_time?new Date(t.cur_time).toISOString():null,"Gate.io");})
+    .catch(function(e){errors.push("Gate "+a.symbol+": "+e.message);});
+  }));
+}
+function okxStage(out,errors){
+  return Promise.all(ASSETS.filter(function(a){return a.okx&&!out[a.symbol];}).map(function(a){
+    return fetchJson("https://www.okx.com/api/v5/market/ticker?instId="+a.okx)
+    .then(function(data){var t=data&&data.data&&data.data[0];if(!t)throw new Error("no price");
+      var price=Number(t.last),open=Number(t.open24h);
+      putQuote(out,a.symbol,price,open>0?((price-open)/open)*100:NaN,t.ts?new Date(Number(t.ts)).toISOString():null,"OKX");})
+    .catch(function(e){errors.push("OKX "+a.symbol+": "+e.message);});
+  }));
+}
+function metalFxStage(out,errors){
+  var jobs=[];
+  [["XAUUSD","XAU"],["XAGUSD","XAG"]].forEach(function(p){
+    if(out[p[0]])return;
+    jobs.push(fetchJson("https://api.gold-api.com/price/"+p[1])
+      .then(function(d){putQuote(out,p[0],Number(d.price),NaN,d.updatedAt,"gold-api.com");})
+      .catch(function(e){errors.push("gold-api "+p[0]+": "+e.message);}));
+  });
+  if(!out.USDJPY||!out.EURUSD||!out.GBPUSD){
+    jobs.push(fetchJson("https://api.coinbase.com/v2/exchange-rates?currency=USD")
+      .then(function(d){var r=(d.data&&d.data.rates)||{};
+        putQuote(out,"USDJPY",Number(r.JPY),NaN,null,"Coinbase");
+        putQuote(out,"EURUSD",1/Number(r.EUR),NaN,null,"Coinbase");
+        putQuote(out,"GBPUSD",1/Number(r.GBP),NaN,null,"Coinbase");})
+      .catch(function(e){errors.push("Coinbase: "+e.message);}));
+  }
+  return Promise.all(jobs).then(function(){
+    if(out.USDJPY&&out.EURUSD&&out.GBPUSD)return;
+    return fetchJson("https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR,GBP,JPY")
+      .then(function(d){var r=d.rates||{},when=d.date?d.date+"T00:00:00.000Z":null;
+        if(r.JPY)putQuote(out,"USDJPY",r.JPY,NaN,when,"Frankfurter (ECB daily)",true);
+        if(r.EUR)putQuote(out,"EURUSD",1/r.EUR,NaN,when,"Frankfurter (ECB daily)",true);
+        if(r.GBP)putQuote(out,"GBPUSD",1/r.GBP,NaN,when,"Frankfurter (ECB daily)",true);})
+      .catch(function(e){errors.push("Frankfurter: "+e.message);});
+  });
+}
+function fetchPrices(){
+  if(state.fetching)return Promise.resolve();
+  state.fetching=true;$("refreshbtn").disabled=true;$("refreshbtn").textContent="…";
+  var out={},errors=[];
+  return Promise.all([bitgetStage(out,errors),gateStage(out,errors,false).then(function(){},function(){})])
+  /* gateStage above fetched all Gate contracts in parallel as a second source;
+     putQuote keeps the first writer, so Bitget wins where both answered. */
+  .then(function(){
+    var missing=ASSETS.some(function(a){return !out[a.symbol];});
+    if(!missing)return;
+    return okxStage(out,errors).then(function(){return metalFxStage(out,errors);});
+  })
+  .then(function(){
+    var liveCount=0;
+    ASSETS.forEach(function(a){
+      var q=out[a.symbol];
+      if(q&&!q.stale){liveCount++;state.quotes[a.symbol]=q;}
+      else if(q&&state.quotes[a.symbol].stale){state.quotes[a.symbol]=q;}
+    });
+    /* fill any gap from this browser's last-known, then the dated snapshot */
+    var stored=load("gh-trade-last-quotes-v1",{});
+    ASSETS.forEach(function(a){
+      if(out[a.symbol])return;
+      var s=stored[a.symbol];
+      if(s&&s.price>0)state.quotes[a.symbol]={symbol:a.symbol,price:s.price,changePercent:s.changePercent,marketTime:s.marketTime,stale:true,source:"stored"};
+      else if(!state.quotes[a.symbol]||state.quotes[a.symbol].source==="snapshot")
+        state.quotes[a.symbol]={symbol:a.symbol,price:SNAPSHOT[a.symbol][0],changePercent:SNAPSHOT[a.symbol][1],marketTime:SNAPSHOT_AT,stale:true,source:"snapshot"};
+    });
+    var fresh={};ASSETS.forEach(function(a){var q=state.quotes[a.symbol];if(q&&!q.stale)fresh[a.symbol]=q;});
+    if(Object.keys(fresh).length)store("gh-trade-last-quotes-v1",Object.assign({},stored,fresh));
+    state.fetchedAt=new Date().toISOString();
+    state.diagnostics=errors;
+    var sources=[];ASSETS.forEach(function(a){var q=state.quotes[a.symbol];if(q&&!q.stale&&sources.indexOf(q.source)<0)sources.push(q.source);});
+    state.sourceLabel=sources.join(" + ");
+    state.liveCount=liveCount;
+    renderPrices();calc();
+    if(state.tab==="journal"&&!journalBusy())renderJournal();
+    updateChartLiveCandle();
+  })
+  .catch(function(e){state.diagnostics=[String(e&&e.message||e)];renderPrices();})
+  .then(function(){state.fetching=false;$("refreshbtn").disabled=false;$("refreshbtn").textContent="تازه‌سازی";});
+}
+function aggregateDiagnostics(lines){
+  var groups={},order=[],pass=[];
+  lines.forEach(function(line){
+    var m=line.match(/^([A-Za-z-]+) ([A-Z0-9]+): (.+)$/);
+    if(m){var k=m[1]+": "+m[3];if(!groups[k]){groups[k]=[];order.push(k);}groups[k].push(m[2]);}
+    else pass.push(line);
+  });
+  return pass.concat(order.map(function(k){return k+" ["+groups[k].join(", ")+"]";}));
+}
+function renderPrices(){
+  var anyLive=ASSETS.some(function(a){var q=state.quotes[a.symbol];return q&&q.price!=null&&!q.stale;});
+  var anyStale=ASSETS.some(function(a){var q=state.quotes[a.symbol];return q&&q.price!=null&&q.stale;});
+  var el=$("livestatus");
+  if(anyLive){
+    el.innerHTML='<span class="live-dot"></span>قیمت لایو · آخرین به‌روزرسانی <span class="num">'+kabulTime(state.fetchedAt||new Date().toISOString(),true)+'</span> به وقت کابل · منبع: <span dir="ltr" class="num">'+esc(state.sourceLabel||"")+'</span>'+
+      (anyStale?' <span class="gold" style="font-weight:800">· بعضی قیمت‌ها ذخیره‌شده‌اند (ساعتشان روی کارت هر دارایی است)</span>':"");
+  }else{
+    var times=ASSETS.map(function(a){return state.quotes[a.symbol];}).filter(function(q){return q&&q.stale&&q.marketTime;}).map(function(q){return new Date(q.marketTime).getTime();});
+    el.innerHTML='<span class="gold" style="font-weight:800">اتصال لایو قطع است؛ آخرین قیمت ذخیره‌شده نمایش داده می‌شود'+(times.length?' ('+kabulDateTime(new Date(Math.max.apply(null,times)).toISOString())+' به وقت کابل)':"")+'</span>';
+  }
+  var showDiag=!anyLive&&state.diagnostics.length>0;
+  $("diagbox").hidden=!showDiag;
+  if(showDiag)$("diagtext").textContent=aggregateDiagnostics(state.diagnostics).join("\n");
+  /* ticker */
+  var SHORT={XBRUSD:"برنت",XTIUSD:"WTI",XAUUSD:"طلا",XAGUSD:"نقره",EURUSD:"یورو/دلار",GBPUSD:"پوند/دلار",USDJPY:"دلار/ین",US30:"داوجونز",NAS100:"نزدک ۱۰۰",US500:"اس‌اندپی"};
+  $("ticker").innerHTML=ASSETS.map(function(a){
+    var q=state.quotes[a.symbol],chg=q?q.changePercent:null,prev=state.prevPrices[a.symbol];
+    var flash=q&&prev!=null&&q.price!==prev?(q.price>prev?"flash-up":"flash-down"):"";
+    return '<button type="button" data-pick="'+a.symbol+'" aria-label="تیکر '+esc(a.nameFa)+'" class="'+(a.symbol===state.symbol?"on":"")+'">'+iconSVG(a.symbol,24)+'<span class="tname">'+esc(SHORT[a.symbol]||a.nameFa)+'</span><span dir="ltr" class="num '+flash+'" style="font-size:.9rem">'+fmtPrice(q&&q.price,a.decimals)+'</span>'+
+      (chg!=null?'<span dir="ltr" class="num chg '+(chg>=0?"green":"red")+'">'+(chg>=0?"+":"−")+fmt(Math.abs(chg),2)+'%</span>':"")+'</button>';
+  }).join("");
+  /* asset grid */
+  $("assetgrid").innerHTML=ASSETS.map(function(a){
+    var q=state.quotes[a.symbol],chg=q?q.changePercent:null,prev=state.prevPrices[a.symbol];
+    var flash=q&&prev!=null&&q.price!==prev?(q.price>prev?"flash-up":"flash-down"):"";
+    var right;
+    if(chg!=null)right='<span dir="ltr" class="num '+(chg>=0?"green":"red")+'" style="font-weight:800">'+(chg>=0?"+":"−")+fmt(Math.abs(chg),2)+'%</span>';
+    else if(q&&q.price!=null&&!q.stale)right='<span class="dim" style="font-size:.75rem">قیمت لایو</span>';
+    else right="";
+    if(q&&q.stale&&q.price!=null)right+='<span class="gold" style="font-size:.72rem;font-weight:800;flex-basis:100%">قیمت ذخیره‌شده'+(q.marketTime?" ("+kabulDateTime(q.marketTime)+" کابل)":"")+'</span>';
+    else if(!(q&&q.price!=null))right='<span class="dim" style="font-size:.75rem">بدون قیمت لایو</span>';
+    return '<button type="button" data-pick="'+a.symbol+'" aria-label="انتخاب '+esc(a.nameFa)+' '+a.symbol+'" aria-pressed="'+(a.symbol===state.symbol)+'" class="asset '+(a.symbol===state.symbol?"on":"")+'">'+
+      '<span class="top">'+iconSVG(a.symbol,42)+'<span style="min-width:0"><span class="name" style="display:block">'+esc(a.nameFa)+'</span><span class="sym" style="display:block">'+a.symbol+'</span></span></span>'+
+      '<span class="pricerow"><span class="price num '+flash+'">'+fmtPrice(q&&q.price,a.decimals)+'</span>'+right+'</span></button>';
+  }).join("");
+  document.querySelectorAll("[data-pick]").forEach(function(b){b.addEventListener("click",function(){pickAsset(b.getAttribute("data-pick"));});});
+  ASSETS.forEach(function(a){var q=state.quotes[a.symbol];if(q&&q.price!=null)state.prevPrices[a.symbol]=q.price;});
+  renderSelHead();
+}
+function renderSelHead(){
+  var a=assetOf(state.symbol),q=state.quotes[a.symbol];
+  $("selhead").innerHTML=iconSVG(a.symbol,48)+'<div><p style="margin:0;font-size:1.1rem;font-weight:900">'+esc(a.nameFa)+'</p><p dir="ltr" class="num dim" style="margin:0;text-align:right;font-weight:800;font-size:.85rem">'+a.symbol+'</p></div>'+
+    (q&&q.price!=null?'<p dir="ltr" class="num gold" style="margin:0;margin-inline-start:auto;font-size:1.5rem;font-weight:900">'+fmtPrice(q.price,a.decimals)+'</p>':"");
+  $("price-label").textContent="قیمت ورود "+a.nameFa+" ("+a.symbol+")";
+  $("specsummary").innerHTML="تنظیمات قرارداد "+esc(a.nameFa)+" ("+a.symbol+")";
+  $("contract-label").textContent="اندازه قرارداد (هر ۱ لات، "+a.unitFa+")";
+}
+
+/* ================= calculator ================= */
+function specOf(symbol){
+  var a=assetOf(symbol);
+  return state.specs[symbol]||{contract:String(a.contractSize),pip:String(a.pipSize)};
+}
+function pickAsset(symbol){
+  state.symbol=symbol;state.priceManual=false;state.feeManual=false;state.spreadManual=false;
+  var q=state.quotes[symbol];
+  $("in-price").value=q&&q.price!=null?String(q.price):"";
+  var sp=specOf(symbol);$("in-contract").value=sp.contract;$("in-pip").value=sp.pip;
+  renderPrices();calc();
+  if(state.tab==="chart")syncChartAsset();
+}
+function rowHtml(label,value,tone,strong){
+  return '<div><span class="lab">'+label+'</span><span class="val num '+(strong?"strong":"")+' '+(tone||"")+'">'+value+'</span></div>';
+}
+function calcValues(){
+  var a=assetOf(state.symbol),sp=specOf(state.symbol);
+  var price=parseNum($("in-price").value),capital=parseNum($("in-capital").value),
+      leverage=parseNum($("in-lev").value),lot=parseNum($("in-lot").value),
+      contractSize=parseNum(sp.contract),pipSize=parseNum(sp.pip);
+  var valid=price>0&&capital>=0&&leverage>0&&lot>0&&contractSize>0&&pipSize>0;
+  var units=contractSize*lot;
+  function pnlPerMove(move){return valid?(units*move)/(a.quoteJpy?price:1):NaN;}
+  var positionValue=valid?(a.quoteJpy?units:price*units):NaN;
+  var margin=valid?positionValue/leverage:NaN;
+  var perLotValue=valid?(a.quoteJpy?contractSize:price*contractSize):NaN;
+  return{a:a,price:price,capital:capital,leverage:leverage,lot:lot,contractSize:contractSize,pipSize:pipSize,valid:valid,units:units,
+    pnlPerMove:pnlPerMove,pipValue:pnlPerMove(pipSize),perUnitMove:pnlPerMove(1),
+    positionValue:positionValue,margin:margin,freeMargin:valid?capital-margin:NaN,
+    maxLot:valid&&perLotValue>0?(capital*leverage)/perLotValue:NaN};
+}
+function calc(){
+  var v=calcValues(),a=v.a,q=state.quotes[state.symbol],livePrice=q?q.price:null;
+  /* chips + direction */
+  $("lotchips").innerHTML=LOTS.map(function(n){return '<button type="button" data-lot="'+n+'" aria-label="لات سریع '+n+'" aria-pressed="'+(Math.abs(v.lot-n)<1e-9)+'" class="num '+(Math.abs(v.lot-n)<1e-9?"on":"")+'">'+n+'</button>';}).join("");
+  $("levchips").innerHTML=LEVERAGES.map(function(n){return '<button type="button" data-lev="'+n+'" aria-label="لوریج سریع '+n+'x" aria-pressed="'+(v.leverage===n)+'" class="num '+(v.leverage===n?"on":"")+'">'+n+'x</button>';}).join("");
+  document.querySelectorAll("[data-lot]").forEach(function(b){b.addEventListener("click",function(){$("in-lot").value=b.getAttribute("data-lot");calc();});});
+  document.querySelectorAll("[data-lev]").forEach(function(b){b.addEventListener("click",function(){$("in-lev").value=b.getAttribute("data-lev");calc();});});
+  $("dir-buy").className=state.direction==="buy"?"buy-on":"";
+  $("dir-sell").className=state.direction==="sell"?"sell-on":"";
+  $("dir-buy").setAttribute("aria-pressed",state.direction==="buy");
+  $("dir-sell").setAttribute("aria-pressed",state.direction==="sell");
+  $("backlive").hidden=!(state.priceManual&&livePrice!=null);
+  $("price-hint").textContent=state.priceManual?"قیمت دستی وارد شده است.":livePrice!=null?(q.stale?"قیمت ذخیره‌شده خودکار وارد شده؛ می‌توانی تغییرش بدهی.":"قیمت لایو به‌صورت خودکار وارد می‌شود؛ می‌توانی تغییرش بدهی."):"قیمت لایو نیست؛ قیمت را از Gate نگاه کن و اینجا بنویس.";
+  /* auto fee + spread (unless user edited them) */
+  var commissionPerSide=v.lot>0?v.lot*a.commission:0,commissionRoundTrip=commissionPerSide*2;
+  if(!state.feeManual&&v.lot>0)$("in-fee").value=String(Math.round(commissionRoundTrip*10000)/10000);
+  if(!state.spreadManual)$("in-spread").value=a.gateSpec.spreadPrice!==undefined?String(a.gateSpec.spreadPrice):"";
+  /* gate spec panel */
+  var g=a.gateSpec;
+  $("gatespec").innerHTML='<div class="specbox"><p style="margin:0"><b>مشخصات قرارداد در Gate</b></p>'+
+    '<p style="margin:.2rem 0">اندازه قرارداد: <b dir="ltr" class="num">'+a.contractSize.toLocaleString("en-US")+'</b> · حداقل لات: <b dir="ltr" class="num">'+g.minLot+'</b> · حداکثر لات: <b dir="ltr" class="num">'+g.maxLot+'</b></p>'+
+    '<p style="margin:.2rem 0">حداکثر لوریج: <b dir="ltr" class="num">'+g.maxLeverage+'x</b> · تیک سایز: <b dir="ltr" class="num">'+g.tickSize+'</b>'+(g.stopOut?' · استاپ‌اوت: <b dir="ltr" class="num">'+g.stopOut+'</b>':"")+'</p>'+
+    (g.spreadPoints!==undefined?'<p style="margin:.2rem 0">اسپرد هنگام عکس (۲۰۲۶/۱۲/۲۳): <b dir="ltr" class="num">'+g.spreadPoints+'</b> پوینت (<b dir="ltr" class="num">'+g.spreadPrice+'</b>) — اسپرد با بازار تغییر می‌کند.</p>':"")+
+    '<p style="margin:.2rem 0">کارمزد Gate: هر لات <b dir="ltr" class="num">$'+a.commission+'</b> برای هر طرف (باز و بستن جدا) — منبع: مرکز راهنمای Gate، جدول کارمزد CFD. اسپرد را در اپ Gate از صفحهٔ دارایی ← Info می‌بینی و برابر Ask منهای Bid است.</p>'+
+    (g.swapLong!==undefined?'<p style="margin:.2rem 0">سواپ شبانه هنگام عکس: بای <b dir="ltr" class="num">'+g.swapLong+'</b> · سل <b dir="ltr" class="num">'+g.swapShort+'</b>'+(g.tripleSwap?' · سواپ سه‌برابر: '+g.tripleSwap:"")+' — سواپ هم تغییر می‌کند.</p>':"")+
+    (g.verifyInApp?'<p class="small dim" style="margin:.2rem 0">منبع: وب‌سایت Gate؛ حداقل/حداکثر لات و اسپرد و سواپ را در اپ Gate از بخش Info بررسی کن.</p>':"")+
+    '</div>';
+  /* results */
+  var box=$("calcresult");
+  if(!v.valid){
+    box.innerHTML='<div class="card small dim">برای دیدن نتیجه، قیمت ورود، سرمایه، لوریج و لات را درست وارد کن (همه باید عدد مثبت باشند).</div>';
+  }else{
+    var marginTooBig=v.margin>v.capital;
+    var gateWarn=[];
+    if(v.lot<g.minLot)gateWarn.push("حجم لات از حداقل Gate ("+g.minLot+") کمتر است.");
+    if(v.lot>g.maxLot)gateWarn.push("حجم لات از حداکثر Gate ("+g.maxLot+") بیشتر است.");
+    if(v.leverage>g.maxLeverage)gateWarn.push("لوریج از حداکثر Gate برای این دارایی ("+g.maxLeverage+"x) بیشتر است.");
+    var dirText=state.direction==="buy"
+      ?'در <b class="green">بای</b>: هر ۱ واحد بالا رفتن قیمت ≈ <b dir="ltr" class="num green">'+fmtSignedUsd(v.perUnitMove)+'</b> سود، هر ۱ واحد پایین آمدن ≈ <b dir="ltr" class="num red">'+fmtSignedUsd(-v.perUnitMove)+'</b> زیان'
+      :'در <b class="red">سل</b>: هر ۱ واحد پایین آمدن قیمت ≈ <b dir="ltr" class="num green">'+fmtSignedUsd(v.perUnitMove)+'</b> سود، هر ۱ واحد بالا رفتن ≈ <b dir="ltr" class="num red">'+fmtSignedUsd(-v.perUnitMove)+'</b> زیان';
+    var moves=[["۱ پیپ ("+fmt(v.pipSize,v.pipSize<0.01?4:v.pipSize<1?3:0)+")",v.pipSize],["۰٫۰۱ واحد قیمت",0.01],["۰٫۱۰ واحد قیمت",0.1],["۰٫۵۰ واحد قیمت",0.5],["۱٫۰۰ واحد قیمت",1]];
+    box.innerHTML=
+    '<div class="hero"><div class="two">'+
+      '<div><p class="dim" style="margin:0;font-size:.9rem">ارزش هر پیپ</p><p class="big num">'+fmtUsd(v.pipValue)+'</p></div>'+
+      '<div><p class="dim" style="margin:0;font-size:.9rem">هر ۱ واحد حرکت قیمت</p><p class="big num">'+fmtUsd(v.perUnitMove)+'</p></div></div>'+
+      '<p style="text-align:center;line-height:1.9;margin:.75rem 0 0">'+dirText+'</p>'+
+      '<button type="button" class="primary" id="savetrade" aria-label="ثبت این معامله در معامله‌های من" style="margin-top:.75rem">ثبت این معامله</button>'+
+      '<p id="savenotice" style="text-align:center;font-weight:800" class="gold"></p></div>'+
+    (marginTooBig?'<div class="warn">مارجین لازم ('+fmtUsd(v.margin)+') از سرمایه‌ات ('+fmtUsd(v.capital)+') بیشتر است؛ این معامله با این حجم باز نمی‌شود. لات را کم کن یا لوریج را بالا ببر.</div>':"")+
+    (gateWarn.length?'<div class="warn">'+gateWarn.join(" ")+'</div>':"")+
+    '<div class="card rows" style="margin-top:.75rem;padding-top:.25rem;padding-bottom:.25rem">'+
+      rowHtml("ارزش معامله"+(a.forex?" (تقریبی)":""),fmtUsd(v.positionValue),"",true)+
+      rowHtml("مارجین لازم (پول قفل‌شده)",fmtUsd(v.margin),marginTooBig?"red":"",true)+
+      rowHtml("مارجین آزاد (باقی‌مانده سرمایه)",fmtUsd(v.freeMargin),v.freeMargin<0?"red":"green")+
+      rowHtml("مقدار معامله ("+a.unitFa+")",fmt(v.units,v.units<1?4:v.units<100?2:0)+" "+a.unitFa)+
+      rowHtml("حداکثر لات با این سرمایه و لوریج",fmt(v.maxLot,v.maxLot<0.1?4:3),"gold")+
+      rowHtml("ارزش هر پیپ",fmtUsd(v.pipValue))+
+    '</div>'+
+    '<div class="card" style="margin-top:.75rem"><p style="margin:0 0 .25rem;font-weight:800;font-size:.92rem">اگر قیمت بالا برود، سود و زیان چقدر است؟</p>'+
+    '<p class="small dim" style="margin:0 0 .5rem">در سل برعکس می‌شود: بالا رفتن قیمت یعنی زیان.</p>'+
+    '<table class="mini"><thead><tr><th>حرکت قیمت</th><th style="text-align:left"><span dir="ltr">Buy</span> بای</th><th style="text-align:left"><span dir="ltr">Sell</span> سل</th></tr></thead><tbody>'+
+    moves.map(function(m){var val=v.pnlPerMove(m[1]);return '<tr><td>'+m[0]+'</td><td dir="ltr" class="num green" style="text-align:left;font-weight:800">'+fmtSignedUsd(val)+'</td><td dir="ltr" class="num red" style="text-align:left;font-weight:800">'+fmtSignedUsd(-val)+'</td></tr>';}).join("")+
+    '</tbody></table></div>';
+    $("savetrade").addEventListener("click",function(){
+      var tpDist=parseNum($("in-tp").value),slDist=parseNum($("in-sl").value),sign=state.direction==="buy"?1:-1;
+      addTrade({symbol:state.symbol,direction:state.direction,entryPrice:v.price,lot:v.lot,leverage:v.leverage,
+        marginEntered:Math.round(v.margin*100)/100,contractSize:v.contractSize,positionValue:Math.round(v.positionValue*100)/100,
+        tpPrice:tpDist>0?v.price+sign*tpDist:null,slPrice:slDist>0?v.price-sign*slDist:null});
+      $("savenotice").textContent="معامله در «معامله‌های من» ثبت و در مرورگرت ذخیره شد ✓";
+    });
+  }
+  /* TP/SL + costs */
+  var tpDist=parseNum($("in-tp").value),slDist=parseNum($("in-sl").value),
+      spread=parseNum($("in-spread").value),fee=parseNum($("in-fee").value);
+  var spreadCost=v.valid&&spread>0?v.pnlPerMove(spread):0,feeCost=fee>0?fee:0;
+  var tpProfit=v.valid&&tpDist>0?v.pnlPerMove(tpDist)-spreadCost-feeCost:NaN;
+  var slLoss=v.valid&&slDist>0?-(v.pnlPerMove(slDist)+spreadCost+feeCost):NaN;
+  var rr=tpDist>0&&slDist>0?tpDist/slDist:NaN;
+  var totalCost=spreadCost+feeCost,totalCostPips=v.pipValue>0?totalCost/v.pipValue:NaN;
+  var html="";
+  if(v.valid&&(tpDist>0||slDist>0)){
+    html+='<div class="rows" style="margin-top:.5rem">';
+    if(tpDist>0)html+=rowHtml("سود در حد سود TP",fmtSignedUsd(tpProfit)+(v.capital>0?"  ("+fmt((tpProfit/v.capital)*100,1)+"% سرمایه)":""),"green",true);
+    if(slDist>0)html+=rowHtml("زیان در حد ضرر SL",fmtSignedUsd(slLoss)+(v.capital>0?"  ("+fmt((slLoss/v.capital)*100,1)+"% سرمایه)":""),"red",true);
+    if(isFinite(rr))html+=rowHtml("نسبت ریسک به ریوارد","1 : "+fmt(rr,2),"gold");
+    if(spreadCost>0||feeCost>0)html+=rowHtml("هزینه اسپرد + کارمزد (کم شده از سود)",fmtUsd(totalCost));
+    html+='</div>';
+  }else{
+    html+='<p class="small" style="line-height:1.9">فاصله حد سود و حد ضرر را از قیمت ورود بنویس تا سود، زیان و درصد سرمایه را ببینی. همیشه قبل از باز کردن معامله حد ضرر بگذار.</p>';
+  }
+  if(v.valid){
+    html+='<div class="rows" style="background:var(--surface2);border-radius:10px;padding:0 .75rem;margin-top:.5rem">'+
+      rowHtml("کارمزد هر طرف (باز یا بستن) — هر لات $"+a.commission,fmtUsd(commissionPerSide))+
+      rowHtml("کارمزد باز + بستن",fmtUsd(commissionRoundTrip))+
+      rowHtml("هزینه اسپرد",fmtUsd(spreadCost))+
+      rowHtml("هزینهٔ تقریبی کل معامله",fmtUsd(totalCost)+(isFinite(totalCostPips)?"  ("+fmt(totalCostPips,1)+" پیپ)":""),"gold",true)+
+    '</div>';
+  }
+  html+='<p class="small dim">اسپرد زنده تغییر می‌کند؛ عدد اسپرد اینجا از عکس صفحهٔ Info در Gate است و می‌توانی با اسپرد لحظه‌ای (Ask منهای Bid) عوضش کنی. کارمزد دقیق هنگام تأیید سفارش در Gate نشان داده می‌شود.</p>';
+  $("tpslresult").innerHTML=html;
+}
+function bindCalc(){
+  ["in-capital","in-lot","in-lev","in-tp","in-sl"].forEach(function(id){$(id).addEventListener("input",calc);});
+  $("in-price").addEventListener("input",function(){state.priceManual=true;calc();});
+  $("in-spread").addEventListener("input",function(){state.spreadManual=true;calc();});
+  $("in-fee").addEventListener("input",function(){state.feeManual=true;calc();});
+  $("in-contract").addEventListener("input",function(){var sp=specOf(state.symbol);state.specs[state.symbol]={contract:$("in-contract").value,pip:sp.pip};calc();});
+  $("in-pip").addEventListener("input",function(){var sp=specOf(state.symbol);state.specs[state.symbol]={contract:sp.contract,pip:$("in-pip").value};calc();});
+  $("dir-buy").addEventListener("click",function(){state.direction="buy";calc();});
+  $("dir-sell").addEventListener("click",function(){state.direction="sell";calc();});
+  $("backlive").addEventListener("click",function(){state.priceManual=false;var q=state.quotes[state.symbol];if(q&&q.price!=null)$("in-price").value=String(q.price);calc();});
+  $("refreshbtn").addEventListener("click",fetchPrices);
+}
+
+/* ================= journal (localStorage) ================= */
+var TRADES_KEY="gh-trade-journal-v1";
+var trades=load(TRADES_KEY,[]);
+if(!Array.isArray(trades))trades=[];
+var journalState={showAdd:false,editingId:null,closingId:null,confirmDeleteId:null,confirmBulk:null,notice:""};
+function saveTrades(){store(TRADES_KEY,trades);}
+function addTrade(t){
+  t.id=Date.now()+Math.floor(Math.random()*1000);t.status="open";t.openedAt=new Date().toISOString();t.exitPrice=null;t.closedAt=null;
+  trades.unshift(t);saveTrades();
+}
+function tradePnl(t,priceNow){
+  var sign=t.direction==="buy"?1:-1;
+  var raw=sign*(priceNow-t.entryPrice)*t.contractSize*t.lot;
+  return t.symbol==="USDJPY"?raw/priceNow:raw;
+}
+function tradePipValue(t,priceNow){
+  var a=assetOf(t.symbol),raw=t.contractSize*t.lot*a.pipSize;
+  return t.symbol==="USDJPY"&&priceNow>0?raw/priceNow:raw;
+}
+function tradePips(t,priceNow){
+  var a=assetOf(t.symbol),sign=t.direction==="buy"?1:-1;
+  return sign*(priceNow-t.entryPrice)/a.pipSize;
+}
+function fmtSignedPips(p){return(p>0?"+":p<0?"−":"")+fmt(Math.abs(p),Math.abs(p)<10?1:0)+" پیپ";}
+function journalBusy(){return journalState.showAdd||journalState.editingId!=null||journalState.closingId!=null;}
+function tradeFormHtml(t,submitLabel){
+  t=t||{};
+  var sym=t.symbol||state.symbol,dir=t.direction||"buy";
+  function field(label,id,val,hint){
+    return '<div class="field"><label for="'+id+'">'+label+'</label><div class="wrap"><input id="'+id+'" class="num" inputmode="decimal" dir="ltr" style="text-align:left" value="'+esc(val==null?"":val)+'"></div>'+(hint?'<p class="hint">'+hint+'</p>':"")+'</div>';
+  }
+  return '<div class="card" style="border-color:var(--accent);background:var(--surface2);margin-top:.5rem" data-tradeform>'+
+    '<div class="field"><label for="tf-asset">دارایی</label><select id="tf-asset" aria-label="دارایی معامله" style="width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.65rem .75rem;font-weight:800">'+
+    ASSETS.map(function(a){return '<option value="'+a.symbol+'"'+(a.symbol===sym?" selected":"")+'>'+a.symbol+' — '+esc(a.nameFa)+'</option>';}).join("")+'</select></div>'+
+    '<div class="dirgrid" role="group" aria-label="جهت معامله ثبت‌شده" style="margin-top:.75rem">'+
+    '<button type="button" id="tf-buy" aria-label="بای در فرم معامله" class="'+(dir==="buy"?"buy-on":"")+'">بای (خرید)</button>'+
+    '<button type="button" id="tf-sell" aria-label="سل در فرم معامله" class="'+(dir==="sell"?"sell-on":"")+'">سل (فروش)</button></div>'+
+    '<div class="grid2" style="margin-top:.75rem">'+
+    field("قیمت ورود","tf-entry",t.entryPrice)+field("حجم لات","tf-lot",t.lot!=null?t.lot:"0.01")+
+    field("لوریج","tf-lev",t.leverage!=null?t.leverage:"20")+field("مارجین واردشده (USD)","tf-margin",t.marginEntered)+
+    field("قیمت حد سود TP (اختیاری)","tf-tp",t.tpPrice,"قیمتی که سودت را می‌گیری")+
+    field("قیمت حد ضرر SL (اختیاری)","tf-sl",t.slPrice,"قیمتی که ضرر متوقف می‌شود")+
+    (t.status==="closed"?field("قیمت خروج","tf-exit",t.exitPrice):"")+
+    '</div><p class="red" id="tf-error" style="font-weight:800"></p>'+
+    '<div class="btnrow"><button type="button" class="primary" id="tf-submit" style="flex:2">'+submitLabel+'</button>'+
+    '<button type="button" class="ghost" id="tf-cancel">لغو</button></div></div>';
+}
+function bindTradeForm(existing,onDone){
+  var dir=(existing&&existing.direction)||"buy";
+  function paint(){$("tf-buy").className=dir==="buy"?"buy-on":"";$("tf-sell").className=dir==="sell"?"sell-on":"";}
+  $("tf-buy").addEventListener("click",function(){dir="buy";paint();});
+  $("tf-sell").addEventListener("click",function(){dir="sell";paint();});
+  $("tf-cancel").addEventListener("click",function(){journalState.showAdd=false;journalState.editingId=null;renderJournal();});
+  $("tf-submit").addEventListener("click",function(){
+    var symbol=$("tf-asset").value,entry=parseNum($("tf-entry").value),lot=parseNum($("tf-lot").value),
+        lev=parseNum($("tf-lev").value),margin=parseNum($("tf-margin").value);
+    if(!(entry>0)||!(lot>0)||!(lev>0)||!(margin>=0)){
+      $("tf-error").textContent="قیمت ورود، لات و لوریج باید عدد مثبت باشند و مارجین واردشده را بنویس.";return;
+    }
+    var a=assetOf(symbol);
+    var contractSize=existing&&existing.symbol===symbol?existing.contractSize:a.contractSize;
+    var data={symbol:symbol,direction:dir,entryPrice:entry,lot:lot,leverage:lev,marginEntered:margin,
+      contractSize:contractSize,positionValue:a.quoteJpy?contractSize*lot:entry*contractSize*lot,
+      tpPrice:parseNum($("tf-tp").value)>0?parseNum($("tf-tp").value):null,
+      slPrice:parseNum($("tf-sl").value)>0?parseNum($("tf-sl").value):null};
+    if(existing){
+      Object.assign(existing,data);
+      if(existing.status==="closed"){
+        var ex=parseNum($("tf-exit").value);if(ex>0)existing.exitPrice=ex;
+      }
+      saveTrades();
+    }else addTrade(data);
+    journalState.showAdd=false;journalState.editingId=null;
+    if(onDone)onDone();renderJournal();
+  });
+}
+function tpslHtml(t,now){
+  var a=assetOf(t.symbol),html="";
+  function pct(p){return t.marginEntered>0?" ("+fmt(Math.abs(p/t.marginEntered*100),1)+"٪ مارجین)":"";}
+  if(t.tpPrice!=null){
+    var p=tradePnl(t,t.tpPrice);
+    html+='<div class="tpsl tp"><span class="green">حد سود TP</span> <span dir="ltr" class="num">'+fmtPrice(t.tpPrice,a.decimals)+'</span> · '+fmtSignedPips(tradePips(t,t.tpPrice))+' از ورود · سود <span dir="ltr" class="num green">'+fmtSignedUsd(p)+'</span>'+pct(p)+
+      (now!=null?' · تا حد سود <b>'+fmt(Math.abs(((t.direction==="buy"?1:-1)*(t.tpPrice-now))/a.pipSize),0)+' پیپ</b> مانده':"")+'</div>';
+  }else html+='<div class="tpsl none">حد سود TP ثبت نشده است. <button type="button" class="linkbtn" data-edit="'+t.id+'" aria-label="ثبت حد سود معامله '+t.symbol+'">ثبت کن</button></div>';
+  if(t.slPrice!=null){
+    var p2=tradePnl(t,t.slPrice);
+    html+='<div class="tpsl sl"><span class="red">حد ضرر SL</span> <span dir="ltr" class="num">'+fmtPrice(t.slPrice,a.decimals)+'</span> · '+fmtSignedPips(tradePips(t,t.slPrice))+' از ورود · زیان <span dir="ltr" class="num red">'+fmtSignedUsd(p2)+'</span>'+pct(p2)+
+      (now!=null?' · تا حد ضرر <b>'+fmt(Math.abs(((t.direction==="buy"?1:-1)*(now-t.slPrice))/a.pipSize),0)+' پیپ</b> فاصله است':"")+'</div>';
+  }else html+='<div class="tpsl none">حد ضرر SL ثبت نشده است؛ همیشه حد ضرر بگذار. <button type="button" class="linkbtn" data-edit="'+t.id+'" aria-label="ثبت حد ضرر معامله '+t.symbol+'">ثبت کن</button></div>';
+  return html;
+}
+function renderJournal(){
+  var open=trades.filter(function(t){return t.status==="open";});
+  var closed=trades.filter(function(t){return t.status==="closed";});
+  var capital=parseNum($("in-capital").value);
+  var openMargin=open.reduce(function(s,t){return s+t.marginEntered;},0);
+  var unrealized=0,missing=0;
+  open.forEach(function(t){var q=state.quotes[t.symbol];if(q&&q.price!=null)unrealized+=tradePnl(t,q.price);else missing++;});
+  var realized=closed.reduce(function(s,t){return s+(t.exitPrice!=null?tradePnl(t,t.exitPrice):0);},0);
+  var wins=closed.filter(function(t){return t.exitPrice!=null&&tradePnl(t,t.exitPrice)>0;}).length;
+  var losses=closed.filter(function(t){return t.exitPrice!=null&&tradePnl(t,t.exitPrice)<0;}).length;
+  var html="";
+  if(journalState.notice)html+='<p class="red" style="font-weight:800">'+esc(journalState.notice)+'</p>';
+  html+='<div class="card rows" style="padding-top:.25rem;padding-bottom:.25rem">'+
+    rowHtml("مجموع سرمایه واردشده در معامله‌های باز",fmtUsd(openMargin),"",true)+
+    rowHtml("مجموع سود/زیان فعلی (بسته‌نشده)",open.length?fmtSignedUsd(unrealized):"—",unrealized>0?"green":unrealized<0?"red":"",true)+
+    (capital>0?rowHtml("موجودی تقریبی حساب (سرمایه + سود/زیان فعلی)",fmtUsd(capital+unrealized),"gold"):"")+
+    rowHtml("مجموع سود/زیان قطعی (بسته‌شده)",closed.length?fmtSignedUsd(realized):"—",realized>0?"green":realized<0?"red":"")+
+    '</div>';
+  if(missing>0)html+='<p class="small dim">برای '+faNum(missing)+' معامله قیمت فعلی نیست؛ سود/زیان آن‌ها در مجموع حساب نشده است.</p>';
+  html+='<button type="button" class="ghost gold-b" id="j-add" aria-label="افزودن دستی معامله" style="width:100%;margin-top:.75rem">+ افزودن دستی معامله</button>';
+  if(trades.length>0){
+    html+='<div class="btnrow"><button type="button" class="ghost gold-b" id="j-closeall" aria-label="بستن همه معامله‌های باز" '+(open.length?"":"disabled")+'>بستن همهٔ معامله‌های باز</button>'+
+      '<button type="button" class="ghost red-b" id="j-delall" aria-label="حذف همه معامله‌ها">حذف همهٔ معامله‌ها</button></div>';
+  }
+  if(journalState.confirmBulk==="close"&&open.length){
+    html+='<div class="card" style="border-color:var(--accent);background:var(--surface2);margin-top:.5rem;line-height:1.9">هر <b>'+faNum(open.length)+'</b> معاملهٔ باز با قیمت فعلی بسته و به تاریخچه منتقل می‌شود. مجموع سود/زیان فعلی: <b dir="ltr" class="num '+(unrealized>0?"green":unrealized<0?"red":"")+'">'+fmtSignedUsd(unrealized)+'</b>'+
+      '<div class="btnrow"><button type="button" class="primary" id="j-closeall-yes" aria-label="تأیید بستن همه معامله‌های باز">بله، همه بسته شود</button><button type="button" class="ghost" id="j-bulk-cancel">لغو</button></div></div>';
+  }
+  if(journalState.confirmBulk==="delete"&&trades.length){
+    html+='<div class="card" style="border-color:var(--red);background:rgba(234,57,67,.08);margin-top:.5rem;line-height:1.9"><span class="red" style="font-weight:800">هر '+faNum(trades.length)+' معامله (باز و بسته‌شده) برای همیشه حذف می‌شود و گزارش ماهانه خالی می‌شود. این کار برگشت ندارد.</span>'+
+      '<div class="btnrow"><button type="button" class="primary" id="j-delall-yes" aria-label="تأیید حذف همه معامله‌ها" style="background:var(--red);color:#fff">بله، همه حذف شود</button><button type="button" class="ghost" id="j-bulk-cancel">لغو</button></div></div>';
+  }
+  if(journalState.showAdd)html+=tradeFormHtml(null,"ثبت معامله");
+  if(open.length===0){
+    html+='<div class="card small dim" style="margin-top:.75rem;line-height:1.9">هنوز معامله بازی ثبت نکرده‌ای. با دکمه «ثبت این معامله» در بخش نتیجه، یا «افزودن دستی معامله»، معامله‌ات را اینجا ثبت کن تا سود و زیانش را لایو ببینی.</div>';
+  }else{
+    html+=open.map(function(t){
+      var a=assetOf(t.symbol),q=state.quotes[t.symbol],now=q?q.price:null;
+      var pnl=now!=null?tradePnl(t,now):NaN,pct=t.marginEntered>0?pnl/t.marginEntered*100:NaN;
+      var pips=now!=null?tradePips(t,now):NaN,pipVal=tradePipValue(t,now!=null?now:t.entryPrice);
+      var s='<div class="card trade"><div class="head"><p style="margin:0;font-weight:900;display:flex;align-items:center;gap:.6rem">'+iconSVG(t.symbol,40)+
+        '<span>'+esc(a.nameFa)+' <span dir="ltr" class="num dim" style="font-size:.75rem">'+t.symbol+'</span> <span class="'+(t.direction==="buy"?"green":"red")+'">'+(t.direction==="buy"?"بای":"سل")+'</span></span></p>'+
+        '<p class="small dim" style="margin:0">'+kabulDateTime(t.openedAt)+'</p></div>'+
+        '<p class="dim" style="text-align:center;margin:.6rem 0 0;font-size:.9rem">سود/زیان فعلی</p>'+
+        '<p class="pnl-big num '+(pnl>0?"green":pnl<0?"red":"")+'">'+(isFinite(pnl)?fmtSignedUsd(pnl):"—")+'</p>';
+      if(isFinite(pct))s+='<p dir="ltr" class="num '+(pct>0?"green":pct<0?"red":"dim")+'" style="text-align:center;font-weight:800;margin:.2rem 0">'+(pct>0?"+":pct<0?"−":"")+fmt(Math.abs(pct),1)+'% از مارجین</p>';
+      if(isFinite(pips))s+='<p style="text-align:center;font-weight:900;font-size:1.05rem;margin:.2rem 0" class="'+(pips>0?"green":pips<0?"red":"dim")+'">'+fmtSignedPips(pips)+' <span class="dim" style="font-size:.85rem">· هر پیپ <span dir="ltr" class="num">'+fmtUsd(pipVal)+'</span> سود/زیان</span></p>';
+      s+='<div class="rows">'+
+        rowHtml("قیمت ورود",fmtPrice(t.entryPrice,a.decimals))+
+        rowHtml(q&&!q.stale?"قیمت فعلی (لایو)":"قیمت فعلی"+(q&&q.stale?" (ذخیره‌شده)":""),now!=null?fmtPrice(now,a.decimals):"—","gold")+
+        rowHtml("لات / لوریج",t.lot+" / "+t.leverage+"x")+
+        rowHtml("مارجین واردشده",fmtUsd(t.marginEntered))+
+        rowHtml("ارزش معامله",fmtUsd(t.positionValue))+
+        rowHtml("سود/زیان هر پیپ",fmtUsd(pipVal),"gold")+'</div>'+
+        tpslHtml(t,now);
+      if(journalState.editingId===t.id)s+=tradeFormHtml(t,"ذخیره تغییرات");
+      else if(journalState.closingId===t.id){
+        s+='<div class="card" style="border-color:var(--accent);background:var(--surface2);margin-top:.75rem">'+
+          '<div class="field"><label for="j-exit">قیمت خروج (بستن معامله)</label><div class="wrap"><input id="j-exit" class="num" inputmode="decimal" dir="ltr" style="text-align:left" value="'+(now!=null?now:"")+'"></div><p class="hint">قیمت فعلی خودکار آمده؛ اگر در Gate با قیمت دیگری بستی، عوضش کن.</p></div>'+
+          '<div class="btnrow"><button type="button" class="primary" data-close-yes="'+t.id+'" aria-label="تأیید بستن معامله '+t.symbol+'">بستن معامله</button><button type="button" class="ghost" id="j-close-cancel">لغو</button></div></div>';
+      }else{
+        s+='<div class="btnrow">'+
+          '<button type="button" class="ghost gold-b" data-close="'+t.id+'" aria-label="بستن معامله '+t.symbol+'">بستن معامله</button>'+
+          '<button type="button" class="ghost" data-edit="'+t.id+'" aria-label="ویرایش معامله '+t.symbol+'">ویرایش</button>'+
+          (journalState.confirmDeleteId===t.id
+            ?'<button type="button" class="ghost" data-del-yes="'+t.id+'" aria-label="تأیید حذف معامله '+t.symbol+'" style="background:var(--red);color:#fff;border-color:var(--red)">حذف شود؟</button>'
+            :'<button type="button" class="ghost" data-del="'+t.id+'" aria-label="حذف معامله '+t.symbol+'">حذف</button>')+
+          '</div>';
+      }
+      return s+'</div>';
+    }).join("");
+  }
+  if(closed.length){
+    html+='<h2 class="sec">تاریخچهٔ بسته‌شده ('+faNum(closed.length)+' معامله · '+faNum(wins)+' برد · '+faNum(losses)+' باخت)</h2>';
+    html+=closed.map(function(t){
+      var a=assetOf(t.symbol),p=t.exitPrice!=null?tradePnl(t,t.exitPrice):NaN;
+      var s='<div class="card trade"><div class="head"><p style="margin:0;font-weight:900;display:flex;align-items:center;gap:.6rem">'+iconSVG(t.symbol,36)+
+        '<span>'+esc(a.nameFa)+' <span dir="ltr" class="num dim" style="font-size:.75rem">'+t.symbol+'</span> <span class="'+(t.direction==="buy"?"green":"red")+'">'+(t.direction==="buy"?"بای":"سل")+'</span></span></p>'+
+        '<p dir="ltr" class="num '+(p>0?"green":p<0?"red":"")+'" style="margin:0;font-size:1.3rem;font-weight:900">'+fmtSignedUsd(p)+'</p></div>'+
+        '<div class="rows">'+
+        rowHtml("قیمت ورود ← خروج",fmtPrice(t.entryPrice,a.decimals)+" ← "+fmtPrice(t.exitPrice,a.decimals))+
+        rowHtml("لات / لوریج / مارجین",t.lot+" / "+t.leverage+"x / "+fmtUsd(t.marginEntered))+
+        rowHtml("پیپ سود/زیان",t.exitPrice!=null?fmtSignedPips(tradePips(t,t.exitPrice)):"—")+
+        '</div><p class="small dim">باز: '+kabulDateTime(t.openedAt)+(t.closedAt?' · بسته: '+kabulDateTime(t.closedAt):"")+'</p>';
+      if(journalState.editingId===t.id)s+=tradeFormHtml(t,"ذخیره تغییرات");
+      else s+='<div class="btnrow"><button type="button" class="ghost" data-edit="'+t.id+'" aria-label="ویرایش معامله بسته '+t.symbol+'">ویرایش</button>'+
+        (journalState.confirmDeleteId===t.id
+          ?'<button type="button" class="ghost" data-del-yes="'+t.id+'" aria-label="تأیید حذف معامله '+t.symbol+'" style="background:var(--red);color:#fff;border-color:var(--red)">حذف شود؟</button>'
+          :'<button type="button" class="ghost" data-del="'+t.id+'" aria-label="حذف معامله '+t.symbol+'">حذف</button>')+'</div>';
+      return s+'</div>';
+    }).join("");
+  }
+  $("journal").innerHTML=html;
+  /* bind */
+  $("j-add").addEventListener("click",function(){journalState.showAdd=!journalState.showAdd;journalState.editingId=null;renderJournal();});
+  if(journalState.showAdd)bindTradeForm(null);
+  var editing=trades.filter(function(t){return t.id===journalState.editingId;})[0];
+  if(editing)bindTradeForm(editing);
+  function on(id,fn){var e=$(id);if(e)e.addEventListener("click",fn);}
+  on("j-closeall",function(){journalState.confirmBulk=journalState.confirmBulk==="close"?null:"close";renderJournal();});
+  on("j-delall",function(){journalState.confirmBulk=journalState.confirmBulk==="delete"?null:"delete";renderJournal();});
+  on("j-bulk-cancel",function(){journalState.confirmBulk=null;renderJournal();});
+  on("j-closeall-yes",function(){
+    trades.forEach(function(t){if(t.status==="open"){var q=state.quotes[t.symbol];if(q&&q.price!=null){t.status="closed";t.exitPrice=q.price;t.closedAt=new Date().toISOString();}}});
+    saveTrades();journalState.confirmBulk=null;renderJournal();
+  });
+  on("j-delall-yes",function(){trades=[];saveTrades();journalState.confirmBulk=null;renderJournal();});
+  on("j-close-cancel",function(){journalState.closingId=null;renderJournal();});
+  document.querySelectorAll("[data-edit]").forEach(function(b){b.addEventListener("click",function(){journalState.editingId=Number(b.getAttribute("data-edit"));journalState.showAdd=false;journalState.closingId=null;renderJournal();});});
+  document.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",function(){journalState.closingId=Number(b.getAttribute("data-close"));journalState.editingId=null;renderJournal();});});
+  document.querySelectorAll("[data-close-yes]").forEach(function(b){b.addEventListener("click",function(){
+    var id=Number(b.getAttribute("data-close-yes")),exit=parseNum($("j-exit").value);
+    if(!(exit>0)){journalState.notice="قیمت خروج را درست وارد کن.";renderJournal();return;}
+    var t=trades.filter(function(x){return x.id===id;})[0];
+    if(t){t.status="closed";t.exitPrice=exit;t.closedAt=new Date().toISOString();saveTrades();}
+    journalState.closingId=null;journalState.notice="";renderJournal();
+  });});
+  document.querySelectorAll("[data-del]").forEach(function(b){b.addEventListener("click",function(){journalState.confirmDeleteId=Number(b.getAttribute("data-del"));renderJournal();});});
+  document.querySelectorAll("[data-del-yes]").forEach(function(b){b.addEventListener("click",function(){
+    var id=Number(b.getAttribute("data-del-yes"));trades=trades.filter(function(t){return t.id!==id;});
+    saveTrades();journalState.confirmDeleteId=null;renderJournal();
+  });});
+}
+
+/* ================= monthly report ================= */
+var monthlyState={month:null};
+function monthKeyOf(iso){
+  try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kabul",year:"numeric",month:"2-digit"}).format(new Date(iso));}
+  catch(e){return String(iso).slice(0,7);}
+}
+function dayOf(iso){
+  try{return Number(new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kabul",day:"numeric"}).format(new Date(iso)));}
+  catch(e){return new Date(iso).getDate();}
+}
+function monthLabel(key){
+  var p=key.split("-");
+  try{return new Date(Date.UTC(Number(p[0]),Number(p[1])-1,15)).toLocaleDateString("fa-IR",{month:"long",year:"numeric"});}
+  catch(e){return key;}
+}
+function renderMonthly(){
+  var closed=trades.filter(function(t){return t.status==="closed"&&t.exitPrice!=null;});
+  var box=$("monthly");
+  if(!closed.length){
+    box.innerHTML='<div class="card small dim" style="line-height:1.9">هنوز معاملهٔ بسته‌شده‌ای نیست. وقتی معامله‌ای را در «معامله‌های من» ببندی، گزارش ماهانه‌اش اینجا ساخته می‌شود.</div>';
+    return;
+  }
+  var byMonth={};
+  closed.forEach(function(t){var k=monthKeyOf(t.closedAt||t.openedAt);(byMonth[k]=byMonth[k]||[]).push(t);});
+  var keys=Object.keys(byMonth).sort().reverse();
+  if(!monthlyState.month||!byMonth[monthlyState.month])monthlyState.month=keys[0];
+  var list=byMonth[monthlyState.month].slice().sort(function(x,y){return String(y.closedAt).localeCompare(String(x.closedAt));});
+  var pnls=list.map(function(t){return tradePnl(t,t.exitPrice);});
+  var total=pnls.reduce(function(s,p){return s+p;},0);
+  var wins=pnls.filter(function(p){return p>0;}).length,losses=pnls.filter(function(p){return p<0;}).length;
+  var best=Math.max.apply(null,pnls),worst=Math.min.apply(null,pnls);
+  var byDay={};
+  list.forEach(function(t){var d=dayOf(t.closedAt||t.openedAt);byDay[d]=(byDay[d]||0)+tradePnl(t,t.exitPrice);});
+  var days=Object.keys(byDay).map(Number).sort(function(x,y){return x-y;});
+  var maxAbs=Math.max.apply(null,days.map(function(d){return Math.abs(byDay[d]);}).concat([0.01]));
+  var html='<div class="field"><label for="m-select">ماه</label><select id="m-select" aria-label="انتخاب ماه گزارش" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:.65rem .75rem;font-weight:800">'+
+    keys.map(function(k){return '<option value="'+k+'"'+(k===monthlyState.month?" selected":"")+'>'+monthLabel(k)+'</option>';}).join("")+'</select></div>'+
+    '<div class="card rows" style="margin-top:.75rem;padding-top:.25rem;padding-bottom:.25rem">'+
+    rowHtml("سود/زیان قطعی ماه",fmtSignedUsd(total),total>0?"green":total<0?"red":"",true)+
+    rowHtml("تعداد معامله",faNum(list.length)+" معامله")+
+    rowHtml("برد / باخت",faNum(wins)+" برد · "+faNum(losses)+" باخت")+
+    rowHtml("نرخ برد",list.length?fmt(wins/list.length*100,0)+"%":"—","gold")+
+    rowHtml("بهترین معامله",fmtSignedUsd(best),"green")+
+    rowHtml("بدترین معامله",fmtSignedUsd(worst),"red")+
+    '</div>'+
+    '<div class="card" style="margin-top:.75rem"><p style="margin:0;font-weight:800;font-size:.92rem">سود/زیان روزانهٔ '+monthLabel(monthlyState.month)+'</p>'+
+    '<div class="bars">'+days.map(function(d){
+      var val=byDay[d],h=Math.max(4,Math.abs(val)/maxAbs*100);
+      return '<div class="col" title="روز '+d+': '+fmtSignedUsd(val)+'"><div class="bar" style="height:'+h+'%;background:'+(val>=0?"var(--green)":"var(--red)")+'"></div><span class="dlab num">'+d+'</span></div>';
+    }).join("")+'</div>'+
+    '<p class="small dim">'+days.map(function(d){return "روز "+faNum(d)+": "+fmtSignedUsd(byDay[d]);}).join(" · ")+'</p></div>'+
+    '<div class="card" style="margin-top:.75rem"><p style="margin:0 0 .5rem;font-weight:800;font-size:.92rem">معامله‌های این ماه</p>'+
+    '<table class="mini"><thead><tr><th>دارایی</th><th>جهت</th><th>ورود ← خروج</th><th style="text-align:left">سود/زیان</th></tr></thead><tbody>'+
+    list.map(function(t){var a=assetOf(t.symbol),p=tradePnl(t,t.exitPrice);
+      return '<tr><td><span style="display:flex;align-items:center;gap:.4rem">'+iconSVG(t.symbol,26)+'<span>'+esc(a.nameFa)+'<br><span dir="ltr" class="num dim" style="font-size:.7rem">'+t.symbol+'</span></span></span></td>'+
+      '<td class="'+(t.direction==="buy"?"green":"red")+'" style="font-weight:800">'+(t.direction==="buy"?"بای":"سل")+'<br><span class="dim" style="font-weight:500;font-size:.75rem">'+kabulDateTime(t.closedAt||t.openedAt)+'</span></td>'+
+      '<td dir="ltr" class="num" style="text-align:right">'+fmtPrice(t.entryPrice,a.decimals)+' ← '+fmtPrice(t.exitPrice,a.decimals)+'<br><span class="dim" style="font-size:.75rem">'+t.lot+' lot</span></td>'+
+      '<td dir="ltr" class="num '+(p>0?"green":p<0?"red":"")+'" style="text-align:left;font-weight:900">'+fmtSignedUsd(p)+'</td></tr>';}).join("")+
+    '</tbody></table>'+
+    '<button type="button" class="ghost gold-b" id="m-csv" aria-label="دانلود گزارش ماهانه CSV" style="width:100%;margin-top:.75rem">دانلود CSV این ماه</button></div>';
+  if(keys.length>1){
+    html+='<div class="card" style="margin-top:.75rem"><p style="margin:0 0 .5rem;font-weight:800;font-size:.92rem">همهٔ ماه‌ها</p><table class="mini"><thead><tr><th>ماه</th><th>معامله</th><th style="text-align:left">سود/زیان</th></tr></thead><tbody>'+
+    keys.map(function(k){var l=byMonth[k],sum=l.reduce(function(s,t){return s+tradePnl(t,t.exitPrice);},0);
+      return '<tr><td><button type="button" class="linkbtn" data-month="'+k+'" aria-label="دیدن گزارش '+monthLabel(k)+'" style="text-decoration:none;color:'+(k===monthlyState.month?"var(--accent)":"var(--text)")+'">'+monthLabel(k)+'</button></td><td class="num">'+faNum(l.length)+'</td><td dir="ltr" class="num '+(sum>0?"green":sum<0?"red":"")+'" style="text-align:left;font-weight:900">'+fmtSignedUsd(sum)+'</td></tr>';}).join("")+
+    '</tbody></table></div>';
+  }
+  box.innerHTML=html;
+  $("m-select").addEventListener("change",function(){monthlyState.month=$("m-select").value;renderMonthly();});
+  document.querySelectorAll("[data-month]").forEach(function(b){b.addEventListener("click",function(){monthlyState.month=b.getAttribute("data-month");renderMonthly();});});
+  $("m-csv").addEventListener("click",function(){
+    var lines=["symbol,name,direction,lot,leverage,margin_usd,entry,exit,pnl_usd,opened_at,closed_at"];
+    list.forEach(function(t){
+      lines.push([t.symbol,assetOf(t.symbol).nameFa,t.direction,t.lot,t.leverage,t.marginEntered,t.entryPrice,t.exitPrice,tradePnl(t,t.exitPrice).toFixed(2),t.openedAt,t.closedAt||""].join(","));
+    });
+    var blob=new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv;charset=utf-8"});
+    var url=URL.createObjectURL(blob),link=document.createElement("a");
+    link.href=url;link.download="trading-report-"+monthlyState.month+".csv";
+    document.body.appendChild(link);link.click();link.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},2000);
+  });
+}
+
+/* ================= news (browser-direct RSS via rss2json) ================= */
+var USD_UP={EURUSD:-2,GBPUSD:-2,USDJPY:2,XAUUSD:-2,XAGUSD:-1.5,XBRUSD:-1,XTIUSD:-1,US30:-1,NAS100:-1.5,US500:-1};
+var USD_DOWN={EURUSD:2,GBPUSD:2,USDJPY:-2,XAUUSD:2,XAGUSD:1.5,XBRUSD:1,XTIUSD:1,US30:1,NAS100:1.5,US500:1};
+var RISK_OFF={XAUUSD:2,XAGUSD:1,XBRUSD:1.5,XTIUSD:1.5,US30:-2,NAS100:-2,US500:-2,USDJPY:-1.5,EURUSD:-0.5,GBPUSD:-0.5};
+var RISK_ON={US30:2,NAS100:2,US500:2,XAUUSD:-1,USDJPY:1,XBRUSD:0.5,XTIUSD:0.5};
+var THEMES=[
+{id:"rate-hike",impact:"high",test:/rate (hike|increase|rise)|raises? (interest )?rates|hawkish|higher for longer|tightening/i,scores:USD_UP,whyFa:"نرخ بهره بالاتر آمریکا معمولاً دلار را قوی می‌کند و طلا، نقره و شاخص‌های سهام را زیر فشار می‌گذارد."},
+{id:"rate-cut",impact:"high",test:/rate cut|cuts? (interest )?rates|dovish|easing|lower rates/i,scores:USD_DOWN,whyFa:"کاهش نرخ بهره آمریکا معمولاً دلار را ضعیف و طلا و شاخص‌های سهام را تقویت می‌کند."},
+{id:"cpi-hot",impact:"high",test:/(inflation|cpi|pce).{0,40}(rise|rose|higher|hot|above|accelerat|surge|jump)|hotter.than.expected inflation/i,scores:USD_UP,whyFa:"تورم بالاتر از انتظار شانس نرخ بهره بالا را بیشتر می‌کند؛ دلار قوی‌تر و طلا و شاخص‌ها معمولاً زیر فشار می‌روند."},
+{id:"cpi-cool",impact:"high",test:/(inflation|cpi|pce).{0,40}(fall|fell|lower|cool|below|eases|slows|declin)|cooler.than.expected inflation/i,scores:USD_DOWN,whyFa:"تورم پایین‌تر از انتظار راه را برای کاهش نرخ بهره باز می‌کند؛ دلار ضعیف‌تر و طلا و شاخص‌ها معمولاً تقویت می‌شوند."},
+{id:"jobs-strong",impact:"high",test:/(jobs|payrolls|nfp|employment).{0,40}(strong|beat|above|surge|added more|robust)|unemployment (falls|drops|lower)/i,scores:Object.assign({},USD_UP,{US30:0.5,NAS100:0,US500:0.5}),whyFa:"بازار کار قوی آمریکا دلار را تقویت می‌کند و نیاز به کاهش نرخ بهره را کمتر می‌کند."},
+{id:"jobs-weak",impact:"high",test:/(jobs|payrolls|nfp|employment).{0,40}(weak|miss|below|slow|disappoint)|unemployment (rises|jumps|higher)/i,scores:Object.assign({},USD_DOWN,{US30:-1,NAS100:-1,US500:-1}),whyFa:"بازار کار ضعیف آمریکا دلار را زیر فشار می‌گذارد و نگرانی از رکود، شاخص‌ها را هم پایین می‌کشد."},
+{id:"opec-cut",impact:"high",test:/opec.{0,50}(cut|reduce|extend.*cut|lower output)|output cut|production cut/i,scores:{XBRUSD:2.5,XTIUSD:2.5},whyFa:"کاهش تولید اوپک عرضه نفت را کم می‌کند و معمولاً قیمت نفت برنت و WTI را بالا می‌برد."},
+{id:"opec-more",impact:"high",test:/opec.{0,50}(increase|raise|boost|more output|unwind)|output increase|raise production/i,scores:{XBRUSD:-2.5,XTIUSD:-2.5},whyFa:"افزایش تولید اوپک عرضه را بیشتر می‌کند و معمولاً قیمت نفت را پایین می‌آورد."},
+{id:"oil-draw",impact:"medium",test:/(crude|oil) (inventories|stockpiles).{0,30}(fall|fell|drop|draw|declin)|inventory draw/i,scores:{XBRUSD:1.5,XTIUSD:1.5},whyFa:"کم شدن موجودی نفت آمریکا یعنی تقاضا از عرضه جلو زده و معمولاً به نفع قیمت نفت است."},
+{id:"oil-build",impact:"medium",test:/(crude|oil) (inventories|stockpiles).{0,30}(rise|rose|build|jump|increas)|inventory build/i,scores:{XBRUSD:-1.5,XTIUSD:-1.5},whyFa:"زیاد شدن موجودی نفت آمریکا نشانه عرضه اضافی است و معمولاً قیمت نفت را زیر فشار می‌گذارد."},
+{id:"war",impact:"high",test:/war|missile|airstrike|invasion|sanctions|geopolitical|tensions? (rise|escalat)|attack on/i,scores:RISK_OFF,whyFa:"تنش و جنگ معمولاً نفت و طلا را به‌عنوان دارایی امن بالا می‌برد و شاخص‌های سهام را پایین می‌کشد."},
+{id:"ceasefire",impact:"medium",test:/ceasefire|peace deal|truce|de.escalation/i,scores:{XBRUSD:-1.5,XTIUSD:-1.5,XAUUSD:-1,US30:1.5,NAS100:1.5,US500:1.5},whyFa:"آتش‌بس و آرام شدن تنش معمولاً قیمت نفت و طلا را پایین و شاخص‌های سهام را بالا می‌برد."},
+{id:"dollar-up",impact:"medium",test:/dollar (rises|rose|strengthens|gains|climbs|jumps|surges)|strong dollar/i,scores:USD_UP,whyFa:"دلار قوی‌تر معمولاً طلا، نفت و جفت‌ارزهای مقابل دلار را پایین و دلار/ین را بالا می‌برد."},
+{id:"dollar-down",impact:"medium",test:/dollar (falls|fell|weakens|drops|slides|declines)|weak dollar/i,scores:USD_DOWN,whyFa:"دلار ضعیف‌تر معمولاً طلا، نفت و یورو/دلار را بالا و دلار/ین را پایین می‌برد."},
+{id:"stocks-rally",impact:"medium",test:/(stocks|shares|dow|nasdaq|s&p).{0,30}(rally|surge|jump|soar|gain|rise|climb|record high)|earnings beat/i,scores:RISK_ON,whyFa:"رشد بورس آمریکا و سود بهتر شرکت‌ها شاخص‌های داوجونز، نزدک و اس‌اندپی را تقویت می‌کند."},
+{id:"stocks-fall",impact:"medium",test:/(stocks|shares|dow|nasdaq|s&p).{0,30}(fall|drop|slide|tumble|selloff|plunge|decline)|earnings miss/i,scores:{US30:-2,NAS100:-2,US500:-2,XAUUSD:0.5},whyFa:"افت بورس آمریکا شاخص‌ها را پایین می‌کشد و گاهی پول را به سمت طلا می‌برد."},
+{id:"gold-up",impact:"medium",test:/gold (rises|rose|gains|climbs|jumps|surges|record)|silver (rises|gains|jumps)/i,scores:{XAUUSD:1.5,XAGUSD:1},whyFa:"خبر مثبت برای طلا معمولاً از تقاضای دارایی امن یا دلار ضعیف می‌آید و نقره هم اغلب همراهش حرکت می‌کند."},
+{id:"gold-down",impact:"medium",test:/gold (falls|fell|drops|slides|declines)|silver (falls|drops|slides)/i,scores:{XAUUSD:-1.5,XAGUSD:-1},whyFa:"افت طلا معمولاً با دلار قوی‌تر یا کم شدن تقاضای دارایی امن همراه است."},
+{id:"oil-up",impact:"medium",test:/(oil|crude|brent|wti) (prices? )?(rises|rose|gains|climbs|jumps|surges|spikes)/i,scores:{XBRUSD:1.5,XTIUSD:1.5},whyFa:"خبر مثبت برای نفت معمولاً از کمبود عرضه یا تقاضای قوی‌تر می‌آید."},
+{id:"oil-down",impact:"medium",test:/(oil|crude|brent|wti) (prices? )?(falls|fell|drops|slides|declines|tumbles)/i,scores:{XBRUSD:-1.5,XTIUSD:-1.5},whyFa:"افت نفت معمولاً از عرضه زیاد یا نگرانی درباره تقاضا می‌آید."},
+{id:"china",impact:"medium",test:/china.{0,40}(stimulus|demand|growth|recovery|imports rise)/i,scores:{XBRUSD:1,XTIUSD:1,XAGUSD:0.5,US30:0.5},whyFa:"تقاضای قوی‌تر چین، به‌عنوان بزرگ‌ترین واردکننده نفت، معمولاً به نفع قیمت نفت است."},
+{id:"recession",impact:"medium",test:/recession|slowdown|growth (fears|concerns|weakens)/i,scores:{US30:-1.5,NAS100:-1.5,US500:-1.5,XBRUSD:-1,XTIUSD:-1,XAUUSD:1},whyFa:"نگرانی از رکود تقاضای نفت و سود شرکت‌ها را کم می‌کند و طلا را به‌عنوان دارایی امن تقویت می‌کند."}
+];
+var ASSET_KEYWORDS={XBRUSD:/brent|crude oil|oil prices?|opec/i,XTIUSD:/wti|crude oil|oil prices?|opec|shale/i,XAUUSD:/gold/i,XAGUSD:/silver/i,EURUSD:/euro|ecb|eurozone/i,GBPUSD:/pound|sterling|bank of england|\bboe\b/i,USDJPY:/yen|bank of japan|\bboj\b/i,US30:/dow jones|\bdow\b/i,NAS100:/nasdaq|tech stocks/i,US500:/s&p|wall street|stocks|shares/i};
+function analyzeNews(item){
+  var text=item.title+" "+item.summary;
+  var detected=ASSETS.map(function(a){return a.symbol;}).filter(function(s){return ASSET_KEYWORDS[s].test(text);});
+  var assets=item.tags.slice();detected.forEach(function(s){if(assets.indexOf(s)<0)assets.push(s);});
+  var scores={},why=[],maxImpact=0,high=false;
+  THEMES.forEach(function(theme){
+    if(!theme.test.test(text))return;
+    Object.keys(theme.scores).forEach(function(sym){scores[sym]=(scores[sym]||0)+theme.scores[sym];});
+    if(why.length<2)why.push(theme.whyFa);
+    if(theme.impact==="high")high=true;
+    maxImpact=Math.max(maxImpact,theme.impact==="high"?3:2);
+  });
+  var focus=assets.length?assets:ASSETS.map(function(a){return a.symbol;});
+  var perAsset=focus.map(function(s){return{symbol:s,score:scores[s]||0};}).filter(function(p){return p.score!==0;})
+    .sort(function(x,y){return Math.abs(y.score)-Math.abs(x.score);}).slice(0,6);
+  var total=focus.reduce(function(s,sym){return s+(scores[sym]||0);},0)/Math.max(1,focus.length);
+  var direction=total>0.35?"up":total<-0.35?"down":"neutral";
+  var upProb=direction==="neutral"?50:Math.round(50+Math.max(-24,Math.min(24,total*9)));
+  return{assets:assets,perAsset:perAsset,direction:direction,upProb:upProb,
+    strength:maxImpact>=3?"زیاد":maxImpact===2?"متوسط":"کم",highImpact:high,
+    why:why.length?why:["این خبر اثر مستقیم و روشنی بر این بازارها ندارد؛ حرکت قیمت بیشتر به خبرهای بعدی و واکنش بازار بستگی دارد."]};
+}
+var NEWS_FEEDS=[
+{url:"https://www.cnbc.com/id/100003114/device/rss/rss.html",source:"CNBC",tags:[]},
+{url:"https://oilprice.com/rss/main",source:"OilPrice.com",tags:["XBRUSD","XTIUSD"]},
+{url:"https://www.fxstreet.com/rss/news",source:"FXStreet",tags:[]}];
+var newsState={items:[],loadedAt:0,loading:false,asset:"all",dir:"all",openId:null,errors:[]};
+function stripHtml(s){return String(s||"").replace(/<[^>]+>/g," ").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g," ").trim();}
+function relTime(iso){
+  if(!iso)return"";
+  var min=Math.floor((Date.now()-new Date(iso).getTime())/60000);
+  if(min<1)return"همین حالا";if(min<60)return faNum(min)+" دقیقه پیش";
+  var h=Math.floor(min/60);if(h<24)return faNum(h)+" ساعت پیش";
+  return faNum(Math.floor(h/24))+" روز پیش";
+}
+function loadNews(force){
+  if(newsState.loading)return;
+  if(!force&&newsState.items.length&&Date.now()-newsState.loadedAt<5*60*1000){renderNews();return;}
+  newsState.loading=true;
+  $("newslist").innerHTML='<div class="card small dim">در حال گرفتن خبرهای زنده…</div>';
+  var errors=[];
+  Promise.all(NEWS_FEEDS.map(function(feed){
+    return fetchJson("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(feed.url),15000)
+    .then(function(data){
+      return (data.items||[]).filter(function(i){return i.title&&i.link&&i.link.indexOf("http")===0;}).slice(0,12).map(function(i){
+        var when=i.pubDate?new Date(String(i.pubDate).replace(" ","T")+"Z"):null;
+        return{id:feed.source+"-"+(i.guid||i.link),title:stripHtml(i.title),summary:stripHtml(i.description).slice(0,400),
+          link:i.link,source:feed.source,publishedAt:when&&!isNaN(when.getTime())?when.toISOString():null,tags:feed.tags};
+      });
+    }).catch(function(e){errors.push(feed.source+": "+e.message);return[];});
+  })).then(function(results){
+    var seen={},items=[];
+    results.forEach(function(list){list.forEach(function(i){var k=i.title.toLowerCase();if(!seen[k]){seen[k]=1;items.push(i);}});});
+    items.sort(function(x,y){return String(y.publishedAt||"").localeCompare(String(x.publishedAt||""));});
+    newsState.items=items.slice(0,36);newsState.loadedAt=Date.now();newsState.errors=errors;newsState.loading=false;
+    renderNews();
+  });
+}
+function renderNews(){
+  $("newsassets").innerHTML='<button type="button" data-nasset="all" aria-label="همه دارایی‌ها" class="'+(newsState.asset==="all"?"on":"")+'">همه</button>'+
+    ASSETS.map(function(a){return '<button type="button" data-nasset="'+a.symbol+'" aria-label="خبرهای '+esc(a.nameFa)+'" class="'+(newsState.asset===a.symbol?"on":"")+'">'+esc(a.nameFa)+'</button>';}).join("");
+  $("newsdirs").innerHTML=[["all","همه اثرها"],["up","صعودی"],["down","نزولی"],["neutral","خنثی"]].map(function(p){
+    return '<button type="button" data-ndir="'+p[0]+'" aria-label="فیلتر '+p[1]+'" class="'+(newsState.dir===p[0]?"on":"")+'">'+p[1]+'</button>';}).join("");
+  document.querySelectorAll("[data-nasset]").forEach(function(b){b.addEventListener("click",function(){newsState.asset=b.getAttribute("data-nasset");renderNews();});});
+  document.querySelectorAll("[data-ndir]").forEach(function(b){b.addEventListener("click",function(){newsState.dir=b.getAttribute("data-ndir");renderNews();});});
+  var box=$("newslist");
+  if(!newsState.items.length){
+    box.innerHTML='<div class="card" style="line-height:1.9"><b>خبر زنده نیامد.</b><p class="small dim">اتصال مرورگر به منبع‌های خبر برقرار نشد'+(newsState.errors.length?' (<span dir="ltr" class="num">'+esc(newsState.errors.join(" · "))+'</span>)':"")+'. اینترنت را بررسی کن و دوباره تلاش کن. راهنمای اثر خبرها پایین همین صفحه هست.</p><button type="button" class="ghost gold-b" id="news-retry" aria-label="تلاش دوباره برای خبرها">تلاش دوباره</button></div>';
+    $("news-retry").addEventListener("click",function(){loadNews(true);});
+    return;
+  }
+  var analyzed=newsState.items.map(function(item){return{item:item,a:analyzeNews(item)};});
+  var filtered=analyzed.filter(function(x){
+    if(newsState.asset!=="all"&&x.a.assets.indexOf(newsState.asset)<0)return false;
+    if(newsState.dir!=="all"&&x.a.direction!==newsState.dir)return false;
+    return true;
+  });
+  var head='<p class="small dim">'+faNum(filtered.length)+' خبر · آخرین به‌روزرسانی '+kabulTime(new Date(newsState.loadedAt).toISOString(),true)+' کابل · <button type="button" class="linkbtn" id="news-refresh" aria-label="تازه‌سازی خبرها">تازه‌سازی</button>'+
+    (newsState.errors.length?' · <span class="gold">یک منبع جواب نداد: <span dir="ltr" class="num">'+esc(newsState.errors.join(" · "))+'</span></span>':"")+'</p>';
+  if(!filtered.length){box.innerHTML=head+'<div class="card small dim">برای این فیلتر خبری نیست؛ فیلتر را عوض کن.</div>';}
+  else box.innerHTML=head+filtered.map(function(x){
+    var item=x.item,a=x.a,open=newsState.openId===item.id;
+    var badge=a.direction==="up"?'<span class="dirbadge" style="background:var(--green)">▲ صعودی '+faNum(a.upProb)+'٪</span>'
+      :a.direction==="down"?'<span class="dirbadge" style="background:var(--red)">▼ نزولی '+faNum(100-a.upProb)+'٪</span>'
+      :'<span class="dirbadge" style="background:#6b7280">● خنثی</span>';
+    var s='<article class="card news-card"><div style="display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;justify-content:space-between">'+
+      '<span class="small dim"><b dir="ltr">'+esc(item.source)+'</b>'+(item.publishedAt?' · '+relTime(item.publishedAt)+' · '+kabulDateTime(item.publishedAt)+' کابل':"")+(a.highImpact?' · <span class="red" style="font-weight:900">اثر زیاد</span>':"")+'</span>'+badge+'</div>'+
+      '<h3>'+esc(item.title)+'</h3>';
+    if(item.summary)s+='<p class="sum">'+esc(item.summary)+'</p>';
+    if(a.assets.length)s+='<p style="display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0">'+a.assets.slice(0,6).map(function(sym){
+      return '<span style="display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--border);border-radius:999px;padding:.15rem .55rem .15rem .2rem;font-size:.78rem;font-weight:800">'+iconSVG(sym,20)+esc(assetOf(sym).nameFa)+'</span>';}).join("")+'</p>';
+    s+='<div><div class="probbar" role="img" aria-label="شانس بالا رفتن '+a.upProb+' درصد"><div style="width:'+a.upProb+'%;background:var(--green)"></div><div style="width:'+(100-a.upProb)+'%;background:var(--red)"></div></div>'+
+      '<p class="small" style="display:flex;justify-content:space-between;margin:.3rem 0"><span class="green" style="font-weight:800">شانس بالا رفتن '+faNum(a.upProb)+'٪</span><span class="red" style="font-weight:800">پایین آمدن '+faNum(100-a.upProb)+'٪</span></p></div>'+
+      '<p style="line-height:1.9;margin:.4rem 0">'+esc(a.why[0])+'</p>'+
+      '<div class="btnrow"><button type="button" class="ghost" data-news-open="'+esc(item.id)+'" aria-label="جزئیات اثر خبر">'+(open?"بستن جزئیات":"جزئیات اثر بر هر دارایی")+'</button>'+
+      '<a class="ghost" style="flex:1;min-width:6.5rem;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center" href="'+esc(item.link)+'" target="_blank" rel="noreferrer" aria-label="خواندن خبر در منبع">خواندن در منبع</a></div>';
+    if(open){
+      s+='<div class="specbox"><p style="margin:0"><b>اثر برآوردی بر هر دارایی</b> <span class="dim small">(قدرت اثر: '+a.strength+' · برآورد خودکار از روی تیتر، نه سیگنال)</span></p>';
+      if(a.perAsset.length)s+=a.perAsset.map(function(p){
+        return '<p style="display:flex;align-items:center;gap:.5rem;margin:.35rem 0">'+iconSVG(p.symbol,26)+'<span style="flex:1">'+esc(assetOf(p.symbol).nameFa)+' <span dir="ltr" class="num dim" style="font-size:.72rem">'+p.symbol+'</span></span><b class="'+(p.score>0?"green":"red")+'">'+(p.score>0?"▲ احتمال بالا رفتن":"▼ احتمال پایین آمدن")+'</b></p>';
+      }).join("");
+      else s+='<p class="small dim">اثر مستقیم روشنی بر این ۱۰ دارایی دیده نمی‌شود.</p>';
+      if(a.why[1])s+='<p style="line-height:1.9">'+esc(a.why[1])+'</p>';
+      s+='<p class="small dim" style="margin-bottom:0">بازار گاهی برعکس برآورد حرکت می‌کند، چون خبر از قبل در قیمت حساب شده یا خبر مهم‌تری هم‌زمان می‌آید. همیشه حد ضرر بگذار.</p></div>';
+    }
+    return s+'</article>';
+  }).join("");
+  var r=$("news-refresh");if(r)r.addEventListener("click",function(){loadNews(true);});
+  document.querySelectorAll("[data-news-open]").forEach(function(b){b.addEventListener("click",function(){
+    var id=b.getAttribute("data-news-open");newsState.openId=newsState.openId===id?null:id;renderNews();
+  });});
+}
+
+/* ================= chart: own canvas + drawings ================= */
+var TFS=[["1m",60000,"1"],["5m",300000,"5"],["15m",900000,"15"],["30m",1800000,"30"],["1h",3600000,"60"],["2h",7200000,"120"],["4h",14400000,"240"],["12h",43200000,"720"],["1d",86400000,"D"],["1w",604800000,"W"]];
+function tfMs(tf){for(var i=0;i<TFS.length;i++)if(TFS[i][0]===tf)return TFS[i][1];return 3600000;}
+var DRAW_KEY="gh-trade-drawings-v1";
+var chart={mode:"own",symbol:"XBRUSD",tf:"1h",candles:[],source:"",loading:false,error:"",
+  view:{end:0,count:90},tool:"pan",magnet:true,drawings:load(DRAW_KEY,{}),selectedId:null,
+  draft:null,drag:null,pointers:{},pinch:null,cross:null,undoStack:[],showList:false,
+  smc:{bos:true,ob:true,fvg:true,liq:true},pendingText:null,tvLoaded:false,tvKey:""};
+if(!chart.drawings||typeof chart.drawings!=="object")chart.drawings={};
+function drawingsOf(){return chart.drawings[chart.symbol]||[];}
+function saveDrawings(){chart.drawings[chart.symbol]=drawingsOf();store(DRAW_KEY,chart.drawings);}
+function pushUndo(){chart.undoStack.push(JSON.stringify(drawingsOf()));if(chart.undoStack.length>50)chart.undoStack.shift();}
+var TOOLS=[
+["pan","جابه‌جایی چارت (دست)","M8 12V5.5a1.5 1.5 0 0 1 3 0V11m0-6.5v-1a1.5 1.5 0 0 1 3 0V11m0-6a1.5 1.5 0 0 1 3 0v7m0-4a1.5 1.5 0 0 1 3 0v5a7 7 0 0 1-7 7h-1c-2.5 0-4-1-5.5-3.5L4.6 13c-.5-1 .8-2 1.7-1.3L8 13"],
+["trend","خط روند","M4 20L20 4M4 20h.01M20 4h.01"],
+["hline","خط افقی","M3 12h18M12 12h.01"],
+["rect","ناحیه (مستطیل)","M4 6h16v12H4z"],
+["measure","اندازه‌گیری","M4 17h16M4 17v-4M20 17v-4M8 17v-2.5M12 17v-2.5M16 17v-2.5"],
+["text","متن","M5 5h14M12 5v14M9 19h6"],
+["magnet","آهن‌ربا (چسبیدن به کندل)","M6 3v8a6 6 0 0 0 12 0V3M6 3h4v5H6zM14 3h4v5h-4z"],
+["undo","برگرداندن آخرین تغییر","M8 5L4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3"],
+["list","رسم‌های من","M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"],
+["clear","پاک کردن همهٔ رسم‌ها","M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"]];
+function toolIcon(path){return '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';}
+function renderToolbar(){
+  $("toolbar").innerHTML=TOOLS.map(function(t){
+    var on=(t[0]===chart.tool)||(t[0]==="magnet"&&chart.magnet)||(t[0]==="list"&&chart.showList);
+    return '<button type="button" data-tool="'+t[0]+'" aria-label="'+t[1]+'" title="'+t[1]+'" aria-pressed="'+!!on+'" class="'+(on?"on":"")+'">'+toolIcon(t[2])+'</button>';
+  }).join("");
+  document.querySelectorAll("[data-tool]").forEach(function(b){b.addEventListener("click",function(){pickTool(b.getAttribute("data-tool"));});});
+  $("fsbtn").innerHTML=toolIcon("M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5");
+}
+var clearArm=false;
+function pickTool(tool){
+  if(tool==="magnet"){chart.magnet=!chart.magnet;renderToolbar();return;}
+  if(tool==="undo"){
+    var prev=chart.undoStack.pop();
+    if(prev!=null){chart.drawings[chart.symbol]=JSON.parse(prev);chart.selectedId=null;saveDrawings();drawChart();renderEditBar();renderDrawList();}
+    return;
+  }
+  if(tool==="list"){chart.showList=!chart.showList;renderToolbar();renderDrawList();return;}
+  if(tool==="clear"){
+    if(!drawingsOf().length)return;
+    if(!clearArm){clearArm=true;$("chartnote").innerHTML='<span class="red" style="font-weight:900">همهٔ رسم‌های '+esc(assetOf(chart.symbol).nameFa)+' پاک شود؟ دوباره روی سطل بزن تا پاک شود.</span>';setTimeout(function(){clearArm=false;renderChartNote();},4000);return;}
+    clearArm=false;pushUndo();chart.drawings[chart.symbol]=[];chart.selectedId=null;saveDrawings();drawChart();renderEditBar();renderDrawList();renderChartNote();return;
+  }
+  chart.tool=tool;chart.selectedId=null;renderToolbar();renderEditBar();drawChart();
+}
+function renderChartNote(){
+  var a=assetOf(chart.symbol);
+  if(chart.mode==="tv"){$("chartnote").textContent="چارت تریدینگ‌ویو برای "+a.nameFa+" ("+a.tv+")";return;}
+  $("chartnote").innerHTML="چارت "+esc(a.nameFa)+" ("+a.symbol+") · تایم‌فریم <span dir='ltr' class='num'>"+chart.tf+"</span>"+
+    (chart.loading?" · در حال گرفتن کندل‌ها…":chart.error?' · <span class="red" style="font-weight:800">'+esc(chart.error)+'</span> <button type="button" class="linkbtn" id="candle-retry">تلاش دوباره</button>'
+    :chart.source?' · منبع کندل: <span dir="ltr" class="num">'+esc(chart.source)+'</span> · '+faNum(drawingsOf().length)+' رسم ذخیره‌شده':"");
+  var r=$("candle-retry");if(r)r.addEventListener("click",loadCandles);
+}
+function syncChartAsset(){
+  chart.symbol=state.symbol;
+  $("chartassets").innerHTML=ASSETS.map(function(a){
+    return '<button type="button" data-casset="'+a.symbol+'" aria-label="چارت '+esc(a.nameFa)+'" class="'+(a.symbol===chart.symbol?"on":"")+'" style="display:inline-flex;align-items:center;gap:.35rem">'+iconSVG(a.symbol,20)+esc(a.nameFa)+'</button>';
+  }).join("");
+  document.querySelectorAll("[data-casset]").forEach(function(b){b.addEventListener("click",function(){
+    pickAsset(b.getAttribute("data-casset"));syncChartAsset();
+    if(chart.mode==="own")loadCandles();else loadTV(true);
+  });});
+  $("mode-own").className=chart.mode==="own"?"on":"";
+  $("mode-tv").className=chart.mode==="tv"?"on":"";
+  $("ownchart").hidden=chart.mode!=="own";
+  $("tvchart").hidden=chart.mode!=="tv";
+  renderChartNote();renderDrawList();renderEditBar();
+}
+function setChartMode(mode){
+  chart.mode=mode;syncChartAsset();
+  if(mode==="own"){resizeChart();if(!chart.candles.length||chart.candleSymbol!==chart.symbol)loadCandles();else drawChart();}
+  else loadTV();
+}
+/* ---- candles ---- */
+function cleanCandles(rows,bucketMs){
+  var out=rows.filter(function(d){return[d.o,d.h,d.l,d.c].every(function(n){return isFinite(n)&&n>0;});})
+    .sort(function(x,y){return x.t-y.t;});
+  if(bucketMs){
+    var map={},order=[];
+    out.forEach(function(cd){
+      var key=Math.floor(cd.t/bucketMs)*bucketMs;
+      if(!map[key]){map[key]={t:key,o:cd.o,h:cd.h,l:cd.l,c:cd.c};order.push(key);}
+      else{map[key].h=Math.max(map[key].h,cd.h);map[key].l=Math.min(map[key].l,cd.l);map[key].c=cd.c;}
+    });
+    out=order.map(function(k){return map[k];});
+  }
+  return out.slice(-1000);
+}
+function bitgetCandles(a,tf){
+  if(!a.bitget)return Promise.reject(new Error("no Bitget symbol"));
+  var conf={"1m":"1m","5m":"5m","15m":"15m","30m":"30m","1h":"1H","2h":"1H","4h":"4H","12h":"12H","1d":"1D","1w":"1W"};
+  return fetchJson("https://api.bitget.com/api/v2/mix/market/candles?symbol="+a.bitget+"&productType=USDT-FUTURES&granularity="+conf[tf]+"&limit=1000")
+  .then(function(data){
+    var rows=(data.data||[]).map(function(r){return{t:Number(r[0]),o:Number(r[1]),h:Number(r[2]),l:Number(r[3]),c:Number(r[4])};});
+    var candles=cleanCandles(rows,tf==="2h"?7200000:null);
+    if(!candles.length)throw new Error("Bitget returned no candles");
+    return{candles:candles,source:"Bitget"};
+  });
+}
+function gateCandles(a,tf){
+  if(!a.gate)return Promise.reject(new Error("no Gate contract"));
+  var conf={"1m":"1m","5m":"5m","15m":"15m","30m":"30m","1h":"1h","2h":"1h","4h":"4h","12h":"4h","1d":"1d","1w":"7d"};
+  return fetchJson("https://api.gateio.ws/api/v4/futures/usdt/candlesticks?contract="+a.gate+"&interval="+conf[tf]+"&limit=1000")
+  .then(function(data){
+    var rows=(Array.isArray(data)?data:[]).map(function(d){return{t:d.t*1000,o:Number(d.o),h:Number(d.h),l:Number(d.l),c:Number(d.c)};});
+    var candles=cleanCandles(rows,tf==="2h"?7200000:tf==="12h"?43200000:null);
+    if(!candles.length)throw new Error("Gate returned no candles");
+    return{candles:candles,source:"Gate.io"};
+  });
+}
+function okxCandles(a,tf){
+  if(!a.okx)return Promise.reject(new Error("no OKX symbol"));
+  var conf={"1m":"1m","5m":"5m","15m":"15m","30m":"30m","1h":"1H","2h":"1H","4h":"4H","12h":"12H","1d":"1D","1w":"1W"};
+  return fetchJson("https://www.okx.com/api/v5/market/history-candles?instId="+a.okx+"&bar="+conf[tf]+"&limit=300")
+  .then(function(data){
+    var rows=(data.data||[]).map(function(r){return{t:Number(r[0]),o:Number(r[1]),h:Number(r[2]),l:Number(r[3]),c:Number(r[4])};});
+    var candles=cleanCandles(rows,tf==="2h"?7200000:null);
+    if(!candles.length)throw new Error("OKX returned no candles");
+    return{candles:candles,source:"OKX"};
+  });
+}
+function loadCandles(){
+  var a=assetOf(chart.symbol),tf=chart.tf,sym=chart.symbol;
+  chart.loading=true;chart.error="";renderChartNote();drawChart();
+  var attempts=[function(){return bitgetCandles(a,tf);},function(){return gateCandles(a,tf);},function(){return okxCandles(a,tf);}];
+  var errors=[];
+  (function next(i){
+    if(i>=attempts.length){
+      chart.loading=false;chart.error="کندل‌ها نیامدند ("+errors.join(" · ")+")";renderChartNote();drawChart();return;
+    }
+    attempts[i]().then(function(res){
+      if(sym!==chart.symbol||tf!==chart.tf)return;
+      chart.candles=res.candles;chart.source=res.source;chart.candleSymbol=sym;chart.candleTf=tf;
+      chart.view.end=res.candles.length-1;chart.view.count=Math.min(90,res.candles.length);
+      chart.loading=false;renderChartNote();resizeChart();
+    }).catch(function(e){if(!/^no (Bitget|Gate|OKX)/.test(e.message))errors.push(e.message);next(i+1);});
+  })(0);
+}
+function updateChartLiveCandle(){
+  if(!chart.candles.length||chart.candleSymbol!==chart.symbol)return;
+  var q=state.quotes[chart.symbol];if(!q||q.price==null||q.stale)return;
+  var last=chart.candles[chart.candles.length-1],now=Date.now(),bucket=Math.floor(now/tfMs(chart.tf))*tfMs(chart.tf);
+  if(bucket>last.t&&bucket-last.t<=tfMs(chart.tf)*2){
+    chart.candles.push({t:bucket,o:last.c,h:q.price,l:q.price,c:q.price});
+    if(chart.view.end>=chart.candles.length-2)chart.view.end=chart.candles.length-1;
+  }else{
+    last.c=q.price;last.h=Math.max(last.h,q.price);last.l=Math.min(last.l,q.price);
+  }
+  if(state.tab==="chart"&&chart.mode==="own")drawChart();
+}
+/* ---- geometry ---- */
+var plot={w:0,h:0,axisW:66,timeH:24,min:0,max:1};
+function visibleRange(){
+  var n=chart.candles.length;
+  var end=Math.max(0,Math.min(n-1+Math.round(chart.view.count*0.15),chart.view.end));
+  var start=end-chart.view.count+1;
+  return{start:start,end:end};
+}
+function computeScale(){
+  var r=visibleRange(),min=Infinity,max=-Infinity;
+  for(var i=Math.max(0,r.start);i<=Math.min(chart.candles.length-1,r.end);i++){
+    min=Math.min(min,chart.candles[i].l);max=Math.max(max,chart.candles[i].h);
+  }
+  if(!isFinite(min)){min=0;max=1;}
+  var pad=(max-min)*0.08||max*0.01||1;
+  plot.min=min-pad;plot.max=max+pad;
+  return r;
+}
+function xOfIndex(i,r){var pw=plot.w-plot.axisW;return (i-r.start+0.5)*(pw/chart.view.count);}
+function indexOfX(x,r){var pw=plot.w-plot.axisW;return r.start+(x/(pw/chart.view.count))-0.5;}
+function yOfPrice(p){var ph=plot.h-plot.timeH;return ph-((p-plot.min)/(plot.max-plot.min))*ph;}
+function priceOfY(y){var ph=plot.h-plot.timeH;return plot.min+((ph-y)/ph)*(plot.max-plot.min);}
+function indexOfTime(t){
+  var c=chart.candles;if(!c.length)return 0;
+  if(t<=c[0].t)return (t-c[0].t)/tfMs(chart.tf);
+  if(t>=c[c.length-1].t)return c.length-1+(t-c[c.length-1].t)/tfMs(chart.tf);
+  var lo=0,hi=c.length-1;
+  while(hi-lo>1){var mid=(lo+hi)>>1;if(c[mid].t<=t)lo=mid;else hi=mid;}
+  var span=c[hi].t-c[lo].t||1;
+  return lo+(t-c[lo].t)/span;
+}
+function timeOfIndex(i){
+  var c=chart.candles;if(!c.length)return Date.now();
+  if(i<=0)return c[0].t+i*tfMs(chart.tf);
+  if(i>=c.length-1)return c[c.length-1].t+(i-(c.length-1))*tfMs(chart.tf);
+  var lo=Math.floor(i),frac=i-lo;
+  return c[lo].t+(c[lo+1].t-c[lo].t)*frac;
+}
+function pointXY(p,r){return{x:xOfIndex(indexOfTime(p.t),r),y:yOfPrice(p.price)};}
+function snapPoint(x,y,r){
+  var idx=indexOfX(x,r),price=priceOfY(y);
+  var ci=Math.max(0,Math.min(chart.candles.length-1,Math.round(idx)));
+  var candle=chart.candles[ci];
+  var t=candle?candle.t:timeOfIndex(idx);
+  if(chart.magnet&&candle){
+    var best=null,bestD=1e9;
+    [candle.o,candle.h,candle.l,candle.c].forEach(function(p){
+      var d=Math.abs(yOfPrice(p)-y);if(d<bestD){bestD=d;best=p;}
+    });
+    if(bestD<16)price=best;
+  }
+  return{t:t,price:price,index:ci};
+}
+/* ---- SMC ---- */
+function computeSMC(){
+  var c=chart.candles,out={lines:[],zones:[]};
+  if(c.length<20)return out;
+  var swings=[];
+  for(var i=3;i<c.length-3;i++){
+    var isHigh=true,isLow=true;
+    for(var k=1;k<=3;k++){
+      if(c[i].h<c[i-k].h||c[i].h<c[i+k].h)isHigh=false;
+      if(c[i].l>c[i-k].l||c[i].l>c[i+k].l)isLow=false;
+    }
+    if(isHigh)swings.push({i:i,type:"high",price:c[i].h});
+    if(isLow)swings.push({i:i,type:"low",price:c[i].l});
+  }
+  /* BOS / CHoCH */
+  var trend=0,breaks=[];
+  swings.forEach(function(s){
+    for(var j=s.i+1;j<c.length;j++){
+      var broke=s.type==="high"?c[j].c>s.price:c[j].c<s.price;
+      if(broke){
+        var dir=s.type==="high"?1:-1;
+        breaks.push({from:s.i,to:j,price:s.price,dir:dir,label:trend!==0&&dir!==trend?"CHoCH":"BOS"});
+        trend=dir;break;
+      }
+    }
+  });
+  breaks.slice(-6).forEach(function(b){
+    out.lines.push({kind:"bos",x1:b.from,x2:b.to,price:b.price,label:b.label,color:b.dir>0?"#16c784":"#ea3943"});
+    /* order block: last opposite candle before the break leg */
+    for(var j=b.to;j>Math.max(0,b.to-12);j--){
+      var cd=c[j],opp=b.dir>0?cd.c<cd.o:cd.c>cd.o;
+      if(opp){out.zones.push({kind:"ob",x1:j,x2:Math.min(c.length-1,j+40),top:cd.h,bottom:cd.l,label:"OB",color:b.dir>0?"rgba(22,199,132,":"rgba(234,57,67,"});break;}
+    }
+  });
+  /* FVG */
+  var fvgs=[];
+  for(var i2=2;i2<c.length;i2++){
+    if(c[i2].l>c[i2-2].h)fvgs.push({x1:i2-1,top:c[i2].l,bottom:c[i2-2].h,color:"rgba(59,130,246,"});
+    else if(c[i2].h<c[i2-2].l)fvgs.push({x1:i2-1,top:c[i2-2].l,bottom:c[i2].h,color:"rgba(214,177,94,"});
+  }
+  fvgs.slice(-6).forEach(function(f){
+    out.zones.push({kind:"fvg",x1:f.x1,x2:Math.min(c.length-1,f.x1+40),top:f.top,bottom:f.bottom,label:"FVG",color:f.color});
+  });
+  /* liquidity: near-equal swing highs/lows */
+  var liq=[];
+  ["high","low"].forEach(function(type){
+    var list=swings.filter(function(s){return s.type===type;});
+    for(var i3=1;i3<list.length;i3++){
+      var p1=list[i3-1],p2=list[i3];
+      if(Math.abs(p1.price-p2.price)/p1.price<0.0012)liq.push({x1:p1.i,x2:p2.i,price:(p1.price+p2.price)/2});
+    }
+  });
+  liq.slice(-4).forEach(function(l){
+    out.lines.push({kind:"liq",x1:l.x1,x2:Math.min(c.length-1,l.x2+25),price:l.price,label:"نقدینگی",color:"#d6b15e"});
+  });
+  return out;
+}
+/* ---- drawing render ---- */
+function resizeChart(){
+  var cv=$("chartcv");if(!cv)return;
+  var wrap=$("chartwrap"),rect=wrap.getBoundingClientRect();
+  var h=wrap.classList.contains("fs")?window.innerHeight:(window.innerWidth<=640?420:480);
+  var dpr=window.devicePixelRatio||1;
+  cv.width=Math.max(1,Math.round(rect.width*dpr));cv.height=Math.round(h*dpr);
+  cv.style.height=h+"px";
+  plot.w=rect.width;plot.h=h;
+  drawChart();
+}
+function drawChart(){
+  var cv=$("chartcv");if(!cv||chart.mode!=="own")return;
+  var ctx=cv.getContext("2d"),dpr=window.devicePixelRatio||1;
+  if(!plot.w){var rect=$("chartwrap").getBoundingClientRect();plot.w=rect.width;plot.h=cv.clientHeight||480;}
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.fillStyle="#0d1119";ctx.fillRect(0,0,plot.w,plot.h);
+  var a=assetOf(chart.symbol);
+  if(!chart.candles.length){
+    ctx.fillStyle="#9aa3b5";ctx.font="700 15px Vazirmatn, Tahoma, sans-serif";ctx.textAlign="center";
+    ctx.fillText(chart.loading?"در حال گرفتن کندل‌ها…":chart.error?"کندل‌ها نیامدند؛ تلاش دوباره را بزن":"کندلی نیست",plot.w/2,plot.h/2);
+    return;
+  }
+  var r=computeScale(),pw=plot.w-plot.axisW,ph=plot.h-plot.timeH;
+  /* grid + price axis */
+  ctx.font="11px Vazirmatn, Tahoma, sans-serif";
+  for(var g=0;g<=5;g++){
+    var p=plot.min+(plot.max-plot.min)*g/5,y=yOfPrice(p);
+    ctx.strokeStyle="rgba(35,42,58,.7)";ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(pw,y);ctx.stroke();
+    ctx.fillStyle="#9aa3b5";ctx.textAlign="left";ctx.fillText(fmt(p,a.decimals),pw+6,y+4);
+  }
+  /* time axis */
+  ctx.textAlign="center";
+  var step=Math.max(1,Math.round(chart.view.count/5));
+  for(var i=Math.max(0,r.start);i<=Math.min(chart.candles.length-1,r.end);i+=step){
+    var cd=chart.candles[i],x=xOfIndex(i,r);
+    if(x<20||x>pw-20)continue;
+    var label=new Date(cd.t).toLocaleString("fa-IR",{timeZone:"Asia/Kabul",month:"short",day:"numeric",hour:tfMs(chart.tf)<86400000?"2-digit":undefined,minute:tfMs(chart.tf)<86400000?"2-digit":undefined});
+    ctx.fillStyle="#9aa3b5";ctx.fillText(label,x,plot.h-7);
+  }
+  /* SMC zones under candles */
+  var smc=computeSMC();
+  smc.zones.forEach(function(z){
+    if((z.kind==="ob"&&!chart.smc.ob)||(z.kind==="fvg"&&!chart.smc.fvg))return;
+    var x1=xOfIndex(z.x1,r),x2=xOfIndex(z.x2,r),y1=yOfPrice(z.top),y2=yOfPrice(z.bottom);
+    if(x2<0||x1>pw)return;
+    ctx.fillStyle=z.color+"0.13)";ctx.fillRect(x1,y1,x2-x1,Math.max(2,y2-y1));
+    ctx.strokeStyle=z.color+"0.45)";ctx.strokeRect(x1,y1,x2-x1,Math.max(2,y2-y1));
+    ctx.fillStyle=z.color+"0.95)";ctx.font="800 11px Vazirmatn, Tahoma, sans-serif";ctx.textAlign="center";
+    ctx.fillText(z.label,(x1+x2)/2,(y1+y2)/2+4);
+  });
+  /* candles */
+  var spacing=pw/chart.view.count,bodyW=Math.max(1,Math.min(14,spacing*0.65));
+  for(var i2=Math.max(0,r.start);i2<=Math.min(chart.candles.length-1,r.end);i2++){
+    var c=chart.candles[i2],x2=xOfIndex(i2,r),up=c.c>=c.o,col=up?"#16c784":"#ea3943";
+    ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(x2,yOfPrice(c.h));ctx.lineTo(x2,yOfPrice(c.l));ctx.stroke();
+    var yo=yOfPrice(c.o),yc=yOfPrice(c.c);
+    ctx.fillRect(x2-bodyW/2,Math.min(yo,yc),bodyW,Math.max(1,Math.abs(yc-yo)));
+  }
+  /* SMC lines */
+  smc.lines.forEach(function(l){
+    if((l.kind==="bos"&&!chart.smc.bos)||(l.kind==="liq"&&!chart.smc.liq))return;
+    var x1=xOfIndex(l.x1,r),x2=xOfIndex(l.x2,r),y=yOfPrice(l.price);
+    if(x2<0||x1>pw)return;
+    ctx.strokeStyle=l.color;ctx.lineWidth=1.2;ctx.setLineDash(l.kind==="liq"?[5,4]:[]);
+    ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x2,y);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=l.color;ctx.font="800 11px Vazirmatn, Tahoma, sans-serif";ctx.textAlign="center";
+    ctx.fillText(l.label,(x1+x2)/2,y-5);
+  });
+  /* last price */
+  var last=chart.candles[chart.candles.length-1];
+  if(last){
+    var ly=yOfPrice(last.c);
+    if(ly>0&&ly<ph){
+      ctx.strokeStyle="rgba(214,177,94,.7)";ctx.setLineDash([4,4]);
+      ctx.beginPath();ctx.moveTo(0,ly);ctx.lineTo(pw,ly);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle="#d6b15e";ctx.fillRect(pw+2,ly-10,plot.axisW-4,20);
+      ctx.fillStyle="#1a1405";ctx.font="800 11px Vazirmatn, Tahoma, sans-serif";ctx.textAlign="center";
+      ctx.fillText(fmt(last.c,a.decimals),pw+plot.axisW/2,ly+4);
+    }
+  }
+  /* user drawings */
+  drawingsOf().forEach(function(d){if(!d.hidden)drawOne(ctx,d,r,d.id===chart.selectedId);});
+  if(chart.draft)drawOne(ctx,chart.draft,r,true);
+  /* crosshair */
+  if(chart.cross){
+    ctx.strokeStyle="rgba(154,163,181,.55)";ctx.setLineDash([4,4]);
+    ctx.beginPath();ctx.moveTo(chart.cross.x,0);ctx.lineTo(chart.cross.x,ph);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(0,chart.cross.y);ctx.lineTo(pw,chart.cross.y);ctx.stroke();ctx.setLineDash([]);
+  }
+}
+function drawOne(ctx,d,r,selected){
+  var a=assetOf(chart.symbol),pw=plot.w-plot.axisW;
+  ctx.save();
+  ctx.strokeStyle=d.color||"#d6b15e";ctx.fillStyle=d.color||"#d6b15e";
+  ctx.lineWidth=d.width||2;ctx.setLineDash(d.dashed?[7,5]:[]);
+  var p1=pointXY(d.p1,r),p2=d.p2?pointXY(d.p2,r):p1;
+  if(d.type==="trend"||d.type==="measure"){
+    ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();
+  }else if(d.type==="hline"){
+    ctx.beginPath();ctx.moveTo(0,p1.y);ctx.lineTo(pw,p1.y);ctx.stroke();
+  }else if(d.type==="rect"){
+    ctx.globalAlpha=0.14;ctx.fillRect(p1.x,p1.y,p2.x-p1.x,p2.y-p1.y);ctx.globalAlpha=1;
+    ctx.strokeRect(p1.x,p1.y,p2.x-p1.x,p2.y-p1.y);
+  }
+  ctx.setLineDash([]);
+  /* label */
+  var label=d.label||"";
+  if(d.type==="measure"){
+    var diff=d.p2.price-d.p1.price,pips=diff/a.pipSize;
+    var bars=Math.abs(Math.round(indexOfTime(d.p2.t)-indexOfTime(d.p1.t)));
+    label=(diff>=0?"+":"−")+fmt(Math.abs(diff),a.decimals)+" · "+fmtSignedPips(pips)+" · "+bars+" کندل"+(d.p1.price?" · "+fmt(diff/d.p1.price*100,2)+"%":"");
+  }else if(d.type==="hline"&&!label)label=fmt(d.p1.price,a.decimals);
+  else if(d.type==="rect"&&!label){
+    var hgt=Math.abs(d.p2.price-d.p1.price);
+    label=fmt(hgt,a.decimals)+" · "+fmt(hgt/a.pipSize,0)+" پیپ";
+  }
+  if(label){
+    ctx.font="800 12px Vazirmatn, Tahoma, sans-serif";
+    var tw=ctx.measureText(label).width;
+    var lx=d.type==="hline"?8:Math.max(4,Math.min(pw-tw-12,(p1.x+p2.x)/2-tw/2));
+    var ly=d.type==="text"?p1.y-8:Math.min(p1.y,p2.y)-10;
+    if(d.type==="rect")ly=(p1.y+p2.y)/2+4;
+    ctx.globalAlpha=0.88;ctx.fillStyle="#12161f";
+    ctx.fillRect(lx-5,ly-14,tw+10,20);ctx.globalAlpha=1;
+    ctx.fillStyle=d.color||"#d6b15e";ctx.textAlign="left";ctx.fillText(label,lx,ly+1);
+  }
+  if(selected&&d.type!=="text"){
+    [p1,p2].forEach(function(p){
+      if(d.type==="hline"&&p===p2)return;
+      ctx.beginPath();ctx.arc(d.type==="hline"?pw/2:p.x,p.y,7,0,Math.PI*2);
+      ctx.fillStyle="#fff";ctx.fill();ctx.strokeStyle=d.color||"#d6b15e";ctx.lineWidth=2;ctx.stroke();
+    });
+  }
+  ctx.restore();
+}
+
+/* ---- drawing edit bar + list ---- */
+var DRAW_COLORS=["#d6b15e","#16c784","#ea3943","#3b82f6","#a855f7","#f5f0e6"];
+var TYPE_FA={trend:"خط روند",hline:"خط افقی",rect:"ناحیه",measure:"اندازه‌گیری",text:"متن"};
+function selectedDrawing(){return drawingsOf().filter(function(d){return d.id===chart.selectedId;})[0]||null;}
+function renderEditBar(){
+  var d=selectedDrawing(),box=$("editbar");
+  if(!d){box.innerHTML="";return;}
+  box.innerHTML='<div class="editbar"><b style="font-size:.9rem">'+TYPE_FA[d.type]+'</b>'+
+    DRAW_COLORS.map(function(c){return '<button type="button" class="sw'+(d.color===c?" on":"")+'" data-dcolor="'+c+'" aria-label="رنگ رسم '+c+'" style="background:'+c+'"></button>';}).join("")+
+    [1,2,3,4].map(function(w){return '<button type="button" class="small-b num'+((d.width||2)===w?" on":"")+'" data-dwidth="'+w+'" aria-label="ضخامت '+w+'">'+w+'</button>';}).join("")+
+    '<button type="button" class="small-b'+(d.dashed?" on":"")+'" id="d-dashed" aria-label="خط‌چین">خط‌چین</button>'+
+    '<input type="text" id="d-label" placeholder="برچسب…" aria-label="برچسب رسم" value="'+esc(d.label||"")+'">'+
+    '<button type="button" class="small-b'+(d.locked?" on":"")+'" id="d-lock" aria-label="قفل رسم">'+(d.locked?"قفل است":"قفل")+'</button>'+
+    '<button type="button" class="small-b" id="d-hide" aria-label="پنهان کردن رسم">پنهان</button>'+
+    '<button type="button" class="small-b" id="d-dup" aria-label="کپی رسم">کپی</button>'+
+    '<button type="button" class="small-b" id="d-del" aria-label="حذف رسم" style="color:var(--red);border-color:var(--red)">حذف</button></div>';
+  document.querySelectorAll("[data-dcolor]").forEach(function(b){b.addEventListener("click",function(){pushUndo();d.color=b.getAttribute("data-dcolor");saveDrawings();drawChart();renderEditBar();});});
+  document.querySelectorAll("[data-dwidth]").forEach(function(b){b.addEventListener("click",function(){pushUndo();d.width=Number(b.getAttribute("data-dwidth"));saveDrawings();drawChart();renderEditBar();});});
+  $("d-dashed").addEventListener("click",function(){pushUndo();d.dashed=!d.dashed;saveDrawings();drawChart();renderEditBar();});
+  $("d-label").addEventListener("input",function(){d.label=$("d-label").value;saveDrawings();drawChart();});
+  $("d-lock").addEventListener("click",function(){d.locked=!d.locked;saveDrawings();renderEditBar();});
+  $("d-hide").addEventListener("click",function(){pushUndo();d.hidden=true;chart.selectedId=null;saveDrawings();drawChart();renderEditBar();renderDrawList();});
+  $("d-dup").addEventListener("click",function(){
+    pushUndo();
+    var copy=JSON.parse(JSON.stringify(d));copy.id=Date.now()+Math.floor(Math.random()*1000);
+    var dt=tfMs(chart.tf)*3,dp=(plot.max-plot.min)*0.03;
+    copy.p1={t:copy.p1.t+dt,price:copy.p1.price+dp};
+    if(copy.p2)copy.p2={t:copy.p2.t+dt,price:copy.p2.price+dp};
+    drawingsOf().push(copy);chart.selectedId=copy.id;saveDrawings();drawChart();renderEditBar();renderDrawList();
+  });
+  $("d-del").addEventListener("click",function(){
+    pushUndo();chart.drawings[chart.symbol]=drawingsOf().filter(function(x){return x.id!==d.id;});
+    chart.selectedId=null;saveDrawings();drawChart();renderEditBar();renderDrawList();renderChartNote();
+  });
+}
+function renderDrawList(){
+  var box=$("drawlist");
+  if(!chart.showList){box.innerHTML="";return;}
+  var list=drawingsOf();
+  box.innerHTML='<div class="card" style="margin-top:.5rem"><p style="margin:0 0 .5rem;font-weight:900">رسم‌های من — '+esc(assetOf(chart.symbol).nameFa)+' ('+faNum(list.length)+')</p>'+
+    (list.length?list.map(function(d){
+      return '<p style="display:flex;align-items:center;gap:.5rem;margin:.35rem 0"><span style="width:14px;height:14px;border-radius:4px;background:'+esc(d.color||"#d6b15e")+'"></span>'+
+      '<span style="flex:1">'+TYPE_FA[d.type]+(d.label?' · '+esc(d.label):"")+(d.hidden?' <span class="dim">(پنهان)</span>':"")+(d.locked?' <span class="dim">(قفل)</span>':"")+'</span>'+
+      '<button type="button" class="linkbtn" data-dsel="'+d.id+'" aria-label="انتخاب رسم">انتخاب</button>'+
+      '<button type="button" class="linkbtn" data-dvis="'+d.id+'" aria-label="نمایش یا پنهان رسم">'+(d.hidden?"نمایش":"پنهان")+'</button>'+
+      '<button type="button" class="linkbtn" data-ddel="'+d.id+'" aria-label="حذف رسم" style="color:var(--red)">حذف</button></p>';
+    }).join(""):'<p class="small dim" style="margin:0">هنوز رسمی برای این دارایی نکشیده‌ای. از نوار ابزار سمت چارت یک ابزار انتخاب کن و روی چارت بکش.</p>')+'</div>';
+  document.querySelectorAll("[data-dsel]").forEach(function(b){b.addEventListener("click",function(){
+    var d=drawingsOf().filter(function(x){return x.id===Number(b.getAttribute("data-dsel"));})[0];
+    if(d){d.hidden=false;chart.selectedId=d.id;saveDrawings();drawChart();renderEditBar();renderDrawList();}
+  });});
+  document.querySelectorAll("[data-dvis]").forEach(function(b){b.addEventListener("click",function(){
+    var d=drawingsOf().filter(function(x){return x.id===Number(b.getAttribute("data-dvis"));})[0];
+    if(d){d.hidden=!d.hidden;saveDrawings();drawChart();renderDrawList();}
+  });});
+  document.querySelectorAll("[data-ddel]").forEach(function(b){b.addEventListener("click",function(){
+    pushUndo();var id=Number(b.getAttribute("data-ddel"));
+    chart.drawings[chart.symbol]=drawingsOf().filter(function(x){return x.id!==id;});
+    if(chart.selectedId===id)chart.selectedId=null;
+    saveDrawings();drawChart();renderEditBar();renderDrawList();renderChartNote();
+  });});
+}
+function renderSmcBar(){
+  var items=[["bos","BOS / CHoCH"],["ob","OB"],["fvg","FVG"],["liq","نقدینگی"]];
+  $("smcbar").innerHTML='<span class="small dim" style="font-weight:800">تحلیل خودکار SMC:</span>'+
+    items.map(function(p){return '<button type="button" data-smc="'+p[0]+'" aria-label="نمایش '+p[1]+'" aria-pressed="'+chart.smc[p[0]]+'" class="'+(chart.smc[p[0]]?"on":"")+'">'+p[1]+'</button>';}).join("")+
+    '<span class="small dim">برآورد خودکار از روی کندل‌ها؛ قطعی نیست.</span>';
+  document.querySelectorAll("[data-smc]").forEach(function(b){b.addEventListener("click",function(){
+    var k=b.getAttribute("data-smc");chart.smc[k]=!chart.smc[k];renderSmcBar();drawChart();
+  });});
+}
+/* ---- pointer interaction ---- */
+function distToSegment(px,py,x1,y1,x2,y2){
+  var dx=x2-x1,dy=y2-y1,len2=dx*dx+dy*dy;
+  var t=len2?Math.max(0,Math.min(1,((px-x1)*dx+(py-y1)*dy)/len2)):0;
+  var cx=x1+t*dx,cy=y1+t*dy;
+  return Math.hypot(px-cx,py-cy);
+}
+function hitTest(x,y,r){
+  var list=drawingsOf();
+  for(var i=list.length-1;i>=0;i--){
+    var d=list[i];if(d.hidden)continue;
+    var p1=pointXY(d.p1,r),p2=d.p2?pointXY(d.p2,r):p1;
+    if(d.type!=="hline"&&Math.hypot(x-p1.x,y-p1.y)<16)return{d:d,part:"p1"};
+    if(d.p2&&d.type!=="hline"&&Math.hypot(x-p2.x,y-p2.y)<16)return{d:d,part:"p2"};
+    if(d.type==="trend"||d.type==="measure"){
+      if(distToSegment(x,y,p1.x,p1.y,p2.x,p2.y)<12)return{d:d,part:"body"};
+    }else if(d.type==="hline"){
+      if(Math.abs(y-p1.y)<12)return{d:d,part:"body"};
+    }else if(d.type==="rect"){
+      var minX=Math.min(p1.x,p2.x),maxX=Math.max(p1.x,p2.x),minY=Math.min(p1.y,p2.y),maxY=Math.max(p1.y,p2.y);
+      if(x>=minX-8&&x<=maxX+8&&y>=minY-8&&y<=maxY+8)return{d:d,part:"body"};
+    }else if(d.type==="text"){
+      if(Math.abs(x-p1.x)<60&&Math.abs(y-p1.y)<18)return{d:d,part:"body"};
+    }
+  }
+  return null;
+}
+function updateOhlc(x,y,r){
+  var idx=Math.round(indexOfX(x,r)),c=chart.candles[idx],a=assetOf(chart.symbol),box=$("ohlc");
+  if(!c){box.hidden=true;return;}
+  var chg=c.o?(c.c-c.o)/c.o*100:0,pips=(c.c-c.o)/a.pipSize;
+  box.hidden=false;
+  box.textContent=new Date(c.t).toLocaleString("fa-IR",{timeZone:"Asia/Kabul",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"})+
+    "  O "+fmt(c.o,a.decimals)+"  H "+fmt(c.h,a.decimals)+"  L "+fmt(c.l,a.decimals)+"  C "+fmt(c.c,a.decimals)+
+    "  "+(chg>=0?"+":"−")+fmt(Math.abs(chg),2)+"% · "+fmtSignedPips(pips);
+}
+function bindChart(){
+  var cv=$("chartcv");
+  function pos(e){var rect=cv.getBoundingClientRect();return{x:e.clientX-rect.left,y:e.clientY-rect.top};}
+  cv.addEventListener("pointerdown",function(e){
+    cv.setPointerCapture(e.pointerId);
+    var p=pos(e);chart.pointers[e.pointerId]=p;
+    var ids=Object.keys(chart.pointers);
+    if(ids.length===2){
+      var a=chart.pointers[ids[0]],b=chart.pointers[ids[1]];
+      chart.pinch={dist:Math.hypot(a.x-b.x,a.y-b.y),count:chart.view.count,end:chart.view.end};
+      chart.drag=null;chart.draft=null;return;
+    }
+    if(!chart.candles.length)return;
+    var r=computeScale();
+    chart.cross=p;updateOhlc(p.x,p.y,r);
+    if(chart.tool==="text"){
+      chart.pendingText=snapPoint(p.x,p.y,r);
+      $("textrow").hidden=false;$("textlabel").value="";$("textlabel").focus();
+      drawChart();return;
+    }
+    if(chart.tool!=="pan"){
+      var s=snapPoint(p.x,p.y,r);
+      chart.draft={id:Date.now(),type:chart.tool,p1:{t:s.t,price:s.price},p2:{t:s.t,price:s.price},color:"#d6b15e",width:2,dashed:false,label:""};
+      chart.drag={kind:"draw"};
+      drawChart();return;
+    }
+    var hit=hitTest(p.x,p.y,r);
+    if(hit){
+      chart.selectedId=hit.d.id;renderEditBar();
+      if(!hit.d.locked){
+        pushUndo();
+        chart.drag={kind:hit.part==="body"?"move":"endpoint",part:hit.part,id:hit.d.id,startX:p.x,startY:p.y,
+          orig:JSON.parse(JSON.stringify(hit.d)),r:r};
+      }
+      drawChart();return;
+    }
+    chart.selectedId=null;renderEditBar();
+    chart.drag={kind:"pan",startX:p.x,end:chart.view.end};
+    drawChart();
+  });
+  cv.addEventListener("pointermove",function(e){
+    var p=pos(e);
+    if(chart.pointers[e.pointerId])chart.pointers[e.pointerId]=p;
+    var ids=Object.keys(chart.pointers);
+    if(chart.pinch&&ids.length===2){
+      var a=chart.pointers[ids[0]],b=chart.pointers[ids[1]];
+      var dist=Math.hypot(a.x-b.x,a.y-b.y);
+      if(dist>0){
+        chart.view.count=Math.max(15,Math.min(400,Math.round(chart.pinch.count*chart.pinch.dist/dist)));
+        drawChart();
+      }
+      return;
+    }
+    if(!chart.candles.length)return;
+    var r=computeScale();
+    chart.cross=p;updateOhlc(p.x,p.y,r);
+    if(!chart.drag){drawChart();return;}
+    var drag=chart.drag;
+    if(drag.kind==="pan"){
+      var pw=plot.w-plot.axisW,spacing=pw/chart.view.count;
+      chart.view.end=drag.end-Math.round((p.x-drag.startX)/spacing);
+      var maxEnd=chart.candles.length-1+Math.round(chart.view.count*0.15);
+      chart.view.end=Math.max(Math.min(chart.view.count,chart.candles.length)-1,Math.min(maxEnd,chart.view.end));
+    }else if(drag.kind==="draw"&&chart.draft){
+      var s=snapPoint(p.x,p.y,r);
+      chart.draft.p2={t:s.t,price:s.price};
+      if(chart.draft.type==="hline")chart.draft.p1={t:s.t,price:s.price};
+    }else if(drag.kind==="move"||drag.kind==="endpoint"){
+      var d=drawingsOf().filter(function(x){return x.id===drag.id;})[0];
+      if(d){
+        if(drag.kind==="endpoint"){
+          var s2=snapPoint(p.x,p.y,r);
+          d[drag.part]={t:s2.t,price:s2.price};
+        }else{
+          var dt=timeOfIndex(indexOfX(p.x,r))-timeOfIndex(indexOfX(drag.startX,r));
+          var dp=priceOfY(p.y)-priceOfY(drag.startY);
+          d.p1={t:drag.orig.p1.t+dt,price:drag.orig.p1.price+dp};
+          if(d.p2&&drag.orig.p2)d.p2={t:drag.orig.p2.t+dt,price:drag.orig.p2.price+dp};
+        }
+      }
+    }
+    drawChart();
+  });
+  function endPointer(e){
+    delete chart.pointers[e.pointerId];
+    if(Object.keys(chart.pointers).length<2)chart.pinch=null;
+    if(chart.drag&&chart.drag.kind==="draw"&&chart.draft){
+      var d=chart.draft,r=computeScale(),p1=pointXY(d.p1,r),p2=pointXY(d.p2,r);
+      var big=d.type==="hline"||Math.hypot(p2.x-p1.x,p2.y-p1.y)>8;
+      if(big){pushUndo();drawingsOf().push(d);chart.selectedId=d.id;saveDrawings();renderEditBar();renderDrawList();renderChartNote();}
+      chart.draft=null;
+    }
+    if(chart.drag&&(chart.drag.kind==="move"||chart.drag.kind==="endpoint"))saveDrawings();
+    chart.drag=null;drawChart();
+  }
+  cv.addEventListener("pointerup",endPointer);
+  cv.addEventListener("pointercancel",endPointer);
+  cv.addEventListener("pointerleave",function(){chart.cross=null;$("ohlc").hidden=true;drawChart();});
+  cv.addEventListener("wheel",function(e){
+    e.preventDefault();
+    chart.view.count=Math.max(15,Math.min(400,Math.round(chart.view.count*(e.deltaY>0?1.15:0.87))));
+    drawChart();
+  },{passive:false});
+  $("textok").addEventListener("click",function(){
+    var label=$("textlabel").value.trim();
+    if(label&&chart.pendingText){
+      pushUndo();
+      var d={id:Date.now(),type:"text",p1:{t:chart.pendingText.t,price:chart.pendingText.price},p2:null,color:"#d6b15e",width:2,dashed:false,label:label};
+      drawingsOf().push(d);chart.selectedId=d.id;saveDrawings();renderEditBar();renderDrawList();renderChartNote();
+    }
+    chart.pendingText=null;$("textrow").hidden=true;drawChart();
+  });
+  $("textcancel").addEventListener("click",function(){chart.pendingText=null;$("textrow").hidden=true;});
+  $("textlabel").addEventListener("keydown",function(e){if(e.key==="Enter")$("textok").click();});
+  /* timeframe select + fullscreen */
+  $("tfselect").innerHTML=TFS.map(function(t){return '<option value="'+t[0]+'"'+(t[0]===chart.tf?" selected":"")+'>'+t[0]+'</option>';}).join("");
+  $("tfselect").addEventListener("change",function(){chart.tf=$("tfselect").value;loadCandles();renderTvTf();});
+  $("fsbtn").addEventListener("click",function(){
+    var wrap=$("chartwrap"),on=wrap.classList.toggle("fs");
+    document.body.style.overflow=on?"hidden":"";
+    $("fsbtn").setAttribute("aria-label",on?"خروج از تمام‌صفحه":"تمام‌صفحه چارت");
+    setTimeout(resizeChart,60);
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&$("chartwrap").classList.contains("fs")){
+      $("chartwrap").classList.remove("fs");document.body.style.overflow="";setTimeout(resizeChart,60);
+    }
+  });
+  window.addEventListener("resize",function(){if(state.tab==="chart"&&chart.mode==="own")resizeChart();});
+  $("mode-own").addEventListener("click",function(){setChartMode("own");});
+  $("mode-tv").addEventListener("click",function(){setChartMode("tv");});
+  renderToolbar();renderSmcBar();
+}
+/* ---- TradingView widget ---- */
+function renderTvTf(){
+  $("tvtf").innerHTML=TFS.map(function(t){
+    return '<button type="button" data-tvtf="'+t[0]+'" aria-label="تایم‌فریم '+t[0]+'" class="'+(t[0]===chart.tf?"on":"")+'">'+t[0]+'</button>';
+  }).join("");
+  document.querySelectorAll("[data-tvtf]").forEach(function(b){b.addEventListener("click",function(){
+    chart.tf=b.getAttribute("data-tvtf");$("tfselect").value=chart.tf;renderTvTf();loadTV(true);
+  });});
+}
+function loadTV(force){
+  var a=assetOf(chart.symbol);
+  var interval=TFS.filter(function(t){return t[0]===chart.tf;})[0][2];
+  var key=a.tv+"|"+interval;
+  if(!force&&chart.tvKey===key&&$("tvbox").children.length)return;
+  chart.tvKey=key;
+  $("tvbox").innerHTML='<p class="small dim" style="padding:1rem">در حال بارگذاری چارت تریدینگ‌ویو…</p>';
+  function create(){
+    if(chart.mode!=="tv")return;
+    $("tvbox").innerHTML='<div id="tvwidget" style="height:100%"></div>';
+    try{
+      new window.TradingView.widget({
+        autosize:true,symbol:a.tv,interval:interval,timezone:"Asia/Kabul",theme:"dark",style:"1",
+        locale:"fa",toolbar_bg:"#12161f",enable_publishing:false,allow_symbol_change:true,
+        hide_side_toolbar:false,save_image:false,container_id:"tvwidget",
+        studies:["STD;RSI"]
+      });
+      setTimeout(function(){
+        if(chart.mode==="tv"&&!$("tvbox").querySelector("iframe")){
+          $("tvstatus").innerHTML='<span class="gold" style="font-weight:800">چارت تریدینگ‌ویو بارگذاری نشد</span> (شاید اینترنت یا فیلترشکن جلویش را گرفته). از «چارت من» استفاده کن؛ کندل و رسم و ذخیره دارد.';
+        }
+      },9000);
+    }catch(e){
+      $("tvbox").innerHTML='<p class="small" style="padding:1rem;line-height:1.9"><b>چارت تریدینگ‌ویو بارگذاری نشد.</b><br><span class="dim">از «چارت من» استفاده کن؛ کندل زنده، رسم و ذخیره دارد.</span></p>';
+    }
+  }
+  if(window.TradingView&&window.TradingView.widget){create();return;}
+  var script=document.createElement("script");
+  script.src="https://s3.tradingview.com/tv.js";script.async=true;
+  script.onload=create;
+  script.onerror=function(){
+    $("tvbox").innerHTML='<p class="small" style="padding:1rem;line-height:1.9"><b>چارت تریدینگ‌ویو بارگذاری نشد.</b><br><span class="dim">اتصال به تریدینگ‌ویو برقرار نشد. از «چارت من» استفاده کن؛ کندل زنده، رسم و ذخیره دارد.</span></p>';
+  };
+  document.head.appendChild(script);
+}
+
+/* ================= init ================= */
+(function init(){
+  renderNav();
+  bindCalc();
+  bindChart();
+  renderTvTf();
+  var sp=specOf(state.symbol);$("in-contract").value=sp.contract;$("in-pip").value=sp.pip;
+  var q=state.quotes[state.symbol];
+  if(q&&q.price!=null)$("in-price").value=String(q.price);
+  renderPrices();
+  calc();
+  syncChartAsset();
+  fetchPrices().then(function(){
+    if(!state.priceManual){
+      var qq=state.quotes[state.symbol];
+      if(qq&&qq.price!=null)$("in-price").value=String(qq.price);
+      calc();
+    }
+  });
+  setInterval(function(){
+    if(document.hidden)return;
+    fetchPrices().then(function(){
+      if(!state.priceManual){
+        var qq=state.quotes[state.symbol];
+        if(qq&&qq.price!=null)$("in-price").value=String(qq.price);
+        calc();
+      }
+    });
+  },8000);
+})();
+</script>
+</body>
+</html>

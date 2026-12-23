@@ -7,9 +7,13 @@
 <meta name="description" content="ماشین‌حساب ترید: قیمت لایو، چارت تریدینگ‌ویو و چارت رسم‌پذیر، دفتر معامله و اخبار بازار">
 <link rel="icon" href="data:,">
 <title>ماشین‌حساب ترید</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<!-- Font loads async (preload + onload swap) so a slow/blocked Google Fonts
+     can never hold first paint or stall Chrome's progress bar; the page
+     renders immediately with system fonts and swaps Vazirmatn in if it arrives. -->
+<link rel="dns-prefetch" href="https://api.bitget.com">
+<link rel="dns-prefetch" href="https://api.gateio.ws">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{color-scheme:dark;--bg:#0b0e14;--surface:#12161f;--surface2:#1a1f2b;--text:#f5f0e6;--dim:#9aa3b5;--border:#232a3a;--accent:#d6b15e;--on-accent:#1a1405;--green:#16c784;--red:#ea3943;--blue:#3b82f6;--radius:14px}
 *{box-sizing:border-box}
@@ -449,7 +453,7 @@ function setTab(tab){
 /* ================= live prices (browser-direct) ================= */
 function fetchJson(url,timeoutMs){
   var ctrl=("AbortController" in window)?new AbortController():null;
-  var timer=ctrl?setTimeout(function(){ctrl.abort();},timeoutMs||12000):null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},timeoutMs||7000):null;
   return fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(res){
     if(timer)clearTimeout(timer);
     if(!res.ok)throw new Error("HTTP "+res.status);
@@ -1131,7 +1135,7 @@ function loadNews(force){
   $("newslist").innerHTML='<div class="card small dim">در حال گرفتن خبرهای زنده…</div>';
   var errors=[];
   Promise.all(NEWS_FEEDS.map(function(feed){
-    return fetchJson("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(feed.url),15000)
+    return fetchJson("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(feed.url),9000)
     .then(function(data){
       return (data.items||[]).filter(function(i){return i.title&&i.link&&i.link.indexOf("http")===0;}).slice(0,12).map(function(i){
         var when=i.pubDate?new Date(String(i.pubDate).replace(" ","T")+"Z"):null;
@@ -2219,12 +2223,19 @@ function loadTV(force){
     }
   }
   if(window.TradingView&&window.TradingView.widget){create();return;}
+  /* tv.js loads lazily, only in TV mode, and can never hang the tab:
+     if it neither loads nor errors within 10s, show the fallback. */
+  var done=false;
+  function fail(){
+    if(done)return;done=true;
+    if(chart.mode!=="tv")return;
+    $("tvbox").innerHTML='<p class="small" style="padding:1rem;line-height:1.9"><b>چارت تریدینگ‌ویو بارگذاری نشد.</b><br><span class="dim">اتصال به تریدینگ‌ویو برقرار نشد یا خیلی کند است. از «چارت من» استفاده کن؛ کندل زنده، رسم و ذخیره دارد.</span></p>';
+  }
+  var timer=setTimeout(fail,10000);
   var script=document.createElement("script");
   script.src="https://s3.tradingview.com/tv.js";script.async=true;
-  script.onload=create;
-  script.onerror=function(){
-    $("tvbox").innerHTML='<p class="small" style="padding:1rem;line-height:1.9"><b>چارت تریدینگ‌ویو بارگذاری نشد.</b><br><span class="dim">اتصال به تریدینگ‌ویو برقرار نشد. از «چارت من» استفاده کن؛ کندل زنده، رسم و ذخیره دارد.</span></p>';
-  };
+  script.onload=function(){clearTimeout(timer);if(!done){done=true;create();}};
+  script.onerror=function(){clearTimeout(timer);fail();};
   document.head.appendChild(script);
 }
 
@@ -2240,13 +2251,20 @@ function loadTV(force){
   renderPrices();
   calc();
   syncChartAsset();
-  fetchPrices().then(function(){
-    if(!state.priceManual){
-      var qq=state.quotes[state.symbol];
-      if(qq&&qq.price!=null)$("in-price").value=String(qq.price);
-      calc();
-    }
-  });
+  /* UI is fully rendered from the embedded snapshot above. The first live
+     fetch starts only after first paint, so no external request can hold
+     the page load / progress bar; failures keep the labeled snapshot. */
+  function firstFetch(){
+    fetchPrices().then(function(){
+      if(!state.priceManual){
+        var qq=state.quotes[state.symbol];
+        if(qq&&qq.price!=null)$("in-price").value=String(qq.price);
+        calc();
+      }
+    });
+  }
+  if(window.requestAnimationFrame)requestAnimationFrame(function(){setTimeout(firstFetch,0);});
+  else setTimeout(firstFetch,0);
   setInterval(function(){
     if(document.hidden)return;
     fetchPrices().then(function(){

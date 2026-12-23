@@ -109,7 +109,10 @@ details.panel .body{margin-top:.75rem;font-size:.9rem;line-height:1.9}
 table.mini{width:100%;border-collapse:collapse;font-size:.9rem}
 table.mini th{color:var(--dim);font-weight:500;padding:.4rem 0;text-align:right}
 table.mini td{padding:.5rem 0;border-top:1px solid var(--border)}
-.tabpage{display:none}.tabpage.on{display:block;animation:fadeIn .35s ease both}
+/* fill must not be "both/forwards": a retained transform on the section
+   becomes the containing block for position:fixed, trapping the chart
+   fullscreen overlays inside the section instead of the whole screen */
+.tabpage{display:none}.tabpage.on{display:block;animation:fadeIn .35s ease backwards}
 @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 /* chart */
@@ -154,6 +157,32 @@ table.mini td{padding:.5rem 0;border-top:1px solid var(--border)}
 #tvbox{height:560px;background:#0d1119;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
 @media(max-width:640px){#tvbox{height:480px}}
 #tvbox iframe{width:100%;height:100%;border:0}
+/* TradingView fullscreen: in-page overlay (no Fullscreen API, which froze
+   on Android) filling the whole viewport, like the own-chart fullscreen */
+.tvhead{display:flex;align-items:center;gap:.5rem}
+.tvhead .tfbar{flex:1}
+#tvfsbtn{width:44px;height:44px;min-height:44px;flex-shrink:0;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--text);display:flex;align-items:center;justify-content:center;padding:0}
+.tvwrap{position:relative}
+#tvwrap.fs{position:fixed;inset:0;height:100dvh;z-index:90;background:#0d1119}
+#tvwrap.fs #tvbox{height:100%;border:0;border-radius:0}
+#tvfsexit{position:absolute;top:calc(.5rem + env(safe-area-inset-top,0px));left:calc(.5rem + env(safe-area-inset-left,0px));z-index:5;width:44px;height:44px;min-height:44px;border-radius:10px;border:1px solid var(--border);background:rgba(18,22,31,.92);color:var(--text);display:flex;align-items:center;justify-content:center;padding:0}
+#tvfsexit[hidden]{display:none}
+/* landscape / rotation: keep clear of the notch, charts fit the short
+   height instead of overflowing it, navs compact */
+main{padding-left:max(1rem,env(safe-area-inset-left,0px));padding-right:max(1rem,env(safe-area-inset-right,0px))}
+.botnav{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.chartwrap.fs .toolbar{left:calc(.5rem + env(safe-area-inset-left,0px));top:calc(.5rem + env(safe-area-inset-top,0px))}
+.chartwrap.fs .chart-top{left:calc(3.6rem + env(safe-area-inset-left,0px));top:calc(.5rem + env(safe-area-inset-top,0px))}
+@media(orientation:landscape) and (max-height:600px){
+  main{padding-top:.5rem}
+  h2.sec{margin-top:1rem}
+  .chartwrap canvas{height:min(480px,85dvh)}
+  .chartwrap.fs canvas{height:100dvh}
+  #tvbox{height:min(560px,85dvh)}
+  #tvwrap.fs #tvbox{height:100%}
+  .botnav button{min-height:44px;padding:.25rem 0 .15rem}
+  .topnav button{padding:.35rem .5rem}
+}
 /* journal / news */
 .trade{margin-top:.75rem}
 .trade .head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
@@ -323,8 +352,14 @@ footer a{color:var(--accent);font-weight:800}
   </div>
 
   <div id="tvchart" hidden>
-    <div class="tfbar" id="tvtf" aria-label="تایم‌فریم تریدینگ‌ویو"></div>
-    <div id="tvbox" aria-label="چارت تریدینگ‌ویو"></div>
+    <div class="tvhead">
+      <div class="tfbar" id="tvtf" aria-label="تایم‌فریم تریدینگ‌ویو"></div>
+      <button type="button" id="tvfsbtn" aria-label="تمام‌صفحه تریدینگ‌ویو" title="تمام‌صفحه"></button>
+    </div>
+    <div class="tvwrap" id="tvwrap">
+      <div id="tvbox" aria-label="چارت تریدینگ‌ویو"></div>
+      <button type="button" id="tvfsexit" aria-label="خروج از تمام‌صفحه تریدینگ‌ویو" title="خروج از تمام‌صفحه" hidden></button>
+    </div>
     <p class="small dim" id="tvstatus">چارت رسمی تریدینگ‌ویو؛ ابزار رسم خودش را دارد، ولی رسم‌های داخل تریدینگ‌ویو در این سایت ذخیره نمی‌شوند. برای رسمِ ذخیره‌شونده از «چارت من» استفاده کن. قیمت تریدینگ‌ویو ممکن است با Gate کمی فرق داشته باشد.</p>
   </div>
 </section>
@@ -441,6 +476,7 @@ function renderNav(){
   document.querySelectorAll("[data-tab]").forEach(function(b){b.addEventListener("click",function(){setTab(b.getAttribute("data-tab"));});});
 }
 function setTab(tab){
+  if(tab!=="chart"&&typeof setTvFs==="function")setTvFs(false);
   state.tab=tab;renderNav();
   TABS.forEach(function(t){$("page-"+t.id).classList.toggle("on",t.id===tab);});
   window.scrollTo({top:0});
@@ -1285,6 +1321,7 @@ function syncChartAsset(){
   renderChartNote();renderDrawList();renderEditBar();
 }
 function setChartMode(mode){
+  if(mode!=="tv"&&typeof setTvFs==="function")setTvFs(false);
   chart.mode=mode;syncChartAsset();
   if(mode==="own"){resizeChart();if(!chart.candles.length||chart.candleSymbol!==chart.symbol)loadCandles();else drawChart();}
   else loadTV();
@@ -1616,7 +1653,10 @@ function computeSMC(){
 function resizeChart(){
   var cv=$("chartcv");if(!cv)return;
   var wrap=$("chartwrap"),rect=wrap.getBoundingClientRect();
-  var h=wrap.classList.contains("fs")?window.innerHeight:(window.innerWidth<=640?420:480);
+  var base=window.innerWidth<=640?420:480;
+  /* landscape phone: never taller than the short screen height */
+  if(window.innerWidth>window.innerHeight)base=Math.min(base,Math.round(window.innerHeight*0.85));
+  var h=wrap.classList.contains("fs")?window.innerHeight:base;
   var dpr=window.devicePixelRatio||1;
   cv.width=Math.max(1,Math.round(rect.width*dpr));cv.height=Math.round(h*dpr);
   cv.style.height=h+"px";
@@ -2196,6 +2236,50 @@ function renderTvTf(){
     chart.tf=b.getAttribute("data-tvtf");$("tfselect").value=chart.tf;renderTvTf();loadTV(true);
   });});
 }
+/* TradingView fullscreen + rotation refit. In-page overlay like the
+   own-chart fullscreen (the Fullscreen API froze on Android): the widget
+   container becomes fixed inset-0 / 100dvh, page scroll locks, the exit
+   button stays visible, and Android back exits via a pushed history entry.
+   The widget is autosize, so a resize event after enter/exit/rotation
+   makes it refit its container. */
+var tvFsOn=false,tvFsPushed=false;
+function nudgeTvResize(){
+  [60,350].forEach(function(ms){setTimeout(function(){
+    try{window.dispatchEvent(new Event("resize"));}catch(e){}
+  },ms);});
+}
+function setTvFs(on,fromPop){
+  if(on===tvFsOn)return;
+  tvFsOn=on;
+  $("tvwrap").classList.toggle("fs",on);
+  $("tvfsexit").hidden=!on;
+  document.body.style.overflow=on?"hidden":"";
+  $("tvfsbtn").setAttribute("aria-label",on?"خروج از تمام‌صفحه تریدینگ‌ویو":"تمام‌صفحه تریدینگ‌ویو");
+  if(on){
+    try{history.pushState({tvfs:1},"");tvFsPushed=true;}catch(e){tvFsPushed=false;}
+  }else if(tvFsPushed&&!fromPop){
+    tvFsPushed=false;
+    try{history.back();}catch(e){}
+  }else tvFsPushed=false;
+  nudgeTvResize();
+}
+$("tvfsbtn").innerHTML=toolIcon("M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5");
+$("tvfsexit").innerHTML=toolIcon("M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5");
+$("tvfsbtn").addEventListener("click",function(){setTvFs(!tvFsOn);});
+$("tvfsexit").addEventListener("click",function(){setTvFs(false);});
+window.addEventListener("popstate",function(){if(tvFsOn)setTvFs(false,true);});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&tvFsOn)setTvFs(false);});
+/* rotation: redraw the own chart at the new size and let the TradingView
+   widget refit; nothing locks orientation */
+window.addEventListener("orientationchange",function(){
+  [60,350].forEach(function(ms){setTimeout(function(){
+    if(state.tab==="chart"&&chart.mode==="own")resizeChart();
+    try{window.dispatchEvent(new Event("resize"));}catch(e){}
+  },ms);});
+});
+if(window.visualViewport)window.visualViewport.addEventListener("resize",function(){
+  if(state.tab==="chart"&&chart.mode==="own")resizeChart();
+});
 function loadTV(force){
   var a=assetOf(chart.symbol);
   var interval=TFS.filter(function(t){return t[0]===chart.tf;})[0][2];

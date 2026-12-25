@@ -151,6 +151,28 @@ table.mini td{padding:.5rem 0;border-top:1px solid var(--border)}
 .editbar button.small-b{border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:.3rem .7rem;font-weight:800;font-size:.82rem;min-height:2.25rem}
 .editbar button.small-b.on{border-color:var(--accent);color:var(--accent)}
 .editbar input[type=text]{flex:1;min-width:110px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.4rem .6rem;min-height:2.25rem}
+.toolbar button.tool-long{color:#4ade80;border-color:rgba(22,199,132,.55)}
+.toolbar button.tool-short{color:#f87171;border-color:rgba(234,57,67,.55)}
+.toolbar button.tool-long.on{background:rgba(22,199,132,.22);border-color:var(--green);color:#bbf7d0}
+.toolbar button.tool-short.on{background:rgba(234,57,67,.22);border-color:var(--red);color:#fecaca}
+.posbar{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.5rem 0}
+.posbar[hidden]{display:none}
+.posbar button{border-radius:var(--radius);padding:.7rem .5rem;font-weight:900;font-size:1rem;border:1px solid var(--border);background:var(--surface)}
+.posbar button.pos-long{border-color:rgba(22,199,132,.65);color:#4ade80}
+.posbar button.pos-short{border-color:rgba(234,57,67,.65);color:#f87171}
+.posbar button.on.pos-long{background:var(--green);color:#fff}
+.posbar button.on.pos-short{background:var(--red);color:#fff}
+.posbar .poshint{grid-column:1/-1;margin:0}
+.editbar.posedit{display:block}
+.posfields{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.6rem 0}
+@media(min-width:768px){.posfields{grid-template-columns:repeat(4,1fr)}}
+.posfields label{display:block;font-size:.82rem;font-weight:800;color:var(--dim)}
+.posfields input{width:100%;margin-top:.25rem;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.5rem .6rem;min-height:2.5rem;font-weight:800;text-align:left}
+.posfields input:focus{border-color:var(--accent);outline:none}
+.posreadout{line-height:1.9;font-size:.92rem}
+.posbtns{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+/* selected-position editor stays reachable in own-chart fullscreen */
+#ownchart .chartwrap.fs~#editbar{position:fixed;z-index:95;left:max(.5rem,env(safe-area-inset-left,0px));right:max(.5rem,env(safe-area-inset-right,0px));bottom:calc(.5rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:42dvh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,.55)}
 .smcbar{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-top:.5rem}
 .smcbar button{border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:.3rem .7rem;font-weight:800;font-size:.82rem;min-height:2.25rem;color:var(--dim)}
 .smcbar button.on{border-color:var(--blue);color:#93c5fd}
@@ -349,6 +371,12 @@ footer a{color:var(--accent);font-weight:800}
   <div class="filterbar" id="chartassets" aria-label="انتخاب دارایی چارت"></div>
   <p class="small dim" id="chartnote" style="margin:.25rem 0 .5rem"></p>
 
+    <div class="posbar" id="posbar" role="group" aria-label="ابزار پوزیشن لانگ و شورت">
+      <button type="button" class="pos-long" id="pos-long" aria-label="پوزیشن لانگ، خرید" aria-pressed="false">پوزیشن لانگ (خرید) ▲</button>
+      <button type="button" class="pos-short" id="pos-short" aria-label="پوزیشن شورت، فروش" aria-pressed="false">پوزیشن شورت (فروش) ▼</button>
+      <p class="small dim poshint"><b style="color:var(--text)">تنظیم پوزیشن:</b> لانگ یا شورت را انتخاب کن و روی چارت بزن تا گذاشته شود. بعد دستهٔ گرد <b style="color:#4ade80">TP</b>، <b style="color:var(--accent)">ورود</b> یا <b style="color:#f87171">SL</b> را جدا با انگشت بکش تا فقط همان قیمت عوض شود؛ خود خط TP، ورود و SL هم قابل کشیدن است. بدنهٔ پوزیشن را بکشی، کل پوزیشن با هم جابه‌جا می‌شود. قیمت دقیق را هم می‌توانی در کادرهای زیر چارت بنویسی.</p>
+    </div>
+
   <div class="card sesspanel" aria-label="سشن‌های معاملاتی">
     <div class="sesshead">
       <h3>سشن‌های معاملاتی <span class="small dim" id="sessionclock" style="font-weight:700"></span></h3>
@@ -387,7 +415,7 @@ footer a{color:var(--accent);font-weight:800}
     <div class="smcbar" id="smcbar" aria-label="تحلیل خودکار SMC"></div>
     <div id="drawlist"></div>
     <p class="small dim"><b style="color:var(--text)">حرکت در چارت:</b> با ابزار «دست» (اولین ابزار سمت چپ) چارت را با یک انگشت در هر جهت بکش؛ با همان زوم به هر جای چارت می‌روی و مقیاس عوض نمی‌شود. دو انگشت را <b style="color:var(--text)">افقی</b> باز و بسته کن برای بزرگ و کوچک کردن کندل‌ها (زوم زمان) و <b style="color:var(--text)">عمودی</b> برای زوم قیمت. عددهای محور قیمت در سمت راست را بالا و پایین بکش تا مقیاس عمودی عوض شود و محور زمان در پایین را چپ و راست بکش برای مقیاس افقی. دکمه‌های + و − و بازنشانی پایین چارت‌اند و دوبار زدن روی چارت بزرگ‌نمایی و بازگشت است. وقتی از آخرین کندل دور شوی، دکمهٔ «آخرین کندل» می‌آید و قیمت لایو نمای تو را جابه‌جا نمی‌کند.</p>
-    <p class="small dim">رسم‌ها (خط روند، خط افقی، ناحیه، اندازه‌گیری و متن) برای هر دارایی در مرورگر همین گوشی/کامپیوتر ذخیره می‌شوند و با بستن و باز کردن صفحه می‌مانند. روی رسم بزن تا انتخاب شود؛ می‌توانی جابه‌جایش کنی، سرهایش را بکشی، رنگ و ضخامتش را عوض کنی، قفل یا پنهانش کنی. رسم‌ها به زمان و قیمت چسبیده‌اند و هنگام جابه‌جایی و زوم سر جایشان می‌مانند.</p>
+    <p class="small dim">رسم‌ها و پوزیشن‌های لانگ/شورت برای هر دارایی در مرورگر همین گوشی/کامپیوتر ذخیره می‌شوند و با بستن و باز کردن صفحه می‌مانند. روی رسم یا پوزیشن بزن تا انتخاب شود؛ می‌توانی جابه‌جایش کنی، سرها و دسته‌هایش را بکشی، قفل یا پنهانش کنی. رسم‌ها به زمان و قیمت چسبیده‌اند و هنگام جابه‌جایی، زوم و عوض کردن تایم‌فریم سر جایشان می‌مانند. سود و زیان پوزیشن با لات خودش و اندازهٔ قرارداد ماشین‌حساب حساب می‌شود و بدون اسپرد و کارمزد است.</p>
   </div>
 
   <div id="tvchart" hidden>
@@ -400,6 +428,11 @@ footer a{color:var(--accent);font-weight:800}
       <button type="button" id="tvfsexit" aria-label="خروج از تمام‌صفحه تریدینگ‌ویو" title="خروج از تمام‌صفحه" hidden></button>
     </div>
     <p class="small dim" id="tvstatus">چارت رسمی تریدینگ‌ویو؛ ابزار رسم خودش را دارد، ولی رسم‌های داخل تریدینگ‌ویو در این سایت ذخیره نمی‌شوند. برای رسمِ ذخیره‌شونده از «چارت من» استفاده کن. قیمت تریدینگ‌ویو ممکن است با Gate کمی فرق داشته باشد.</p>
+    <div class="card" style="margin-top:.5rem;border-color:var(--accent)">
+      <p style="margin:0;line-height:1.9"><b>پوزیشن لانگ/شورت در تریدینگ‌ویو تنظیم نمی‌شود؟</b><br>
+      <span class="dim">این محدودیت خود ویجت جاسازی‌شدهٔ تریدینگ‌ویو است: دسته‌های پوزیشن مثل سایت اصلی تریدینگ‌ویو جدا جدا کشیده نمی‌شوند و فقط کل پوزیشن جابه‌جا می‌شود؛ از داخل سایت نمی‌شود این رفتار ویجت را عوض کرد. برای تنظیم دقیق ورود، حد سود و حد ضرر از ابزار پوزیشن «چارت من» استفاده کن؛ هر سه دسته جدا کشیده می‌شوند و قیمت دقیق هم با عدد وارد می‌شود.</span></p>
+      <button type="button" class="primary" id="tv-to-own-pos" aria-label="رفتن به چارت من و ابزار پوزیشن لانگ" style="margin-top:.6rem">رفتن به «چارت من» و ابزار پوزیشن</button>
+    </div>
     <p class="small dim">تریدینگ‌ویو اجازه نمی‌دهد محدودهٔ سشن‌ها را داخل خود چارتش رنگ کنیم؛ برای همین محدوده و ساعت هر سشن را در پنل سشن بالای همین تب می‌بینی. روی «چارت من» همان محدوده‌ها مستقیم روی پس‌زمینهٔ چارت رنگ می‌شوند.</p>
   </div>
 
@@ -842,6 +875,11 @@ function calc(){
   }
   html+='<p class="small dim">اسپرد زنده تغییر می‌کند؛ عدد اسپرد اینجا از عکس صفحهٔ Info در Gate است و می‌توانی با اسپرد لحظه‌ای (Ask منهای Bid) عوضش کنی. کارمزد دقیق هنگام تأیید سفارش در Gate نشان داده می‌شود.</p>';
   $("tpslresult").innerHTML=html;
+  /* a selected position's readout follows calculator capital changes */
+  if(typeof chart!=="undefined"&&chart.mode==="own"){
+    var selPos=selectedDrawing();
+    if(selPos&&isPos(selPos))syncPosEditInputs(selPos);
+  }
 }
 function bindCalc(){
   ["in-capital","in-lot","in-lev","in-tp","in-sl"].forEach(function(id){$(id).addEventListener("input",calc);});
@@ -1456,6 +1494,8 @@ var TOOLS=[
 ["hline","خط افقی","M3 12h18M12 12h.01"],
 ["rect","ناحیه (مستطیل)","M4 6h16v12H4z"],
 ["measure","اندازه‌گیری","M4 17h16M4 17v-4M20 17v-4M8 17v-2.5M12 17v-2.5M16 17v-2.5"],
+["long","پوزیشن لانگ (خرید) — روی چارت بزن","M4 4h16v7H4zM4 13h16v7H4zM12 9.5v-4m0 0L9.8 7.7M12 5.5l2.2 2.2"],
+["short","پوزیشن شورت (فروش) — روی چارت بزن","M4 4h16v7H4zM4 13h16v7H4zM12 14.5v4m0 0l-2.2-2.2M12 18.5l2.2-2.2"],
 ["text","متن","M5 5h14M12 5v14M9 19h6"],
 ["magnet","آهن‌ربا (چسبیدن به کندل)","M6 3v8a6 6 0 0 0 12 0V3M6 3h4v5H6zM14 3h4v5h-4z"],
 ["undo","برگرداندن آخرین تغییر","M8 5L4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3"],
@@ -1465,9 +1505,14 @@ function toolIcon(path){return '<svg width="21" height="21" viewBox="0 0 24 24" 
 function renderToolbar(){
   $("toolbar").innerHTML=TOOLS.map(function(t){
     var on=(t[0]===chart.tool)||(t[0]==="magnet"&&chart.magnet)||(t[0]==="list"&&chart.showList);
-    return '<button type="button" data-tool="'+t[0]+'" aria-label="'+t[1]+'" title="'+t[1]+'" aria-pressed="'+!!on+'" class="'+(on?"on":"")+'">'+toolIcon(t[2])+'</button>';
+    return '<button type="button" data-tool="'+t[0]+'" aria-label="'+t[1]+'" title="'+t[1]+'" aria-pressed="'+!!on+'" class="'+(on?"on ":"")+(t[0]==="long"?"tool-long":t[0]==="short"?"tool-short":"")+'">'+toolIcon(t[2])+'</button>';
   }).join("");
   document.querySelectorAll("[data-tool]").forEach(function(b){b.addEventListener("click",function(){pickTool(b.getAttribute("data-tool"));});});
+  [["pos-long","long"],["pos-short","short"]].forEach(function(pair){
+    var b=$(pair[0]);if(!b)return;
+    b.classList.toggle("on",chart.tool===pair[1]);
+    b.setAttribute("aria-pressed",String(chart.tool===pair[1]));
+  });
   $("fsbtn").innerHTML=toolIcon("M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5");
   $("zoom-reset").innerHTML=toolIcon("M4 10a8 8 0 1 1 2 6M4 4v6h6");
 }
@@ -1509,6 +1554,7 @@ function syncChartAsset(){
   $("mode-tv").className=chart.mode==="tv"?"on":"";
   $("ownchart").hidden=chart.mode!=="own";
   $("tvchart").hidden=chart.mode!=="tv";
+  if($("posbar"))$("posbar").hidden=chart.mode!=="own";
   renderChartNote();renderDrawList();renderEditBar();
 }
 function setChartMode(mode){
@@ -2004,7 +2050,117 @@ function drawChart(){
     ctx.fillText(fmt(priceOfY(chart.cross.y),axisDec),pw+plot.axisW/2,cy+4);
   }
 }
+/* ---- long/short position tool ----
+   Stored like other drawings (per asset, localStorage): p1 = entry
+   (time+price), p2 = right edge time + TP price, slPrice = SL price,
+   lot = position lot (starts from the calculator lot). Dragging a
+   handle changes ONLY that price; dragging the body shifts entry, TP
+   and SL by the same amount, preserving both distances. */
+function isPos(d){return !!d&&(d.type==="long"||d.type==="short");}
+function posSign(d){return d.type==="long"?1:-1;}
+function ensurePos(d){
+  if(!isPos(d))return d;
+  var sign=posSign(d),entry=d.p1.price;
+  if(!(d.slPrice>0))d.slPrice=entry-sign*Math.abs(d.p2.price-entry)/2;
+  if(!(d.lot>0))d.lot=parseNum($("in-lot").value)>0?parseNum($("in-lot").value):0.01;
+  return d;
+}
+function posMetrics(d){
+  ensurePos(d);
+  var a=assetOf(chart.symbol),sign=posSign(d);
+  var entry=d.p1.price,tp=d.p2.price,sl=d.slPrice;
+  var tpDist=sign*(tp-entry),slDist=sign*(entry-sl);
+  var contract=parseNum(specOf(chart.symbol).contract);
+  if(!(contract>0))contract=a.contractSize;
+  var capital=parseNum($("in-capital").value);
+  function pnl(dist){return dist*contract*d.lot/(a.quoteJpy&&entry>0?entry:1);}
+  return{a:a,sign:sign,entry:entry,tp:tp,sl:sl,lot:d.lot,capital:capital,
+    tpDist:tpDist,slDist:slDist,
+    rr:slDist>0?tpDist/slDist:NaN,
+    tpPips:tpDist/a.pipSize,slPips:slDist/a.pipSize,
+    tpPct:entry>0?tpDist/entry*100:NaN,slPct:entry>0?slDist/entry*100:NaN,
+    profit:pnl(tpDist),loss:-pnl(slDist)};
+}
+/* Set ONE position price, clamped so TP/entry/SL can never cross.
+   Pure apart from mutating d, so the drag rules are testable alone. */
+function posSetPrice(d,part,price,minDist){
+  var sign=posSign(d),entry=d.p1.price,tp=d.p2.price,sl=d.slPrice;
+  if(!(price>0)||!(minDist>0))return d;
+  if(part==="tp")d.p2.price=sign>0?Math.max(price,entry+minDist):Math.min(price,entry-minDist);
+  else if(part==="sl")d.slPrice=sign>0?Math.min(price,entry-minDist):Math.max(price,entry+minDist);
+  else if(part==="entry"){
+    var lo=Math.min(tp,sl)+minDist,hi=Math.max(tp,sl)-minDist;
+    d.p1.price=lo<=hi?Math.max(lo,Math.min(hi,price)):entry;
+  }
+  return d;
+}
+/* Body drag: everything shifts together, distances preserved exactly. */
+function posMoveBody(d,orig,dt,dp){
+  d.p1={t:orig.p1.t+dt,price:orig.p1.price+dp};
+  d.p2={t:orig.p2.t+dt,price:orig.p2.price+dp};
+  d.slPrice=orig.slPrice+dp;
+  return d;
+}
+function posGeom(d,r){
+  ensurePos(d);
+  var p1=pointXY(d.p1,r),p2=pointXY(d.p2,r);
+  /* a minimum on-screen width keeps handles/labels usable after a
+     timeframe change shrinks the time width */
+  var x2=Math.max(p2.x,p1.x+96);
+  return{x1:p1.x,x2:x2,yE:p1.y,yT:p2.y,yS:yOfPrice(d.slPrice)};
+}
+function posPill(ctx,text,x,y,color,pw){
+  ctx.font="800 11px Vazirmatn, Tahoma, sans-serif";
+  var tw=ctx.measureText(text).width;
+  var lx=clampNum(x,4,Math.max(4,pw-tw-12));
+  ctx.globalAlpha=0.9;ctx.fillStyle="#12161f";
+  ctx.fillRect(lx-5,y-11,tw+10,19);ctx.globalAlpha=1;
+  ctx.fillStyle=color;ctx.textAlign="left";ctx.fillText(text,lx,y+3);
+}
+function drawPosition(ctx,d,r,selected){
+  var m=posMetrics(d),a=m.a,pw=plot.w-plot.axisW,g=posGeom(d,r);
+  var dec=a.decimals;
+  ctx.save();
+  /* TP zone (green) and SL zone (red) between entry and each target */
+  ctx.fillStyle=selected?"rgba(22,199,132,.30)":"rgba(22,199,132,.19)";
+  ctx.fillRect(g.x1,Math.min(g.yE,g.yT),g.x2-g.x1,Math.max(1,Math.abs(g.yT-g.yE)));
+  ctx.fillStyle=selected?"rgba(234,57,67,.30)":"rgba(234,57,67,.19)";
+  ctx.fillRect(g.x1,Math.min(g.yE,g.yS),g.x2-g.x1,Math.max(1,Math.abs(g.yS-g.yE)));
+  /* side edges */
+  ctx.strokeStyle="rgba(245,240,230,.35)";ctx.lineWidth=1;
+  [g.x1,g.x2].forEach(function(x){
+    ctx.beginPath();ctx.moveTo(x,Math.min(g.yT,g.yS));ctx.lineTo(x,Math.max(g.yT,g.yS));ctx.stroke();
+  });
+  if(selected){
+    ctx.strokeStyle="rgba(214,177,94,.8)";ctx.setLineDash([5,4]);
+    ctx.strokeRect(g.x1,Math.min(g.yT,g.yS),g.x2-g.x1,Math.abs(g.yS-g.yT));
+    ctx.setLineDash([]);
+  }
+  /* the three price lines */
+  [[g.yT,"#16c784",2],[g.yS,"#ea3943",2],[g.yE,"#d6b15e",2.5]].forEach(function(L){
+    ctx.strokeStyle=L[1];ctx.lineWidth=L[2];
+    ctx.beginPath();ctx.moveTo(g.x1,L[0]);ctx.lineTo(g.x2,L[0]);ctx.stroke();
+  });
+  /* labels: price, pips, % move, USD result, R:R */
+  var tpTxt="TP "+fmt(m.tp,dec)+"  +"+fmt(m.tpPips,0)+" pip  +"+fmt(m.tpPct,2)+"%  "+fmtSignedUsd(m.profit);
+  var slTxt="SL "+fmt(m.sl,dec)+"  −"+fmt(m.slPips,0)+" pip  −"+fmt(m.slPct,2)+"%  "+fmtSignedUsd(m.loss);
+  var enTxt=(d.type==="long"?"Long":"Short")+"  Entry "+fmt(m.entry,dec)+"  Lot "+m.lot+"  R:R 1:"+fmt(m.rr,2);
+  var tpIn=Math.abs(g.yT-g.yE)>=26,slIn=Math.abs(g.yS-g.yE)>=26;
+  posPill(ctx,tpTxt,g.x1+7,g.yT+(g.yE>g.yT?(tpIn?15:-13):(tpIn?-15:13)),"#4ade80",pw);
+  posPill(ctx,slTxt,g.x1+7,g.yS+(g.yE>g.yS?(slIn?15:-13):(slIn?-15:13)),"#f87171",pw);
+  posPill(ctx,enTxt,g.x1+7,g.yE,"#d6b15e",pw);
+  /* big round handles on the right edge: drag each price separately */
+  [[g.yT,"#16c784"],[g.yE,"#d6b15e"],[g.yS,"#ea3943"]].forEach(function(H){
+    ctx.beginPath();ctx.arc(g.x2,H[0],selected?12:9,0,Math.PI*2);
+    ctx.fillStyle=H[1];ctx.fill();
+    ctx.strokeStyle="#fff";ctx.lineWidth=2.5;ctx.stroke();
+    ctx.beginPath();ctx.arc(g.x2,H[0],2.6,0,Math.PI*2);
+    ctx.fillStyle="#fff";ctx.fill();
+  });
+  ctx.restore();
+}
 function drawOne(ctx,d,r,selected){
+  if(isPos(d)){drawPosition(ctx,d,r,selected);return;}
   var a=assetOf(chart.symbol),pw=plot.w-plot.axisW;
   ctx.save();
   ctx.strokeStyle=d.color||"#d6b15e";ctx.fillStyle=d.color||"#d6b15e";
@@ -2052,24 +2208,26 @@ function drawOne(ctx,d,r,selected){
 
 /* ---- drawing edit bar + list ---- */
 var DRAW_COLORS=["#d6b15e","#16c784","#ea3943","#3b82f6","#a855f7","#f5f0e6"];
-var TYPE_FA={trend:"خط روند",hline:"خط افقی",rect:"ناحیه",measure:"اندازه‌گیری",text:"متن"};
+var TYPE_FA={trend:"خط روند",hline:"خط افقی",rect:"ناحیه",measure:"اندازه‌گیری",text:"متن",long:"پوزیشن لانگ (خرید)",short:"پوزیشن شورت (فروش)"};
 function selectedDrawing(){return drawingsOf().filter(function(d){return d.id===chart.selectedId;})[0]||null;}
-function renderEditBar(){
-  var d=selectedDrawing(),box=$("editbar");
-  if(!d){box.innerHTML="";return;}
-  box.innerHTML='<div class="editbar"><b style="font-size:.9rem">'+TYPE_FA[d.type]+'</b>'+
-    DRAW_COLORS.map(function(c){return '<button type="button" class="sw'+(d.color===c?" on":"")+'" data-dcolor="'+c+'" aria-label="رنگ رسم '+c+'" style="background:'+c+'"></button>';}).join("")+
-    [1,2,3,4].map(function(w){return '<button type="button" class="small-b num'+((d.width||2)===w?" on":"")+'" data-dwidth="'+w+'" aria-label="ضخامت '+w+'">'+w+'</button>';}).join("")+
-    '<button type="button" class="small-b'+(d.dashed?" on":"")+'" id="d-dashed" aria-label="خط‌چین">خط‌چین</button>'+
-    '<input type="text" id="d-label" placeholder="برچسب…" aria-label="برچسب رسم" value="'+esc(d.label||"")+'">'+
-    '<button type="button" class="small-b'+(d.locked?" on":"")+'" id="d-lock" aria-label="قفل رسم">'+(d.locked?"قفل است":"قفل")+'</button>'+
-    '<button type="button" class="small-b" id="d-hide" aria-label="پنهان کردن رسم">پنهان</button>'+
-    '<button type="button" class="small-b" id="d-dup" aria-label="کپی رسم">کپی</button>'+
-    '<button type="button" class="small-b" id="d-del" aria-label="حذف رسم" style="color:var(--red);border-color:var(--red)">حذف</button></div>';
-  document.querySelectorAll("[data-dcolor]").forEach(function(b){b.addEventListener("click",function(){pushUndo();d.color=b.getAttribute("data-dcolor");saveDrawings();drawChart();renderEditBar();});});
-  document.querySelectorAll("[data-dwidth]").forEach(function(b){b.addEventListener("click",function(){pushUndo();d.width=Number(b.getAttribute("data-dwidth"));saveDrawings();drawChart();renderEditBar();});});
-  $("d-dashed").addEventListener("click",function(){pushUndo();d.dashed=!d.dashed;saveDrawings();drawChart();renderEditBar();});
-  $("d-label").addEventListener("input",function(){d.label=$("d-label").value;saveDrawings();drawChart();});
+function posReadoutHtml(d){
+  var m=posMetrics(d),dec=m.a.decimals;
+  var capPct=function(v){return m.capital>0?" ("+fmt(v/m.capital*100,1)+"% سرمایه)":"";};
+  return '<span class="green">حد سود TP</span> <span dir="ltr" class="num">'+fmt(m.tp,dec)+'</span> · '+fmt(m.tpPips,0)+' پیپ · +'+fmt(m.tpPct,2)+'% · سود <span dir="ltr" class="num green">'+fmtSignedUsd(m.profit)+'</span>'+capPct(m.profit)+'<br>'+
+    '<span class="red">حد ضرر SL</span> <span dir="ltr" class="num">'+fmt(m.sl,dec)+'</span> · '+fmt(m.slPips,0)+' پیپ · −'+fmt(m.slPct,2)+'% · زیان <span dir="ltr" class="num red">'+fmtSignedUsd(m.loss)+'</span>'+capPct(m.loss)+'<br>'+
+    'نسبت ریسک به ریوارد <b dir="ltr" class="num gold">1 : '+fmt(m.rr,2)+'</b> · لات <span dir="ltr" class="num">'+m.lot+'</span> <span class="dim">(بدون اسپرد و کارمزد)</span>';
+}
+function syncPosEditInputs(d){
+  /* live-update the numeric boxes while a handle is dragged, without
+     stealing focus from a box the user is typing in */
+  var m=posMetrics(d),dec=m.a.decimals;
+  [["pos-entry",m.entry,dec],["pos-tp",m.tp,dec],["pos-sl",m.sl,dec],["pos-lot",m.lot,null]].forEach(function(f){
+    var el=$(f[0]);
+    if(el&&document.activeElement!==el)el.value=f[2]==null?String(f[1]):fmt(f[1],f[2]).replace(/,/g,"");
+  });
+  var ro=$("pos-readout");if(ro)ro.innerHTML=posReadoutHtml(d);
+}
+function bindEditCommon(d){
   $("d-lock").addEventListener("click",function(){d.locked=!d.locked;saveDrawings();renderEditBar();});
   $("d-hide").addEventListener("click",function(){pushUndo();d.hidden=true;chart.selectedId=null;saveDrawings();drawChart();renderEditBar();renderDrawList();});
   $("d-dup").addEventListener("click",function(){
@@ -2078,12 +2236,101 @@ function renderEditBar(){
     var dt=tfMs(chart.tf)*3,dp=(plot.max-plot.min)*0.03;
     copy.p1={t:copy.p1.t+dt,price:copy.p1.price+dp};
     if(copy.p2)copy.p2={t:copy.p2.t+dt,price:copy.p2.price+dp};
+    if(copy.slPrice!=null)copy.slPrice+=dp;
     drawingsOf().push(copy);chart.selectedId=copy.id;saveDrawings();drawChart();renderEditBar();renderDrawList();
   });
   $("d-del").addEventListener("click",function(){
     pushUndo();chart.drawings[chart.symbol]=drawingsOf().filter(function(x){return x.id!==d.id;});
     chart.selectedId=null;saveDrawings();drawChart();renderEditBar();renderDrawList();renderChartNote();
   });
+}
+function editBtnsHtml(d,extra){
+  return '<button type="button" class="small-b'+(d.locked?" on":"")+'" id="d-lock" aria-label="قفل">'+(d.locked?"قفل است":"قفل")+'</button>'+
+    '<button type="button" class="small-b" id="d-hide" aria-label="پنهان کردن">پنهان</button>'+
+    '<button type="button" class="small-b" id="d-dup" aria-label="کپی">کپی</button>'+
+    (extra||"")+
+    '<button type="button" class="small-b" id="d-del" aria-label="حذف" style="color:var(--red);border-color:var(--red)">حذف</button>';
+}
+function renderPosEditBar(d,box){
+  ensurePos(d);
+  var m=posMetrics(d),dec=m.a.decimals,plain=function(v){return fmt(v,dec).replace(/,/g,"");};
+  box.innerHTML='<div class="editbar posedit">'+
+    '<b style="font-size:.95rem" class="'+(d.type==="long"?"green":"red")+'">'+TYPE_FA[d.type]+'</b>'+
+    '<span class="small dim"> دستهٔ TP، ورود یا SL را روی چارت جدا بکش، یا قیمت دقیق را اینجا بنویس.</span>'+
+    '<div class="posfields">'+
+      '<label>قیمت ورود<input type="text" id="pos-entry" class="num" inputmode="decimal" dir="ltr" aria-label="قیمت ورود پوزیشن" value="'+plain(m.entry)+'"></label>'+
+      '<label>حد سود TP<input type="text" id="pos-tp" class="num" inputmode="decimal" dir="ltr" aria-label="قیمت حد سود" value="'+plain(m.tp)+'"></label>'+
+      '<label>حد ضرر SL<input type="text" id="pos-sl" class="num" inputmode="decimal" dir="ltr" aria-label="قیمت حد ضرر" value="'+plain(m.sl)+'"></label>'+
+      '<label>حجم لات<input type="text" id="pos-lot" class="num" inputmode="decimal" dir="ltr" aria-label="حجم لات پوزیشن" value="'+m.lot+'"></label>'+
+    '</div>'+
+    '<div class="posreadout" id="pos-readout">'+posReadoutHtml(d)+'</div>'+
+    '<div class="posbtns">'+editBtnsHtml(d,
+      '<button type="button" class="small-b" id="pos-flip" aria-label="تبدیل لانگ به شورت یا برعکس">'+(d.type==="long"?"تبدیل به شورت":"تبدیل به لانگ")+'</button>')+
+    '</div></div>';
+  var undoArmed=false;
+  [["pos-entry","entry"],["pos-tp","tp"],["pos-sl","sl"]].forEach(function(pair){
+    var el=$(pair[0]);
+    el.addEventListener("focus",function(){undoArmed=false;});
+    el.addEventListener("input",function(){
+      var v=parseNum(el.value);
+      if(!(v>0))return;
+      /* apply live only while ordering stays valid, so typing a new
+         price digit by digit is never fought by clamping */
+      var trial=JSON.parse(JSON.stringify(d));
+      posSetPrice(trial,pair[1],v,assetOf(chart.symbol).pipSize);
+      var got=pair[1]==="tp"?trial.p2.price:pair[1]==="sl"?trial.slPrice:trial.p1.price;
+      if(Math.abs(got-v)>1e-12)return;
+      if(!undoArmed){pushUndo();undoArmed=true;}
+      posSetPrice(d,pair[1],v,assetOf(chart.symbol).pipSize);
+      saveDrawings();drawChart();
+      var ro=$("pos-readout");if(ro)ro.innerHTML=posReadoutHtml(d);
+    });
+    el.addEventListener("change",function(){
+      var v=parseNum(el.value);
+      if(v>0){
+        if(!undoArmed)pushUndo();
+        posSetPrice(d,pair[1],v,assetOf(chart.symbol).pipSize);
+        saveDrawings();drawChart();
+      }
+      renderEditBar();
+    });
+  });
+  var lotEl=$("pos-lot");
+  lotEl.addEventListener("focus",function(){undoArmed=false;});
+  lotEl.addEventListener("input",function(){
+    var v=parseNum(lotEl.value);
+    if(!(v>0))return;
+    if(!undoArmed){pushUndo();undoArmed=true;}
+    d.lot=v;saveDrawings();drawChart();
+    var ro=$("pos-readout");if(ro)ro.innerHTML=posReadoutHtml(d);
+  });
+  lotEl.addEventListener("change",function(){renderEditBar();});
+  $("pos-flip").addEventListener("click",function(){
+    pushUndo();
+    var mm=posMetrics(d),newSign=-mm.sign;
+    d.type=d.type==="long"?"short":"long";
+    d.p2.price=mm.entry+newSign*mm.tpDist;
+    d.slPrice=mm.entry-newSign*mm.slDist;
+    d.color=d.type==="long"?"#16c784":"#ea3943";
+    saveDrawings();drawChart();renderEditBar();renderDrawList();
+  });
+  bindEditCommon(d);
+}
+function renderEditBar(){
+  var d=selectedDrawing(),box=$("editbar");
+  if(!d){box.innerHTML="";return;}
+  if(isPos(d)){renderPosEditBar(d,box);return;}
+  box.innerHTML='<div class="editbar"><b style="font-size:.9rem">'+TYPE_FA[d.type]+'</b>'+
+    DRAW_COLORS.map(function(c){return '<button type="button" class="sw'+(d.color===c?" on":"")+'" data-dcolor="'+c+'" aria-label="رنگ رسم '+c+'" style="background:'+c+'"></button>';}).join("")+
+    [1,2,3,4].map(function(w){return '<button type="button" class="small-b num'+((d.width||2)===w?" on":"")+'" data-dwidth="'+w+'" aria-label="ضخامت '+w+'">'+w+'</button>';}).join("")+
+    '<button type="button" class="small-b'+(d.dashed?" on":"")+'" id="d-dashed" aria-label="خط‌چین">خط‌چین</button>'+
+    '<input type="text" id="d-label" placeholder="برچسب…" aria-label="برچسب رسم" value="'+esc(d.label||"")+'">'+
+    editBtnsHtml(d)+'</div>';
+  document.querySelectorAll("[data-dcolor]").forEach(function(b){b.addEventListener("click",function(){pushUndo();d.color=b.getAttribute("data-dcolor");saveDrawings();drawChart();renderEditBar();});});
+  document.querySelectorAll("[data-dwidth]").forEach(function(b){b.addEventListener("click",function(){pushUndo();d.width=Number(b.getAttribute("data-dwidth"));saveDrawings();drawChart();renderEditBar();});});
+  $("d-dashed").addEventListener("click",function(){pushUndo();d.dashed=!d.dashed;saveDrawings();drawChart();renderEditBar();});
+  $("d-label").addEventListener("input",function(){d.label=$("d-label").value;saveDrawings();drawChart();});
+  bindEditCommon(d);
 }
 function renderDrawList(){
   var box=$("drawlist");
@@ -2092,7 +2339,7 @@ function renderDrawList(){
   box.innerHTML='<div class="card" style="margin-top:.5rem"><p style="margin:0 0 .5rem;font-weight:900">رسم‌های من — '+esc(assetOf(chart.symbol).nameFa)+' ('+faNum(list.length)+')</p>'+
     (list.length?list.map(function(d){
       return '<p style="display:flex;align-items:center;gap:.5rem;margin:.35rem 0"><span style="width:14px;height:14px;border-radius:4px;background:'+esc(d.color||"#d6b15e")+'"></span>'+
-      '<span style="flex:1">'+TYPE_FA[d.type]+(d.label?' · '+esc(d.label):"")+(d.hidden?' <span class="dim">(پنهان)</span>':"")+(d.locked?' <span class="dim">(قفل)</span>':"")+'</span>'+
+      '<span style="flex:1">'+(TYPE_FA[d.type]||d.type)+(isPos(d)?' · ورود <span dir="ltr" class="num">'+fmt(d.p1.price,assetOf(chart.symbol).decimals)+'</span> · TP <span dir="ltr" class="num">'+fmt(d.p2.price,assetOf(chart.symbol).decimals)+'</span> · SL <span dir="ltr" class="num">'+fmt(ensurePos(d).slPrice,assetOf(chart.symbol).decimals)+'</span>':d.label?' · '+esc(d.label):"")+(d.hidden?' <span class="dim">(پنهان)</span>':"")+(d.locked?' <span class="dim">(قفل)</span>':"")+'</span>'+
       '<button type="button" class="linkbtn" data-dsel="'+d.id+'" aria-label="انتخاب رسم">انتخاب</button>'+
       '<button type="button" class="linkbtn" data-dvis="'+d.id+'" aria-label="نمایش یا پنهان رسم">'+(d.hidden?"نمایش":"پنهان")+'</button>'+
       '<button type="button" class="linkbtn" data-ddel="'+d.id+'" aria-label="حذف رسم" style="color:var(--red)">حذف</button></p>';
@@ -2132,6 +2379,28 @@ function hitTest(x,y,r){
   var list=drawingsOf();
   for(var i=list.length-1;i>=0;i--){
     var d=list[i];if(d.hidden)continue;
+    if(isPos(d)){
+      var g=posGeom(d,r);
+      var lines=[["tp",g.yT],["entry",g.yE],["sl",g.yS]];
+      var best=null,bestD=1e9;
+      lines.forEach(function(L){
+        var hd=Math.hypot(x-g.x2,y-L[1]);
+        if(hd<28&&hd<bestD){bestD=hd;best=L[0];}
+      });
+      if(best)return{d:d,part:best};
+      if(x>=g.x1-8&&x<=g.x2+8){
+        best=null;bestD=1e9;
+        lines.forEach(function(L){
+          var ld=Math.abs(y-L[1]);
+          if(ld<16&&ld<bestD){bestD=ld;best=L[0];}
+        });
+        if(best)return{d:d,part:best};
+        var topY=Math.min(g.yT,g.yS),botY=Math.max(g.yT,g.yS);
+        if(Math.abs(x-g.x2)<15&&y>=topY-6&&y<=botY+6)return{d:d,part:"width"};
+        if(x>=g.x1-6&&y>=topY&&y<=botY)return{d:d,part:"body"};
+      }
+      continue;
+    }
     var p1=pointXY(d.p1,r),p2=d.p2?pointXY(d.p2,r):p1;
     if(d.type!=="hline"&&Math.hypot(x-p1.x,y-p1.y)<16)return{d:d,part:"p1"};
     if(d.p2&&d.type!=="hline"&&Math.hypot(x-p2.x,y-p2.y)<16)return{d:d,part:"p2"};
@@ -2172,7 +2441,7 @@ function bindChart(){
     var drag=chart.drag;
     if(drag&&(drag.kind==="move"||drag.kind==="endpoint")){
       var d=drawingsOf().filter(function(x){return x.id===drag.id;})[0];
-      if(d){d.p1=drag.orig.p1;d.p2=drag.orig.p2;}
+      if(d){d.p1=drag.orig.p1;d.p2=drag.orig.p2;if(drag.orig.slPrice!=null)d.slPrice=drag.orig.slPrice;}
     }
     if(drag&&drag.kind==="draw")chart.draft=null;
   }
@@ -2242,6 +2511,21 @@ function bindChart(){
     }
     if(chart.tool!=="pan"){
       var s=snapPoint(p.x,p.y,r);
+      if(chart.tool==="long"||chart.tool==="short"){
+        /* tap places the position at that price/time; dragging before
+           release slides the entry (TP/SL keep their distances) */
+        var sign=chart.tool==="long"?1:-1,span=plot.max-plot.min;
+        var slDist=span*0.08,tpDist=span*0.16;
+        var widthMs=tfMs(chart.tf)*clampNum(Math.round(chart.view.count*0.35),12,40);
+        var lot0=parseNum($("in-lot").value);
+        chart.draft={id:Date.now(),type:chart.tool,
+          p1:{t:s.t,price:s.price},p2:{t:s.t+widthMs,price:s.price+sign*tpDist},
+          slPrice:s.price-sign*slDist,lot:lot0>0?lot0:0.01,
+          color:sign>0?"#16c784":"#ea3943",width:2,dashed:false,label:""};
+        chart.drag={kind:"draw",startX:p.x,startY:p.y,moved:0,downT:performance.now(),
+          posDist:{tpDist:tpDist,slDist:slDist,widthMs:widthMs}};
+        drawChart();return;
+      }
       chart.draft={id:Date.now(),type:chart.tool,p1:{t:s.t,price:s.price},p2:{t:s.t,price:s.price},color:"#d6b15e",width:2,dashed:false,label:""};
       chart.drag={kind:"draw",startX:p.x,startY:p.y,moved:0,downT:performance.now()};
       drawChart();return;
@@ -2330,12 +2614,40 @@ function bindChart(){
     }else if(drag.kind==="draw"&&chart.draft){
       chart.cross=p;updateOhlc(p.x,p.y,r);
       var s=snapPoint(p.x,p.y,r);
-      chart.draft.p2={t:s.t,price:s.price};
-      if(chart.draft.type==="hline")chart.draft.p1={t:s.t,price:s.price};
+      if(isPos(chart.draft)&&drag.posDist){
+        var sign2=posSign(chart.draft);
+        chart.draft.p1={t:s.t,price:s.price};
+        chart.draft.p2={t:s.t+drag.posDist.widthMs,price:s.price+sign2*drag.posDist.tpDist};
+        chart.draft.slPrice=s.price-sign2*drag.posDist.slDist;
+      }else{
+        chart.draft.p2={t:s.t,price:s.price};
+        if(chart.draft.type==="hline")chart.draft.p1={t:s.t,price:s.price};
+      }
     }else if(drag.kind==="move"||drag.kind==="endpoint"){
       chart.cross=p;updateOhlc(p.x,p.y,r);
       var d=drawingsOf().filter(function(x){return x.id===drag.id;})[0];
-      if(d){
+      if(d&&isPos(d)){
+        ensurePos(d);
+        if(drag.kind==="endpoint"&&drag.part==="width"){
+          var wt=Math.round(timeOfIndex(indexOfX(p.x,r))/tfMs(chart.tf))*tfMs(chart.tf);
+          d.p2.t=Math.max(d.p1.t+tfMs(chart.tf)*2,wt);
+        }else if(drag.kind==="endpoint"){
+          /* one handle = one price only (magnet snap via snapPoint) */
+          var sp=snapPoint(p.x,p.y,r);
+          posSetPrice(d,drag.part,sp.price,assetOf(chart.symbol).pipSize);
+        }else{
+          var pdt=timeOfIndex(indexOfX(p.x,r))-timeOfIndex(indexOfX(drag.startX,r));
+          var pdp=priceOfY(p.y)-priceOfY(drag.startY);
+          posMoveBody(d,drag.orig,pdt,pdp);
+        }
+        syncPosEditInputs(d);
+        var mm=posMetrics(d),dec2=mm.a.decimals,ob=$("ohlc");
+        ob.hidden=false;
+        ob.textContent=(drag.part==="tp"?"TP "+fmt(mm.tp,dec2)+"  +"+fmt(mm.tpPips,0)+" pip  "+fmtSignedUsd(mm.profit)
+          :drag.part==="sl"?"SL "+fmt(mm.sl,dec2)+"  −"+fmt(mm.slPips,0)+" pip  "+fmtSignedUsd(mm.loss)
+          :drag.part==="entry"?"Entry "+fmt(mm.entry,dec2)+"  R:R 1:"+fmt(mm.rr,2)
+          :(d.type==="long"?"Long":"Short")+"  Entry "+fmt(mm.entry,dec2)+"  TP "+fmt(mm.tp,dec2)+"  SL "+fmt(mm.sl,dec2));
+      }else if(d){
         if(drag.kind==="endpoint"){
           var s2=snapPoint(p.x,p.y,r);
           d[drag.part]={t:s2.t,price:s2.price};
@@ -2364,12 +2676,21 @@ function bindChart(){
     if(drag&&drag.kind==="draw"&&chart.draft){
       if(!cancelled){
         var d=chart.draft,r=computeScale(),p1=pointXY(d.p1,r),p2=pointXY(d.p2,r);
-        var big=d.type==="hline"||Math.hypot(p2.x-p1.x,p2.y-p1.y)>8;
-        if(big){pushUndo();drawingsOf().push(d);chart.selectedId=d.id;saveDrawings();renderEditBar();renderDrawList();renderChartNote();}
+        var big=isPos(d)||d.type==="hline"||Math.hypot(p2.x-p1.x,p2.y-p1.y)>8;
+        if(big){
+          pushUndo();drawingsOf().push(d);chart.selectedId=d.id;saveDrawings();renderEditBar();renderDrawList();renderChartNote();
+          /* back to the hand tool so the new position's handles can be
+             dragged straight away instead of placing another position */
+          if(isPos(d)){chart.tool="pan";renderToolbar();}
+        }
       }
       chart.draft=null;
     }
-    if(drag&&(drag.kind==="move"||drag.kind==="endpoint"))saveDrawings();
+    if(drag&&(drag.kind==="move"||drag.kind==="endpoint")){
+      saveDrawings();
+      var moved=drawingsOf().filter(function(x){return x.id===drag.id;})[0];
+      if(moved&&isPos(moved)&&!cancelled)renderEditBar();
+    }
     if(drag&&!cancelled&&(drag.kind==="pan"||drag.kind==="priceAxis"||drag.kind==="timeAxis")){
       var quick=performance.now()-(drag.downT||0)<350;
       if((drag.moved||0)<7&&quick)chart.lastTap={t:performance.now(),x:drag.startX,y:drag.startY};
@@ -2447,6 +2768,12 @@ function bindChart(){
   window.addEventListener("resize",function(){if(state.tab==="chart"&&chart.mode==="own")resizeChart();});
   $("mode-own").addEventListener("click",function(){setChartMode("own");});
   $("mode-tv").addEventListener("click",function(){setChartMode("tv");});
+  $("pos-long").addEventListener("click",function(){pickTool("long");});
+  $("pos-short").addEventListener("click",function(){pickTool("short");});
+  $("tv-to-own-pos").addEventListener("click",function(){
+    setChartMode("own");pickTool("long");
+    var w=$("chartwrap");if(w&&w.scrollIntoView)w.scrollIntoView({behavior:"smooth",block:"center"});
+  });
   $("sessiontoggle").addEventListener("click",function(){
     chart.showSessions=!chart.showSessions;
     store("gh-trade-sessions-v1",chart.showSessions);

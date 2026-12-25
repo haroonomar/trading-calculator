@@ -145,6 +145,71 @@ table.mini td{padding:.5rem 0;border-top:1px solid var(--border)}
 .chart-top .tfselect{background:rgba(18,22,31,.92);border:1px solid var(--border);border-radius:10px;padding:.35rem .6rem;font-weight:800;min-height:40px;direction:ltr}
 .chart-top button{width:40px;height:40px;min-height:40px;border-radius:10px;border:1px solid var(--border);background:rgba(18,22,31,.92);color:var(--text);display:flex;align-items:center;justify-content:center;padding:0}
 .ohlc{position:absolute;top:3.4rem;left:3.6rem;z-index:4;background:rgba(18,22,31,.85);border:1px solid var(--border);border-radius:10px;padding:.3rem .6rem;font-size:.75rem;direction:ltr;pointer-events:none;max-width:calc(100% - 8.5rem)}
+/* sessions + positions dropdowns inside the chart, top corner opposite the
+   drawing toolbar; inside .chartwrap so they stay visible in fullscreen */
+.chart-menus{position:absolute;top:.5rem;right:.5rem;z-index:8}
+.chartwrap.fs .chart-menus{top:calc(.5rem + env(safe-area-inset-top,0px));right:calc(.5rem + env(safe-area-inset-right,0px))}
+.chart-menus-bar{display:flex;gap:.35rem}
+.chart-menus-bar button{min-height:40px;border-radius:10px;border:1px solid var(--border);background:rgba(18,22,31,.94);color:var(--text);font-weight:900;font-size:.85rem;padding:.35rem .6rem;white-space:nowrap;display:inline-flex;align-items:center;gap:.3rem}
+.chart-menus-bar button.on{border-color:var(--accent);color:var(--accent)}
+.chart-menus-bar .chev{font-size:.68rem;color:var(--dim)}
+.chart-menus-bar button.on .chev{color:var(--accent)}
+#menu-pos-count{background:var(--accent);color:var(--on-accent);border-radius:999px;min-width:1.25rem;padding:0 .3rem;font-size:.75rem;font-weight:900;text-align:center}
+#menu-pos-count:empty{display:none}
+.chart-menu{position:absolute;top:calc(100% + .4rem);right:0;width:min(360px,calc(100vw - 2.5rem));max-height:min(350px,72dvh);overflow-y:auto;overscroll-behavior:contain;background:rgba(18,22,31,.98);border:1px solid var(--border);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.55);padding:.7rem;scrollbar-width:thin}
+.chart-menu[hidden]{display:none}
+.chartwrap.fs .chart-menu{width:min(360px,calc(100vw - 1.5rem));max-height:calc(100dvh - 4.6rem)}
+@media(orientation:landscape) and (max-height:600px){.chart-menu{max-height:calc(85dvh - 4.2rem)}.chartwrap.fs .chart-menu{max-height:calc(100dvh - 4.6rem)}}
+.cm-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-bottom:.5rem}
+.cm-head b{font-size:.95rem}
+.cm-master{border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:.3rem .75rem;font-weight:800;font-size:.8rem;min-height:2.25rem;color:var(--dim)}
+.cm-master.on{border-color:var(--accent);color:var(--accent)}
+.cm-seg{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;margin:.45rem 0 .6rem}
+.cm-seg button{border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:.3rem .7rem;font-weight:800;font-size:.8rem;min-height:2.25rem;color:var(--dim)}
+.cm-seg button.on{border-color:var(--accent);color:var(--accent);background:rgba(214,177,94,.12)}
+.cm-row{display:flex;align-items:center;gap:.55rem;padding:.5rem .1rem;border-top:1px solid var(--border)}
+.cm-row.off{opacity:.5}
+.cm-row .cm-info{flex:1;min-width:0;line-height:1.65}
+.cm-row .cm-name{font-weight:900;font-size:.92rem;display:flex;align-items:center;gap:.4rem}
+.cm-row .cm-name .sen{font-size:.7rem;font-weight:700;color:var(--dim);direction:ltr}
+.cm-row .cm-time{font-weight:900;font-size:.95rem}
+.cm-row .cm-stat{font-size:.78rem;line-height:1.65}
+.cm-toggle{flex-shrink:0;border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:.3rem .7rem;font-weight:900;font-size:.78rem;min-height:2.4rem;color:var(--dim)}
+.cm-toggle.on{border-color:var(--accent);color:var(--accent);background:rgba(214,177,94,.12)}
+.cm-new{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin-bottom:.55rem}
+.cm-new button{border-radius:12px;padding:.6rem .4rem;font-weight:900;font-size:.92rem;border:1px solid var(--border);background:var(--surface2)}
+.cm-new .cm-long{border-color:rgba(22,199,132,.65);color:#4ade80}
+.cm-new .cm-short{border-color:rgba(234,57,67,.65);color:#f87171}
+.cm-item{border:1px solid var(--border);background:var(--surface2);border-radius:12px;margin-top:.45rem;overflow:hidden}
+.cm-item.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.cm-item .cm-main{display:block;width:100%;text-align:right;background:none;border:0;padding:.55rem .7rem;line-height:1.75;font-size:.88rem}
+.cm-dir{font-weight:900;border-radius:999px;padding:.08rem .55rem;font-size:.8rem}
+.cm-dir.long{background:rgba(22,199,132,.16);color:#4ade80}
+.cm-dir.short{background:rgba(234,57,67,.16);color:#f87171}
+.cm-badge{font-size:.72rem;font-weight:800;color:var(--dim);border:1px solid var(--border);border-radius:999px;padding:.05rem .45rem}
+.cm-lines{display:block;font-size:.82rem;line-height:1.8}
+.cm-actions{display:flex;flex-wrap:wrap;gap:.3rem;padding:0 .6rem .55rem}
+.cm-actions button{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:.25rem .65rem;font-weight:800;font-size:.78rem;min-height:2.2rem;color:var(--text)}
+.cm-actions button.on{border-color:var(--accent);color:var(--accent)}
+.cm-actions button.cm-del{color:var(--red);border-color:rgba(234,57,67,.6)}
+.cm-empty{border:1px dashed var(--border);border-radius:12px;padding:.8rem;line-height:1.9;font-size:.88rem;text-align:center;color:var(--dim)}
+.cm-subhead{font-weight:900;font-size:.88rem;margin:.8rem 0 0}
+.cm-note{font-size:.78rem;color:var(--dim);line-height:1.8;margin:.55rem 0 0}
+/* collapsible sections: only the title bar shows until tapped open */
+.acc{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin:.6rem 0;box-shadow:0 6px 24px rgba(0,0,0,.28)}
+.acc[hidden]{display:none}
+.acc-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:.6rem;background:none;border:0;padding:.85rem 1rem;font-weight:900;font-size:.98rem;text-align:right;min-height:3.2rem;color:var(--text)}
+.acc-chev{color:var(--accent);transition:transform .3s ease;flex-shrink:0;font-size:.85rem}
+.acc.open .acc-chev{transform:rotate(180deg)}
+.acc-body{overflow:hidden;transition:max-height .35s ease;padding:0 1rem}
+.acc-body[hidden]{display:none}
+.acc-body>*:first-child{margin-top:0}
+.acc-body>.card{background:transparent;border:0;box-shadow:none;padding:.2rem 0 .9rem;margin:0}
+.acc-body>.posbar{margin:0 0 .8rem}
+.acc-body>.smcbar{margin-top:.2rem}
+.chartsettings summary{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.chartsettings summary::after{content:"▾";color:var(--accent);transition:transform .3s ease;flex-shrink:0}
+.chartsettings[open] summary::after{transform:rotate(180deg)}
 .zoombar{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:.3rem}
 .zoombar button{width:42px;height:42px;min-height:42px;border-radius:10px;border:1px solid var(--border);background:rgba(18,22,31,.92);color:var(--text);display:flex;align-items:center;justify-content:center;padding:0;font-size:1.25rem;font-weight:800;direction:ltr}
 .zoombar button:active{border-color:var(--accent);color:var(--accent)}
@@ -489,6 +554,14 @@ footer a{color:var(--accent);font-weight:800}
         <select class="tfselect" id="tfselect" aria-label="تایم‌فریم چارت"></select>
         <button type="button" id="fsbtn" aria-label="تمام‌صفحه چارت"></button>
       </div>
+      <div class="chart-menus" id="chart-menus">
+        <div class="chart-menus-bar" role="group" aria-label="سشن‌ها و پوزیشن‌های روی چارت">
+          <button type="button" id="menu-sessions-btn" aria-haspopup="true" aria-expanded="false" aria-controls="menu-sessions" aria-label="لیست کشویی سشن‌های معاملاتی">سشن‌ها<span class="chev" aria-hidden="true">▾</span></button>
+          <button type="button" id="menu-positions-btn" aria-haspopup="true" aria-expanded="false" aria-controls="menu-positions" aria-label="لیست کشویی پوزیشن‌های این دارایی">پوزیشن‌ها<span id="menu-pos-count"></span><span class="chev" aria-hidden="true">▾</span></button>
+        </div>
+        <div class="chart-menu" id="menu-sessions" hidden aria-label="سشن‌های معاملاتی و تنظیم نمایش روی چارت"></div>
+        <div class="chart-menu" id="menu-positions" hidden aria-label="پوزیشن‌های لانگ و شورت این دارایی"></div>
+      </div>
       <div class="ohlc num" id="ohlc" hidden></div>
       <button type="button" class="go-latest" id="go-latest" aria-label="رفتن به آخرین کندل" hidden>آخرین کندل ←</button>
       <div class="zoombar" role="group" aria-label="زوم و بازنشانی نمای چارت">
@@ -514,8 +587,8 @@ footer a{color:var(--accent);font-weight:800}
     </details>
     <div class="smcbar" id="smcbar" aria-label="تحلیل خودکار SMC"></div>
     <div id="drawlist"></div>
-    <p class="small dim"><b style="color:var(--text)">حرکت در چارت:</b> با ابزار «دست» (اولین ابزار سمت چپ) چارت را با یک انگشت در هر جهت بکش؛ با همان زوم به هر جای چارت می‌روی و مقیاس عوض نمی‌شود. دو انگشت را <b style="color:var(--text)">افقی</b> باز و بسته کن برای بزرگ و کوچک کردن کندل‌ها (زوم زمان) و <b style="color:var(--text)">عمودی</b> برای زوم قیمت. عددهای محور قیمت در سمت راست را بالا و پایین بکش تا مقیاس عمودی عوض شود و محور زمان در پایین را چپ و راست بکش برای مقیاس افقی. دکمه‌های + و − و بازنشانی پایین چارت‌اند و دوبار زدن روی چارت بزرگ‌نمایی و بازگشت است. وقتی از آخرین کندل دور شوی، دکمهٔ «آخرین کندل» می‌آید و قیمت لایو نمای تو را جابه‌جا نمی‌کند.</p>
-    <p class="small dim">رسم‌ها و پوزیشن‌های لانگ/شورت برای هر دارایی در مرورگر همین گوشی/کامپیوتر ذخیره می‌شوند و با بستن و باز کردن صفحه می‌مانند. روی رسم یا پوزیشن بزن تا انتخاب شود؛ می‌توانی جابه‌جایش کنی، سرها و دسته‌هایش را بکشی، قفل یا پنهانش کنی. رسم‌ها به زمان و قیمت چسبیده‌اند و هنگام جابه‌جایی، زوم و عوض کردن تایم‌فریم سر جایشان می‌مانند. سود و زیان پوزیشن با لات خودش و اندازهٔ قرارداد ماشین‌حساب حساب می‌شود و بدون اسپرد و کارمزد است. خط بنفش خط‌چین <b style="color:#c084fc">LIQ</b> قیمت لیکوید تخمینی پوزیشن است و از موجودی سرمایه و لوریج ماشین‌حساب و نقطهٔ ورود و لات پوزیشن حساب می‌شود؛ اگر بیرون از محدودهٔ چارت باشد، برچسبش با فلش در لبهٔ چارت دیده می‌شود و فاصله‌اش زیر چارت نوشته شده است.</p>
+    <p class="small dim" id="chart-hint-move"><b style="color:var(--text)">حرکت در چارت:</b> با ابزار «دست» (اولین ابزار سمت چپ) چارت را با یک انگشت در هر جهت بکش؛ با همان زوم به هر جای چارت می‌روی و مقیاس عوض نمی‌شود. دو انگشت را <b style="color:var(--text)">افقی</b> باز و بسته کن برای بزرگ و کوچک کردن کندل‌ها (زوم زمان) و <b style="color:var(--text)">عمودی</b> برای زوم قیمت. عددهای محور قیمت در سمت راست را بالا و پایین بکش تا مقیاس عمودی عوض شود و محور زمان در پایین را چپ و راست بکش برای مقیاس افقی. دکمه‌های + و − و بازنشانی پایین چارت‌اند و دوبار زدن روی چارت بزرگ‌نمایی و بازگشت است. وقتی از آخرین کندل دور شوی، دکمهٔ «آخرین کندل» می‌آید و قیمت لایو نمای تو را جابه‌جا نمی‌کند.</p>
+    <p class="small dim" id="chart-hint-drawings">رسم‌ها و پوزیشن‌های لانگ/شورت برای هر دارایی در مرورگر همین گوشی/کامپیوتر ذخیره می‌شوند و با بستن و باز کردن صفحه می‌مانند. روی رسم یا پوزیشن بزن تا انتخاب شود؛ می‌توانی جابه‌جایش کنی، سرها و دسته‌هایش را بکشی، قفل یا پنهانش کنی. رسم‌ها به زمان و قیمت چسبیده‌اند و هنگام جابه‌جایی، زوم و عوض کردن تایم‌فریم سر جایشان می‌مانند. سود و زیان پوزیشن با لات خودش و اندازهٔ قرارداد ماشین‌حساب حساب می‌شود و بدون اسپرد و کارمزد است. خط بنفش خط‌چین <b style="color:#c084fc">LIQ</b> قیمت لیکوید تخمینی پوزیشن است و از موجودی سرمایه و لوریج ماشین‌حساب و نقطهٔ ورود و لات پوزیشن حساب می‌شود؛ اگر بیرون از محدودهٔ چارت باشد، برچسبش با فلش در لبهٔ چارت دیده می‌شود و فاصله‌اش زیر چارت نوشته شده است.</p>
   </div>
 
   <div id="tvchart" hidden>
@@ -1833,6 +1906,9 @@ function renderSessions(){
   });
   var op=$("sessopacity");
   if(op&&document.activeElement!==op)op.value=String(Math.round(chart.settings.sessionOpacity*100));
+  /* keep the in-chart dropdown in sync (times, toggles, range) */
+  if(typeof renderSessionsMenu==="function")renderSessionsMenu();
+  if(typeof updateMenuPosCount==="function")updateMenuPosCount();
 }
 
 /* ================= chart: own canvas + drawings ================= */
@@ -1874,7 +1950,8 @@ chart.smc=chart.settings.smc;chart.magnet=chart.settings.magnet!==false;
 chart.showSessions=chart.settings.sessionsOn!==false;
 if(!chart.drawings||typeof chart.drawings!=="object")chart.drawings={};
 function drawingsOf(){return chart.drawings[chart.symbol]||[];}
-function saveDrawings(){chart.drawings[chart.symbol]=drawingsOf();store(DRAW_KEY,chart.drawings);}
+function saveDrawings(){chart.drawings[chart.symbol]=drawingsOf();store(DRAW_KEY,chart.drawings);
+  if(typeof refreshPositionsMenu==="function")refreshPositionsMenu();}
 function pushUndo(){chart.undoStack.push(JSON.stringify(drawingsOf()));if(chart.undoStack.length>50)chart.undoStack.shift();}
 var TOOLS=[
 ["pan","جابه‌جایی چارت (دست)","M8 12V5.5a1.5 1.5 0 0 1 3 0V11m0-6.5v-1a1.5 1.5 0 0 1 3 0V11m0-6a1.5 1.5 0 0 1 3 0v7m0-4a1.5 1.5 0 0 1 3 0v5a7 7 0 0 1-7 7h-1c-2.5 0-4-1-5.5-3.5L4.6 13c-.5-1 .8-2 1.7-1.3L8 13"],
@@ -1944,7 +2021,8 @@ function pickTool(tool){
     if(prev!=null){chart.drawings[chart.symbol]=JSON.parse(prev);chart.selectedId=null;saveDrawings();drawChart();renderEditBar();renderDrawList();}
     return;
   }
-  if(tool==="list"){chart.showList=!chart.showList;renderToolbar();renderDrawList();return;}
+  if(tool==="list"){chart.showList=!chart.showList;renderToolbar();renderDrawList();
+    if(chart.showList&&typeof openAccordion==="function")openAccordion("smc");return;}
   if(tool==="clear"){
     if(!drawingsOf().length)return;
     if(!clearArm){clearArm=true;$("chartnote").innerHTML='<span class="red" style="font-weight:900">همهٔ رسم‌های '+esc(assetOf(chart.symbol).nameFa)+' پاک شود؟ دوباره روی سطل بزن تا پاک شود.</span>';setTimeout(function(){clearArm=false;renderChartNote();},4000);return;}
@@ -1978,9 +2056,12 @@ function syncChartAsset(){
   $("tvchart").hidden=chart.mode!=="tv";
   if($("posbar"))$("posbar").hidden=chart.mode!=="own";
   renderChartNote();renderDrawList();renderEditBar();
+  if(typeof refreshPositionsMenu==="function")refreshPositionsMenu(true);
+  if(typeof syncPosbarAccordion==="function")syncPosbarAccordion();
 }
 function setChartMode(mode){
   if(mode!=="tv"&&typeof setTvFs==="function")setTvFs(false);
+  if(mode==="tv"&&typeof closeChartMenus==="function")closeChartMenus();
   chart.mode=mode;syncChartAsset();renderSessions();
   if(mode==="own"){resizeChart();if(!chart.candles.length||chart.candleSymbol!==chart.symbol)loadCandles();else drawChart();}
   else loadTV();
@@ -3086,6 +3167,364 @@ function renderDrawList(){
     saveDrawings();drawChart();renderEditBar();renderDrawList();renderChartNote();
   });});
 }
+/* ---- in-chart dropdowns: sessions + positions (top of the chart,
+   inside .chartwrap so they stay visible in fullscreen) ---- */
+var chartMenuOpen=null,chartMenuPushed=false,chartMenuPopGuard=false;
+function positionsOf(){return drawingsOf().filter(isPos);}
+function updateMenuPosCount(){
+  var el=$("menu-pos-count");if(!el||typeof chart==="undefined")return;
+  var n=positionsOf().length;
+  el.textContent=n?faNum(n):"";
+  var btn=$("menu-positions-btn");
+  if(btn)btn.setAttribute("aria-label","لیست کشویی پوزیشن‌های این دارایی"+(n?"، "+faNum(n)+" پوزیشن":""));
+}
+function refreshPositionsMenu(force){
+  updateMenuPosCount();
+  if(force||chartMenuOpen==="positions")renderPositionsMenu();
+}
+function paintChartMenus(){
+  [["sessions","menu-sessions-btn","menu-sessions"],["positions","menu-positions-btn","menu-positions"]].forEach(function(p){
+    var on=chartMenuOpen===p[0],btn=$(p[1]),panel=$(p[2]);
+    if(btn){btn.classList.toggle("on",on);btn.setAttribute("aria-expanded",String(on));}
+    if(panel)panel.hidden=!on;
+  });
+}
+function openChartMenu(name){
+  if(chartMenuOpen===name){closeChartMenus();return;}
+  chartMenuOpen=name;
+  if(name==="sessions")renderSessionsMenu();else renderPositionsMenu();
+  paintChartMenus();
+  /* Android back closes the dropdown instead of leaving the page */
+  if(!chartMenuPushed){try{history.pushState({chartMenu:1},"");chartMenuPushed=true;}catch(e){}}
+}
+function closeChartMenus(fromPop){
+  if(!chartMenuOpen)return;
+  chartMenuOpen=null;paintChartMenus();
+  if(chartMenuPushed){
+    chartMenuPushed=false;
+    if(!fromPop){chartMenuPopGuard=true;try{history.back();}catch(e){chartMenuPopGuard=false;}}
+  }
+}
+function renderSessionsMenu(){
+  var box=$("menu-sessions");if(!box||typeof chart==="undefined")return;
+  var scroll=box.scrollTop,now=Date.now();
+  var occs=sessionOccurrences(now-36*3600000,now+6*86400000);
+  var rows=SESSIONS.map(function(s){
+    var mine=occs.filter(function(o){return o.s.id===s.id;});
+    var cur=mine.filter(function(o){return o.open<=now&&now<o.close;})[0]||null;
+    var occ=cur||mine.filter(function(o){return o.open>now;})[0]||null;
+    if(!occ)return"";
+    var en=sessionEnabled(s.id);
+    var stat=cur
+      ?'<span style="color:var(--green);font-weight:900">● باز است</span> <span class="dim">· تا بسته‌شدن '+faDuration(occ.close-now)+'</span>'
+      :'<span class="dim">بسته · بازشدن '+kabulDayLabel(occ.open,now)+' ساعت <span dir="ltr" class="num">'+kabulHM(occ.open)+'</span> (تا '+faDuration(occ.open-now)+')</span>';
+    return '<div class="cm-row'+(en&&chart.showSessions?"":" off")+'">'+
+      '<div class="cm-info"><div class="cm-name"><span class="sdot" style="background:'+s.color+'"></span>'+s.fa+' <span class="sen">'+s.en+'</span></div>'+
+      '<div class="cm-time num" dir="ltr" style="text-align:right">'+kabulHM(occ.open)+"–"+kabulHM(occ.close)+
+      ' <span class="small dim" dir="rtl">به وقت کابل · '+kabulDayLabel(occ.open,now)+'</span></div>'+
+      '<div class="cm-stat">'+stat+'</div></div>'+
+      '<button type="button" class="cm-toggle'+(en?" on":"")+'" data-cm-sess="'+s.id+'" aria-pressed="'+en+'" aria-label="نمایش محدودهٔ سشن '+s.fa+' روی چارت">'+(en?"روشن":"خاموش")+'</button></div>';
+  }).join("");
+  box.innerHTML=
+    '<div class="cm-head"><b>سشن‌های معاملاتی</b><span class="small dim">ساعت کابل الآن <span dir="ltr" class="num">'+kabulHM(now)+'</span></span></div>'+
+    '<button type="button" class="cm-master'+(chart.showSessions?" on":"")+'" id="cm-sess-master" aria-pressed="'+!!chart.showSessions+'" aria-label="نمایش محدودهٔ همهٔ سشن‌ها روی چارت">محدوده روی چارت: '+(chart.showSessions?"روشن":"خاموش")+'</button>'+
+    '<div class="cm-seg" role="group" aria-label="محدودهٔ نمایش سشن‌ها روی چارت"><span class="small" style="font-weight:900">نمایش:</span>'+
+    [[1,"امروز"],[2,"۲ روز"],[3,"۳ روز"],[0,"همهٔ نما"]].map(function(p){
+      var on=chart.settings.sessionDays===p[0];
+      return '<button type="button" data-cm-days="'+p[0]+'" aria-pressed="'+on+'" class="'+(on?"on":"")+'">'+p[1]+'</button>';
+    }).join("")+'</div>'+rows+
+    '<p class="cm-note">هر سشن جدا روشن/خاموش می‌شود و همان لحظه روی چارت اعمال می‌شود. ساعت‌ها به وقت کابل‌اند و با ساعت تابستانی هر بازار خودکار جابه‌جا می‌شوند؛ نوار ۲۴ ساعته و جزئیات در بخش «سشن‌های معاملاتی» زیر چارت است.</p>';
+  box.scrollTop=scroll;
+  $("cm-sess-master").addEventListener("click",function(){
+    chart.showSessions=!chart.showSessions;
+    chart.settings.sessionsOn=chart.showSessions;saveSettings();
+    renderSessions();renderChartSettings();
+    if(chart.mode==="own")drawChart();
+  });
+  box.querySelectorAll("[data-cm-days]").forEach(function(b){b.addEventListener("click",function(){
+    chart.settings.sessionDays=Number(b.getAttribute("data-cm-days"));
+    saveSettings();renderSessions();
+    if(chart.mode==="own")drawChart();
+  });});
+  box.querySelectorAll("[data-cm-sess]").forEach(function(b){b.addEventListener("click",function(){
+    var id=b.getAttribute("data-cm-sess");
+    chart.settings.session[id]=!sessionEnabled(id);
+    saveSettings();renderSessions();renderChartSettings();
+    if(chart.mode==="own")drawChart();
+  });});
+}
+function journalLiq(t){
+  var capital=parseNum($("in-capital").value);
+  if(!(capital>0))return null;
+  var a=assetOf(t.symbol),open=trades.filter(function(x){return x.status==="open";});
+  var otherPnl=0,totalMargin=0;
+  open.forEach(function(x){
+    totalMargin+=x.marginEntered>0?x.marginEntered:(x.symbol==="USDJPY"?x.contractSize*x.lot:x.entryPrice*x.contractSize*x.lot)/(x.leverage>0?x.leverage:1);
+    if(x.id!==t.id){var q=state.quotes[x.symbol];if(q&&q.price!=null)otherPnl+=tradePnl(x,q.price);}
+  });
+  return liquidation({sign:t.direction==="buy"?1:-1,entry:t.entryPrice,lot:t.lot,contractSize:t.contractSize,
+    leverage:t.leverage,capital:capital,margin:t.marginEntered,totalMargin:totalMargin,
+    otherPnl:otherPnl,quoteJpy:!!a.quoteJpy});
+}
+function liqLineHtml(liq,refPrice,dec,pipSize){
+  if(!liq)return"";
+  if(liq.state==="ok"){
+    var rem=liqRemaining(liq,refPrice,pipSize);
+    return '<span style="color:#c084fc;font-weight:900">LIQ</span> <span dir="ltr" class="num">'+fmt(liq.price,dec)+'</span> · فاصله تا لیکوید '+liqDistText(rem,dec);
+  }
+  if(liq.state==="never")return '<span style="color:#c084fc;font-weight:900">LIQ</span> عملاً ندارد (فاصله خیلی زیاد است)';
+  if(liq.state==="cantopen"||liq.state==="immediate")return '<b class="red">در خطر لیکوید فوری است؛ لات را کم کن.</b>';
+  return"";
+}
+function posItemHtml(d){
+  var m=posMetrics(d),dec=m.a.decimals,long=d.type==="long";
+  var liq=liqLineHtml(m.liq,m.entry,dec,m.a.pipSize);
+  return '<div class="cm-item'+(d.id===chart.selectedId?" sel":"")+'">'+
+    '<button type="button" class="cm-main" data-cm-pos="'+d.id+'" aria-label="انتخاب '+(long?"پوزیشن لانگ":"پوزیشن شورت")+' با ورود '+fmt(m.entry,dec)+' و نمایش وسط چارت">'+
+    '<span class="cm-dir '+(long?"long":"short")+'">'+(long?"لانگ ▲":"شورت ▼")+'</span> '+
+    '<b>ورود <span dir="ltr" class="num">'+fmt(m.entry,dec)+'</span></b> <span class="dim">لات <span dir="ltr" class="num">'+m.lot+'</span></span>'+
+    (d.hidden?' <span class="cm-badge">پنهان</span>':"")+(d.locked?' <span class="cm-badge">قفل</span>':"")+
+    '<span class="cm-lines">'+
+    '<span class="green">TP</span> <span dir="ltr" class="num">'+fmt(m.tp,dec)+'</span> · +'+fmt(m.tpPips,0)+' پیپ · سود <span dir="ltr" class="num green">'+fmtSignedUsd(m.profit)+'</span><br>'+
+    '<span class="red">SL</span> <span dir="ltr" class="num">'+fmt(m.sl,dec)+'</span> · −'+fmt(m.slPips,0)+' پیپ · زیان <span dir="ltr" class="num red">'+fmtSignedUsd(m.loss)+'</span><br>'+
+    'نسبت ریسک به ریوارد <b dir="ltr" class="num gold">1 : '+fmt(m.rr,2)+'</b>'+(liq?"<br>"+liq:"")+
+    '</span></button>'+
+    '<div class="cm-actions">'+
+    '<button type="button" data-cm-edit="'+d.id+'" aria-label="ویرایش پوزیشن">ویرایش</button>'+
+    '<button type="button" data-cm-vis="'+d.id+'" aria-label="'+(d.hidden?"نمایش":"پنهان کردن")+' پوزیشن">'+(d.hidden?"نمایش":"پنهان")+'</button>'+
+    '<button type="button" data-cm-lock="'+d.id+'" aria-pressed="'+!!d.locked+'" class="'+(d.locked?"on":"")+'" aria-label="'+(d.locked?"باز کردن قفل":"قفل کردن")+' پوزیشن">'+(d.locked?"قفل است":"قفل")+'</button>'+
+    '<button type="button" data-cm-dup="'+d.id+'" aria-label="کپی پوزیشن">کپی</button>'+
+    '<button type="button" class="cm-del" data-cm-del="'+d.id+'" aria-label="حذف پوزیشن">حذف</button>'+
+    '</div></div>';
+}
+function tradeItemHtml(t){
+  var a=assetOf(t.symbol),dec=a.decimals,long=t.direction==="buy";
+  var q=state.quotes[t.symbol],now=q&&q.price!=null?q.price:null;
+  var lines=[];
+  if(t.tpPrice!=null)lines.push('<span class="green">TP</span> <span dir="ltr" class="num">'+fmt(t.tpPrice,dec)+'</span> · '+fmtSignedPips(tradePips(t,t.tpPrice))+' · سود <span dir="ltr" class="num green">'+fmtSignedUsd(tradePnl(t,t.tpPrice))+'</span>');
+  else lines.push('<span class="dim">حد سود TP ثبت نشده است.</span>');
+  if(t.slPrice!=null)lines.push('<span class="red">SL</span> <span dir="ltr" class="num">'+fmt(t.slPrice,dec)+'</span> · '+fmtSignedPips(tradePips(t,t.slPrice))+' · زیان <span dir="ltr" class="num red">'+fmtSignedUsd(tradePnl(t,t.slPrice))+'</span>');
+  else lines.push('<span class="red">حد ضرر SL ثبت نشده است؛ همیشه حد ضرر بگذار.</span>');
+  if(t.tpPrice!=null&&t.slPrice!=null){
+    var rr=Math.abs(tradePips(t,t.tpPrice)/tradePips(t,t.slPrice));
+    if(isFinite(rr))lines.push('نسبت ریسک به ریوارد <b dir="ltr" class="num gold">1 : '+fmt(rr,2)+'</b>');
+  }
+  if(now!=null){
+    var pnl=tradePnl(t,now);
+    lines.push('قیمت فعلی <span dir="ltr" class="num">'+fmt(now,dec)+'</span> · سود/زیان شناور <span dir="ltr" class="num '+(pnl>=0?"green":"red")+'">'+fmtSignedUsd(pnl)+'</span> ('+fmtSignedPips(tradePips(t,now))+')');
+  }
+  var liq=liqLineHtml(journalLiq(t),now!=null?now:t.entryPrice,dec,a.pipSize);
+  if(liq)lines.push(liq);
+  return '<div class="cm-item"><button type="button" class="cm-main" data-cm-trade="'+t.id+'" aria-label="نمایش معاملهٔ باز دفتر روی چارت با ورود '+fmt(t.entryPrice,dec)+'">'+
+    '<span class="cm-dir '+(long?"long":"short")+'">'+(long?"خرید ▲":"فروش ▼")+'</span> '+
+    '<b>ورود <span dir="ltr" class="num">'+fmt(t.entryPrice,dec)+'</span></b> <span class="dim">لات <span dir="ltr" class="num">'+t.lot+'</span> · اهرم <span dir="ltr" class="num">'+t.leverage+'x</span></span>'+
+    '<span class="cm-lines">'+lines.join("<br>")+'</span></button>'+
+    '<div class="cm-actions"><button type="button" data-cm-journal="'+t.id+'" aria-label="باز کردن دفتر معامله‌ها">دفتر معامله‌ها</button></div></div>';
+}
+function renderPositionsMenu(){
+  var box=$("menu-positions");if(!box||typeof chart==="undefined")return;
+  var scroll=box.scrollTop,a=assetOf(chart.symbol);
+  var list=positionsOf();
+  var open=trades.filter(function(t){return t.status==="open"&&t.symbol===chart.symbol;});
+  var html='<div class="cm-head"><b>پوزیشن‌های '+esc(a.nameFa)+'</b><span class="small dim">'+(list.length?faNum(list.length)+" پوزیشن روی چارت":"")+'</span></div>'+
+    '<div class="cm-new"><button type="button" class="cm-long" id="cm-new-long" aria-label="پوزیشن لانگ جدید">لانگ جدید ▲</button>'+
+    '<button type="button" class="cm-short" id="cm-new-short" aria-label="پوزیشن شورت جدید">شورت جدید ▼</button></div>';
+  if(list.length)html+=list.map(posItemHtml).join("");
+  else html+='<div class="cm-empty">هنوز پوزیشنی برای '+esc(a.nameFa)+' روی چارت نیست.<br>«لانگ جدید» یا «شورت جدید» را بزن و روی چارت ضربه بزن تا گذاشته شود؛ بعد دسته‌های TP، ورود و SL را جدا تنظیم کن.</div>';
+  if(open.length)html+='<p class="cm-subhead">معامله‌های باز دفتر — '+esc(a.nameFa)+'</p>'+open.map(tradeItemHtml).join("");
+  html+='<p class="cm-note">روی هر پوزیشن بزن تا روی چارت انتخاب و وسط نمایش داده شود. سود و زیان بدون اسپرد و کارمزد است و قیمت لیکوید از موجودی سرمایه و لوریج ماشین‌حساب حساب می‌شود.</p>';
+  box.innerHTML=html;box.scrollTop=scroll;
+  updateMenuPosCount();
+  $("cm-new-long").addEventListener("click",function(){closeChartMenus();pickTool("long");});
+  $("cm-new-short").addEventListener("click",function(){closeChartMenus();pickTool("short");});
+  function find(id){return drawingsOf().filter(function(x){return x.id===Number(id);})[0]||null;}
+  box.querySelectorAll("[data-cm-pos]").forEach(function(b){b.addEventListener("click",function(){
+    var d=find(b.getAttribute("data-cm-pos"));if(d)selectPositionOnChart(d,false);
+  });});
+  box.querySelectorAll("[data-cm-edit]").forEach(function(b){b.addEventListener("click",function(){
+    var d=find(b.getAttribute("data-cm-edit"));if(d)selectPositionOnChart(d,true);
+  });});
+  box.querySelectorAll("[data-cm-vis]").forEach(function(b){b.addEventListener("click",function(){
+    var d=find(b.getAttribute("data-cm-vis"));if(!d)return;
+    pushUndo();d.hidden=!d.hidden;
+    if(d.hidden&&chart.selectedId===d.id)chart.selectedId=null;
+    saveDrawings();drawChart();renderEditBar();renderDrawList();renderPositionsMenu();
+  });});
+  box.querySelectorAll("[data-cm-lock]").forEach(function(b){b.addEventListener("click",function(){
+    var d=find(b.getAttribute("data-cm-lock"));if(!d)return;
+    d.locked=!d.locked;saveDrawings();renderEditBar();renderDrawList();renderPositionsMenu();
+  });});
+  box.querySelectorAll("[data-cm-dup]").forEach(function(b){b.addEventListener("click",function(){
+    var d=find(b.getAttribute("data-cm-dup"));if(!d)return;
+    pushUndo();
+    var copy=JSON.parse(JSON.stringify(d));copy.id=Date.now()+Math.floor(Math.random()*1000);copy.hidden=false;
+    var dt=tfMs(chart.tf)*3,dp=(plot.max-plot.min)*0.03;
+    copy.p1={t:copy.p1.t+dt,price:copy.p1.price+dp};
+    copy.p2={t:copy.p2.t+dt,price:copy.p2.price+dp};
+    if(copy.slPrice!=null)copy.slPrice+=dp;
+    drawingsOf().push(copy);chart.selectedId=copy.id;
+    saveDrawings();drawChart();renderEditBar();renderDrawList();renderChartNote();renderPositionsMenu();
+  });});
+  box.querySelectorAll("[data-cm-del]").forEach(function(b){b.addEventListener("click",function(){
+    var d=find(b.getAttribute("data-cm-del"));if(!d)return;
+    pushUndo();
+    chart.drawings[chart.symbol]=drawingsOf().filter(function(x){return x.id!==d.id;});
+    if(chart.selectedId===d.id)chart.selectedId=null;
+    saveDrawings();drawChart();renderEditBar();renderDrawList();renderChartNote();renderPositionsMenu();
+  });});
+  box.querySelectorAll("[data-cm-trade]").forEach(function(b){b.addEventListener("click",function(){
+    var t=trades.filter(function(x){return x.id===Number(b.getAttribute("data-cm-trade"));})[0];
+    if(t)centerOnTrade(t);
+  });});
+  box.querySelectorAll("[data-cm-journal]").forEach(function(b){b.addEventListener("click",function(){
+    closeChartMenus();setTab("journal");
+  });});
+}
+function centerChartOn(timeMs,prices,spanIndex){
+  if(!chart.candles.length)return;
+  cancelInertia();
+  var v=chart.view,mid=indexOfTime(timeMs);
+  if(spanIndex&&spanIndex>v.count*0.75)v.count=Math.min(400,spanIndex/0.6);
+  v.end=mid+v.count/2-0.5;
+  var hi=Math.max.apply(null,prices),lo=Math.min.apply(null,prices);
+  var pad=(hi-lo)*0.4||Math.abs(hi)*0.01||1;
+  v.priceSpan=(hi-lo)+pad*2;v.priceCenter=(hi+lo)/2;v.autoPrice=false;
+  clampView();refreshFollow();drawChart();
+}
+function selectPositionOnChart(d,edit){
+  ensurePos(d);d.hidden=false;
+  chart.selectedId=d.id;chart.tool="pan";chart.pendingDraw=null;chart.draft=null;
+  saveDrawings();renderToolbar();renderDrawHint();renderEditBar();renderDrawList();
+  centerChartOn((d.p1.t+d.p2.t)/2,[d.p1.price,d.p2.price,d.slPrice],
+    Math.abs(indexOfTime(d.p2.t)-indexOfTime(d.p1.t)));
+  closeChartMenus();
+  if(edit&&!$("chartwrap").classList.contains("fs")){
+    var eb=$("editbar");
+    if(eb&&eb.scrollIntoView)setTimeout(function(){eb.scrollIntoView({behavior:"smooth",block:"nearest"});},60);
+  }
+}
+function centerOnTrade(t){
+  var prices=[t.entryPrice];
+  if(t.tpPrice!=null)prices.push(t.tpPrice);
+  if(t.slPrice!=null)prices.push(t.slPrice);
+  var when=t.openedAt?new Date(t.openedAt).getTime():Date.now();
+  if(!isFinite(when))when=Date.now();
+  centerChartOn(when,prices,0);
+  closeChartMenus();
+  var dec=assetOf(t.symbol).decimals;
+  showFeatureInfo({title:"معاملهٔ باز دفتر — "+assetOf(t.symbol).nameFa,
+    text:(t.direction==="buy"?"خرید":"فروش")+" با ورود "+fmt(t.entryPrice,dec)+
+    (t.tpPrice!=null?"، حد سود "+fmt(t.tpPrice,dec):"")+
+    (t.slPrice!=null?"، حد ضرر "+fmt(t.slPrice,dec):"")+
+    ". این معامله در دفتر ثبت شده و روی چارت رسم نشده است؛ برای ویرایشش به «معامله‌های من» برو."});
+}
+function bindChartMenus(){
+  var sb=$("menu-sessions-btn"),pb=$("menu-positions-btn");
+  if(!sb||!pb)return;
+  sb.addEventListener("click",function(){openChartMenu("sessions");});
+  pb.addEventListener("click",function(){openChartMenu("positions");});
+  /* outside tap closes; the tap itself still reaches the chart */
+  document.addEventListener("pointerdown",function(e){
+    if(!chartMenuOpen)return;
+    var wrap=$("chart-menus");
+    if(wrap&&!wrap.contains(e.target))closeChartMenus();
+  });
+  document.addEventListener("keydown",function(e){
+    if(chartMenuOpen&&e.key==="Escape"){e.preventDefault();e.stopPropagation();closeChartMenus();}
+  },true);
+  window.addEventListener("popstate",function(){
+    if(chartMenuPopGuard){chartMenuPopGuard=false;return;}
+    if(chartMenuOpen)closeChartMenus(true);
+  });
+  renderSessionsMenu();renderPositionsMenu();paintChartMenus();
+}
+/* ---- collapsible sections: chart tab accordions (title only until
+   tapped; open/closed state remembered in this browser) ---- */
+var ACC_KEY="gh-trade-accordions-v1";
+function accSaved(){var s=load(ACC_KEY,{});return s&&typeof s==="object"?s:{};}
+function setAccOpen(wrap,open,persist){
+  if(!wrap)return;
+  var body=wrap.querySelector(".acc-body"),head=wrap.querySelector(".acc-head");
+  wrap.classList.toggle("open",open);
+  if(head)head.setAttribute("aria-expanded",String(open));
+  if(body){
+    if(open){
+      body.hidden=false;
+      body.style.maxHeight="0px";
+      requestAnimationFrame(function(){body.style.maxHeight=body.scrollHeight+"px";});
+      setTimeout(function(){if(wrap.classList.contains("open"))body.style.maxHeight="none";},380);
+    }else{
+      body.style.maxHeight=body.scrollHeight+"px";
+      requestAnimationFrame(function(){body.style.maxHeight="0px";});
+      setTimeout(function(){if(!wrap.classList.contains("open"))body.hidden=true;},380);
+    }
+  }
+  if(persist){var s=accSaved();s[wrap.getAttribute("data-acc")]=open;store(ACC_KEY,s);}
+}
+function openAccordion(key){
+  var wrap=document.querySelector('[data-acc="'+key+'"]');
+  if(wrap&&!wrap.classList.contains("open"))setAccOpen(wrap,true,true);
+  return wrap;
+}
+function makeAccordion(els,key,title){
+  els=els.filter(function(el){return !!el;});
+  if(!els.length||els[0].closest(".acc"))return null;
+  var wrap=document.createElement("div");
+  wrap.className="acc";wrap.setAttribute("data-acc",key);
+  var head=document.createElement("button");
+  head.type="button";head.className="acc-head";
+  head.setAttribute("aria-expanded","false");
+  head.setAttribute("aria-label",title+" — باز و بسته کردن بخش");
+  head.innerHTML="<span>"+esc(title)+'</span><span class="acc-chev" aria-hidden="true">▾</span>';
+  var body=document.createElement("div");
+  body.className="acc-body";
+  els[0].parentNode.insertBefore(wrap,els[0]);
+  wrap.appendChild(head);wrap.appendChild(body);
+  els.forEach(function(el){body.appendChild(el);});
+  var saved=accSaved();
+  var open=key in saved?!!saved[key]:false;
+  wrap.classList.toggle("open",open);
+  head.setAttribute("aria-expanded",String(open));
+  body.hidden=!open;
+  body.style.maxHeight=open?"none":"0px";
+  head.addEventListener("click",function(){setAccOpen(wrap,!wrap.classList.contains("open"),true);});
+  return wrap;
+}
+function syncPosbarAccordion(){
+  var pb=$("posbar");if(!pb)return;
+  var wrap=pb.closest(".acc");
+  if(wrap)wrap.hidden=chart.mode!=="own";
+}
+function initAccordions(){
+  makeAccordion([$("posbar")],"posbar","پوزیشن لانگ و شورت");
+  makeAccordion([document.querySelector(".sesspanel")],"sessions",
+    "سشن‌های معاملاتی — ساعت‌ها، نوار روزانه و محدوده روی چارت");
+  makeAccordion([$("smcbar"),$("drawlist"),$("chart-hint-move"),$("chart-hint-drawings")],
+    "smc","تحلیل خودکار SMC/ICT، رسم‌های من و راهنمای چارت");
+  var howto=$("howto"),plan=$("planchecker"),better=$("bettertrading"),gloss=$("glossary");
+  var sessExplain=null;
+  document.querySelectorAll("#page-chart .explain").forEach(function(el){
+    if(el!==howto&&el!==plan&&el!==better)sessExplain=el;
+  });
+  [sessExplain,howto,gloss,plan,better].forEach(function(el){
+    var h=el&&el.querySelector("h3");if(h)h.remove();
+  });
+  makeAccordion([sessExplain],"sess-meaning","سشن معاملاتی یعنی چه و چرا مهم است؟");
+  makeAccordion([howto],"howto","SMC و ICT یعنی چه؟ روش معامله قدم‌به‌قدم");
+  makeAccordion([gloss],"glossary","واژه‌نامهٔ SMC و ICT — معنی هر اصطلاح و کاربردش");
+  makeAccordion([plan],"plan","بررسی پلن معامله — مطابقت با اصول ترید");
+  makeAccordion([better],"better","راهنمای بهتر ترید کردن — درس‌های کتاب‌های ترید");
+  /* chart settings is already a <details>; just remember its state */
+  var cs=$("chartsettings");
+  if(cs){
+    var saved=accSaved();
+    if("settings" in saved)cs.open=!!saved.settings;
+    cs.addEventListener("toggle",function(){
+      var s=accSaved();s.settings=cs.open;store(ACC_KEY,s);
+    });
+  }
+  syncPosbarAccordion();
+}
 var SMC_ITEMS=[["bos","BOS / CHoCH"],["ob","اوردر بلاک OB"],["fvg","FVG"],["liq","نقدینگی EQH/EQL"],
  ["premium","Premium/Discount"],["killzone","کیل‌زون ICT"],["sweep","Sweep / Judas"],["breaker","Breaker / میتیگیشن"]];
 function renderSmcBar(){
@@ -3701,6 +4140,7 @@ function bindChart(){
   $("mode-tv").addEventListener("click",function(){setChartMode("tv");});
   $("pos-long").addEventListener("click",function(){pickTool("long");});
   $("pos-short").addEventListener("click",function(){pickTool("short");});
+  bindChartMenus();
   $("tv-to-own-pos").addEventListener("click",function(){
     setChartMode("own");pickTool("long");
     var w=$("chartwrap");if(w&&w.scrollIntoView)w.scrollIntoView({behavior:"smooth",block:"center"});
@@ -4109,7 +4549,8 @@ function bindPlanChecker(){
   renderNav();
   document.querySelectorAll("[data-quick]").forEach(function(b){b.addEventListener("click",function(){
     var k=b.getAttribute("data-quick");
-    if(k==="plan"){setTab("chart");setTimeout(function(){var el=$("planchecker");if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"});},80);}
+    if(k==="plan"){setTab("chart");if(typeof openAccordion==="function")openAccordion("plan");
+      setTimeout(function(){var el=document.querySelector('[data-acc="plan"]')||$("planchecker");if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"});},80);}
     else{setTab(k);window.scrollTo({top:0,behavior:"smooth"});}
   });});
   setInterval(function(){
@@ -4121,6 +4562,7 @@ function bindPlanChecker(){
   },1000);
   bindCalc();
   bindChart();
+  initAccordions();
   bindPlanChecker();
   renderTvTf();
   var sp=specOf(state.symbol);$("in-contract").value=sp.contract;$("in-pip").value=sp.pip;

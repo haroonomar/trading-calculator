@@ -417,8 +417,14 @@ input:focus,select:focus{border-color:var(--accent)!important;outline:none;box-s
 .btnrow button{flex:1;min-width:6.5rem}
 .linkbtn{background:none;border:0;color:var(--accent);font-weight:900;text-decoration:underline;min-height:2rem;padding:0 .2rem}
 .news-card{margin-top:.75rem}
-.news-card h3{margin:.5rem 0 .25rem;font-size:1rem;line-height:1.7;direction:ltr;text-align:left}
-.news-card .sum{font-size:.88rem;color:var(--dim);line-height:1.8;direction:ltr;text-align:left}
+.news-card h3{margin:.5rem 0 .25rem;font-size:1.05rem;line-height:1.9}
+.news-card .fa-title{direction:rtl;text-align:right;font-weight:900}
+.news-card p.fa-title{margin:.2rem 0;font-size:1rem}
+.news-card .en-title{margin:.15rem 0 .35rem;font-size:.82rem;color:var(--dim);line-height:1.6;direction:ltr;text-align:left}
+.news-card .sum-fa{margin:.35rem 0 .15rem;font-size:.92rem;line-height:1.9;direction:rtl;text-align:right}
+.news-card .sum{margin:.1rem 0 .35rem;font-size:.8rem;color:var(--dim);line-height:1.65;direction:ltr;text-align:left}
+.news-card .tr-pending{color:var(--dim);font-weight:700}
+.tr-chip{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:.05rem .5rem;font-size:.72rem;font-weight:800;color:var(--accent)}
 .dirbadge{display:inline-flex;align-items:center;gap:.35rem;border-radius:999px;padding:.2rem .7rem;font-size:.85rem;font-weight:900;color:#fff}
 .probbar{display:flex;height:12px;border-radius:999px;overflow:hidden;direction:ltr;margin-top:.5rem}
 .filterbar{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0}
@@ -755,7 +761,7 @@ footer a{color:var(--accent);font-weight:800}
 <!-- ===== news ===== -->
 <section class="tabpage" id="page-news">
   <h2 class="sec" style="margin-top:.25rem">اخبار بازار</h2>
-  <p class="small dim" id="newsstatus">خبرها مستقیم از مرورگر تو از CNBC، OilPrice.com و FXStreet گرفته می‌شوند. تیترها انگلیسی‌اند و تحلیل اثرشان به فارسی نوشته می‌شود؛ تحلیل‌ها برآورد خودکارند، نه سیگنال قطعی.</p>
+  <p class="small dim" id="newsstatus">خبرها مستقیم از مرورگر تو از CNBC، OilPrice.com و FXStreet گرفته می‌شوند. تیتر و خلاصهٔ هر خبر در همان کارت به فارسی ترجمه می‌شود (ترجمهٔ ماشینی) و متن اصلی انگلیسی زیر آن می‌ماند؛ تحلیل اثر هم فارسی است و برآورد خودکار است، نه سیگنال قطعی.</p>
   <div class="filterbar" id="newsassets" aria-label="فیلتر دارایی خبر"></div>
   <div class="filterbar" id="newsdirs" aria-label="فیلتر جهت اثر خبر"></div>
   <div id="newslist"></div>
@@ -1715,6 +1721,109 @@ function relTime(iso){
   var h=Math.floor(min/60);if(h<24)return faNum(h)+" ساعت پیش";
   return faNum(Math.floor(h/24))+" روز پیش";
 }
+/* ---- Persian machine translation of headlines (client-side, free APIs) ----
+   The GitHub static version has no server/model, so headlines are translated
+   in the browser through a fallback chain of free CORS translation APIs.
+   Results are cached in localStorage by headline hash, so repeat loads are
+   instant; translation runs progressively (titles first, then summaries)
+   with limited concurrency to respect free rate limits. */
+var TR_CACHE_KEY="tc-news-fa-v1";
+var trCache=load(TR_CACHE_KEY,{})||{};
+var trQueue=[],trActive=0,trQueued={},trFailed={};
+function trHash(s){var h=5381;s=String(s||"");for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return "t"+h.toString(36)+"-"+s.length;}
+function trCached(text){var e=trCache[trHash(text)];return e&&e.t?e.t:null;}
+function validFa(fa,orig){
+  if(!fa||typeof fa!=="string")return false;
+  fa=fa.trim();if(fa.length<2)return false;
+  if(fa.toLowerCase()===String(orig||"").trim().toLowerCase())return false;
+  return /[\u0600-\u06FF]/.test(fa);
+}
+function parseGoogleTr(d){try{return (d[0]||[]).map(function(seg){return seg&&seg[0]?seg[0]:"";}).join("").trim();}catch(e){return "";}}
+function parseMyMemoryTr(d){
+  if(!d||String(d.responseStatus)!=="200")return "";
+  var t=(d.responseData&&d.responseData.translatedText)||"";
+  if(/MYMEMORY WARNING|QUERY LENGTH|INVALID|NO QUERY/i.test(t))return "";
+  return String(t).trim();
+}
+function parseLingvaTr(d){return d&&d.translation?String(d.translation).trim():"";}
+function trProviders(text){
+  var q=encodeURIComponent(text.slice(0,900));
+  return [
+    function(){return fetchJson("https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=fa&dt=t&q="+q,7000).then(parseGoogleTr);},
+    function(){return fetchJson("https://api.mymemory.translated.net/get?q="+encodeURIComponent(text.slice(0,450))+"&langpair=en%7Cfa",7000).then(parseMyMemoryTr);},
+    function(){return fetchJson("https://lingva.ml/api/v1/en/fa/"+q,7000).then(parseLingvaTr);},
+    function(){return fetchJson("https://lingva.lunar.icu/api/v1/en/fa/"+q,7000).then(parseLingvaTr);}
+  ];
+}
+function translateFa(text){
+  var providers=trProviders(text),i=0;
+  function attempt(){
+    if(i>=providers.length)return Promise.reject(new Error("all translation providers failed"));
+    var p=providers[i++];
+    return p().then(function(fa){return validFa(fa,text)?fa.trim():attempt();},function(){return attempt();});
+  }
+  return attempt();
+}
+function pruneTrCache(){
+  var keys=Object.keys(trCache);if(keys.length<=400)return;
+  keys.sort(function(a,b){return (trCache[a].at||0)-(trCache[b].at||0);});
+  keys.slice(0,keys.length-400).forEach(function(k){delete trCache[k];});
+}
+function applyTr(hash,fa){
+  document.querySelectorAll('[data-tr="'+hash+'"]').forEach(function(el){
+    el.textContent=fa;el.classList.remove("tr-pending");el.classList.add("tr-done");
+  });
+}
+function applyTrFail(hash){
+  document.querySelectorAll('[data-tr="'+hash+'"]').forEach(function(el){
+    var msg=el.getAttribute("data-tr-kind")==="title"?"ترجمهٔ فارسی این تیتر نیامد؛ متن انگلیسی زیر آن است.":"ترجمهٔ فارسی خلاصه نیامد؛ متن انگلیسی زیر آن است.";
+    el.innerHTML=esc(msg)+' <button type="button" class="linkbtn" data-tr-retry="'+hash+'" aria-label="تلاش دوباره برای ترجمهٔ فارسی">تلاش دوباره</button>';
+    el.classList.remove("tr-pending");
+  });
+}
+function queueTr(text,priority){
+  if(!text||trCached(text))return;
+  var hash=trHash(text);
+  if(trQueued[hash]||trFailed[hash])return;
+  trQueued[hash]=1;
+  trQueue.push({text:text,hash:hash,priority:priority||2});
+  pumpTr();
+}
+function pumpTr(){
+  while(trActive<2&&trQueue.length){
+    trQueue.sort(function(a,b){return a.priority-b.priority;});
+    var job=trQueue.shift();trActive++;
+    (function(job){
+      translateFa(job.text).then(function(fa){
+        trCache[job.hash]={t:fa,at:Date.now()};pruneTrCache();store(TR_CACHE_KEY,trCache);
+        delete trQueued[job.hash];applyTr(job.hash,fa);
+      }).catch(function(){
+        delete trQueued[job.hash];trFailed[job.hash]=job.text;applyTrFail(job.hash);
+      }).then(function(){trActive--;setTimeout(pumpTr,250);});
+    })(job);
+  }
+}
+function trBlock(text,kind,tag,cls){
+  var fa=trCached(text),hash=trHash(text);
+  if(fa)return '<'+tag+' class="'+cls+' tr-done" data-tr="'+hash+'" data-tr-kind="'+kind+'">'+esc(fa)+'</'+tag+'>';
+  if(trFailed[hash])return '<'+tag+' class="'+cls+'" data-tr="'+hash+'" data-tr-kind="'+kind+'">'+
+    (kind==="title"?"ترجمهٔ فارسی این تیتر نیامد؛ متن انگلیسی زیر آن است.":"ترجمهٔ فارسی خلاصه نیامد؛ متن انگلیسی زیر آن است.")+
+    ' <button type="button" class="linkbtn" data-tr-retry="'+hash+'" aria-label="تلاش دوباره برای ترجمهٔ فارسی">تلاش دوباره</button></'+tag+'>';
+  return '<'+tag+' class="'+cls+' tr-pending" data-tr="'+hash+'" data-tr-kind="'+kind+'">'+
+    (kind==="title"?"در حال ترجمهٔ تیتر به فارسی…":"در حال ترجمهٔ خلاصه به فارسی…")+'</'+tag+'>';
+}
+$("newslist").addEventListener("click",function(e){
+  var b=e.target&&e.target.closest?e.target.closest("[data-tr-retry]"):null;
+  if(!b)return;
+  var hash=b.getAttribute("data-tr-retry"),text=trFailed[hash];
+  if(!text)return;
+  delete trFailed[hash];
+  document.querySelectorAll('[data-tr="'+hash+'"]').forEach(function(el){
+    el.textContent=el.getAttribute("data-tr-kind")==="title"?"در حال ترجمهٔ تیتر به فارسی…":"در حال ترجمهٔ خلاصه به فارسی…";
+    el.classList.add("tr-pending");
+  });
+  queueTr(text,1);
+});
 function loadNews(force){
   if(newsState.loading)return;
   if(!force&&newsState.items.length&&Date.now()-newsState.loadedAt<5*60*1000){renderNews();return;}
@@ -1766,9 +1875,10 @@ function renderNews(){
       :a.direction==="down"?'<span class="dirbadge" style="background:var(--red)">▼ نزولی '+faNum(100-a.upProb)+'٪</span>'
       :'<span class="dirbadge" style="background:#6b7280">● خنثی</span>';
     var s='<article class="card news-card"><div style="display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;justify-content:space-between">'+
-      '<span class="small dim"><b dir="ltr">'+esc(item.source)+'</b>'+(item.publishedAt?' · '+relTime(item.publishedAt)+' · '+kabulDateTime(item.publishedAt)+' کابل':"")+(a.highImpact?' · <span class="red" style="font-weight:900">اثر زیاد</span>':"")+'</span>'+badge+'</div>'+
-      '<h3>'+esc(item.title)+'</h3>';
-    if(item.summary)s+='<p class="sum">'+esc(item.summary)+'</p>';
+      '<span class="small dim"><b dir="ltr">'+esc(item.source)+'</b>'+(item.publishedAt?' · '+relTime(item.publishedAt)+' · '+kabulDateTime(item.publishedAt)+' کابل':"")+(a.highImpact?' · <span class="red" style="font-weight:900">اثر زیاد</span>':"")+' <span class="tr-chip">ترجمهٔ ماشینی فارسی</span></span>'+badge+'</div>'+
+      trBlock(item.title,"title","h3","fa-title")+
+      '<p class="en-title" dir="ltr" lang="en">'+esc(item.title)+'</p>';
+    if(item.summary&&item.summary!==item.title)s+=trBlock(item.summary,"summary","p","sum-fa")+'<p class="sum" dir="ltr" lang="en">'+esc(item.summary)+'</p>';
     if(a.assets.length)s+='<p style="display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0">'+a.assets.slice(0,6).map(function(sym){
       return '<span style="display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--border);border-radius:999px;padding:.15rem .55rem .15rem .2rem;font-size:.78rem;font-weight:800">'+iconSVG(sym,20)+esc(assetOf(sym).nameFa)+'</span>';}).join("")+'</p>';
     s+='<div><div class="probbar" role="img" aria-label="شانس بالا رفتن '+a.upProb+' درصد"><div style="width:'+a.upProb+'%;background:var(--green)"></div><div style="width:'+(100-a.upProb)+'%;background:var(--red)"></div></div>'+
@@ -1777,7 +1887,9 @@ function renderNews(){
       '<div class="btnrow"><button type="button" class="ghost" data-news-open="'+esc(item.id)+'" aria-label="جزئیات اثر خبر">'+(open?"بستن جزئیات":"جزئیات اثر بر هر دارایی")+'</button>'+
       '<a class="ghost" style="flex:1;min-width:6.5rem;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center" href="'+esc(item.link)+'" target="_blank" rel="noreferrer" aria-label="خواندن خبر در منبع">خواندن در منبع</a></div>';
     if(open){
-      s+='<div class="specbox"><p style="margin:0"><b>اثر برآوردی بر هر دارایی</b> <span class="dim small">(قدرت اثر: '+a.strength+' · برآورد خودکار از روی تیتر، نه سیگنال)</span></p>';
+      s+='<div class="specbox">'+trBlock(item.title,"title","p","fa-title")+
+        (item.summary&&item.summary!==item.title?trBlock(item.summary,"summary","p","sum-fa"):"")+
+        '<p style="margin:.5rem 0 0"><b>اثر برآوردی بر هر دارایی</b> <span class="dim small">(قدرت اثر: '+a.strength+' · برآورد خودکار از روی تیتر، نه سیگنال)</span></p>';
       if(a.perAsset.length)s+=a.perAsset.map(function(p){
         return '<p style="display:flex;align-items:center;gap:.5rem;margin:.35rem 0">'+iconSVG(p.symbol,26)+'<span style="flex:1">'+esc(assetOf(p.symbol).nameFa)+' <span dir="ltr" class="num dim" style="font-size:.72rem">'+p.symbol+'</span></span><b class="'+(p.score>0?"green":"red")+'">'+(p.score>0?"▲ احتمال بالا رفتن":"▼ احتمال پایین آمدن")+'</b></p>';
       }).join("");
@@ -1791,6 +1903,9 @@ function renderNews(){
   document.querySelectorAll("[data-news-open]").forEach(function(b){b.addEventListener("click",function(){
     var id=b.getAttribute("data-news-open");newsState.openId=newsState.openId===id?null:id;renderNews();
   });});
+  /* translate visible cards progressively: newest titles first, then summaries */
+  filtered.forEach(function(x){queueTr(x.item.title,1);});
+  filtered.forEach(function(x){if(x.item.summary&&x.item.summary!==x.item.title)queueTr(x.item.summary,2);});
 }
 
 /* ================= trading sessions =================

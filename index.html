@@ -139,7 +139,7 @@ table.mini td{padding:.5rem 0;border-top:1px solid var(--border)}
    right stays free to drag for vertical scaling */
 .toolbar{position:absolute;top:.5rem;left:.5rem;z-index:5;display:flex;flex-direction:column;gap:.3rem;max-height:calc(100% - 1rem);overflow-y:auto;scrollbar-width:none}
 .toolbar::-webkit-scrollbar{display:none}
-.toolbar button{width:40px;height:40px;min-height:40px;border-radius:10px;border:1px solid var(--border);background:rgba(18,22,31,.92);display:flex;align-items:center;justify-content:center;color:var(--dim);padding:0;flex-shrink:0}
+.toolbar button{width:44px;height:44px;min-height:44px;border-radius:10px;border:1px solid var(--border);background:rgba(18,22,31,.92);display:flex;align-items:center;justify-content:center;color:var(--dim);padding:0;flex-shrink:0}
 .toolbar button.on{border-color:var(--accent);color:var(--accent);background:var(--surface2)}
 .chart-top{position:absolute;top:.5rem;left:3.6rem;z-index:5;display:flex;gap:.35rem;align-items:center}
 .chart-top .tfselect{background:rgba(18,22,31,.92);border:1px solid var(--border);border-radius:10px;padding:.35rem .6rem;font-weight:800;min-height:40px;direction:ltr}
@@ -240,6 +240,71 @@ main{padding-left:max(1rem,env(safe-area-inset-left,0px));padding-right:max(1rem
   .botnav button{min-height:44px;padding:.25rem 0 .15rem}
   .topnav button{padding:.35rem .5rem}
 }
+
+/* chart settings / sessions controls / glossary */
+.sesscontrols{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-top:.6rem}
+.sesscontrols .seg{display:flex;flex-wrap:wrap;gap:.3rem}
+.sesscontrols button,.setgroup button{border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:.35rem .75rem;font-weight:800;font-size:.82rem;min-height:2.4rem;color:var(--dim)}
+.sesscontrols button.on,.setgroup button.on{border-color:var(--accent);color:var(--accent);background:rgba(214,177,94,.12)}
+.sesscontrols input[type=range]{accent-color:var(--accent);width:110px;min-height:2.4rem}
+.scard .scard-toggle{margin-top:.45rem;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:.25rem .65rem;font-weight:800;font-size:.75rem;min-height:2rem;color:var(--dim)}
+.scard .scard-toggle.on{border-color:var(--accent);color:var(--accent)}
+.scard.off{opacity:.55}
+.chartsettings{margin-top:.6rem;padding:.2rem 1rem}
+.chartsettings summary{font-weight:900;padding:.65rem 0;cursor:pointer;list-style:none}
+.chartsettings summary::-webkit-details-marker{display:none}
+.setgroup{margin:.55rem 0}
+.setgroup h4{margin:.4rem 0;font-size:.88rem;font-weight:900}
+.setgroup .chips2{display:flex;flex-wrap:wrap;gap:.35rem}
+.drawhint{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.5rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.5rem .75rem;font-size:.85rem;line-height:1.8}
+.drawhint button{border:1px solid var(--red);color:var(--red);background:transparent;border-radius:999px;padding:.25rem .8rem;font-weight:900;min-height:2.2rem}
+.featureinfo{margin-top:.5rem;border:1px solid var(--blue);background:rgba(59,130,246,.08);border-radius:var(--radius);padding:.7rem .9rem;line-height:1.9;font-size:.9rem}
+.featureinfo[hidden]{display:none}
+.glossary{margin-top:1rem}
+.glossary input[type=search]{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.55rem .75rem;min-height:2.75rem;margin:.5rem 0}
+.glossary details{border:1px solid var(--border);border-radius:12px;padding:.15rem .8rem;margin:.45rem 0;background:var(--surface2)}
+.glossary summary{font-weight:900;padding:.55rem 0;cursor:pointer;line-height:1.8}
+.glossary summary .en{color:var(--accent);direction:ltr;unicode-bidi:isolate}
+.glossary .gbody{font-size:.9rem;line-height:1.95;padding-bottom:.6rem}
+.glossary .gbody p{margin:.35rem 0}
+.tvopen{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;margin-top:.6rem;background:var(--accent);color:var(--on-accent);font-weight:900;border-radius:var(--radius);padding:.7rem 1rem;text-decoration:none;min-height:2.75rem}
+
+/* trade plan checker */
+.planform{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.6rem}
+@media(min-width:768px){.planform{grid-template-columns:repeat(4,1fr)}}
+.planform label{display:block;font-size:.82rem;font-weight:800;color:var(--dim)}
+.planform input,.planform select{width:100%;margin-top:.25rem;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.5rem .6rem;min-height:2.6rem;font-weight:800}
+.plantags{display:flex;flex-wrap:wrap;gap:.35rem;margin:.6rem 0}
+.plantags button{border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:.35rem .8rem;font-weight:800;font-size:.85rem;min-height:2.4rem;color:var(--dim)}
+.plantags button.on{border-color:var(--accent);color:var(--accent);background:rgba(214,177,94,.12)}
+.plandir{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.6rem}
+.plandir button{border-radius:var(--radius);padding:.65rem;font-weight:900;border:1px solid var(--border);background:var(--surface2);color:var(--dim)}
+.plandir button.on-buy{background:var(--green);color:#fff;border-color:var(--green)}
+.plandir button.on-sell{background:var(--red);color:#fff;border-color:var(--red)}
+.plancheck{display:flex;gap:.55rem;align-items:flex-start;padding:.45rem 0;border-bottom:1px solid var(--border);line-height:1.85;font-size:.92rem}
+.plancheck:last-child{border-bottom:0}
+.plancheck .mark{font-weight:900;flex-shrink:0;width:1.4rem;text-align:center}
+.scorebar{height:14px;border-radius:999px;background:var(--surface2);overflow:hidden;direction:ltr;margin:.4rem 0}
+.scorebar span{display:block;height:100%;border-radius:999px}
+
+/* polished trader theme + quick access */
+body{background:radial-gradient(1200px 500px at 80% -10%,rgba(214,177,94,.07),transparent 60%),radial-gradient(900px 420px at 10% 0%,rgba(59,130,246,.06),transparent 55%),var(--bg)}
+.card{box-shadow:0 6px 24px rgba(0,0,0,.28)}
+h2.sec{letter-spacing:-.01em}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input:focus,select:focus{border-color:var(--accent)!important;outline:none;box-shadow:0 0 0 3px rgba(214,177,94,.18)}
+.quickbar{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;margin:.2rem 0 .8rem}
+.quickbar button{border:1px solid var(--border);background:linear-gradient(180deg,var(--surface2),var(--surface));border-radius:14px;padding:.6rem .25rem;font-weight:900;font-size:.83rem;color:var(--text);display:flex;flex-direction:column;align-items:center;gap:.25rem;min-height:3.6rem;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.quickbar button:active{border-color:var(--accent);color:var(--accent)}
+.quickbar svg{color:var(--accent)}
+.botnav button{font-size:12px;min-height:60px}
+.ticker button{border-radius:12px}
+.asset.on{box-shadow:0 0 0 1px var(--accent),0 8px 22px rgba(214,177,94,.14)}
+.modebar button.on{box-shadow:0 6px 18px rgba(214,177,94,.16)}
+.primary{box-shadow:0 8px 22px rgba(214,177,94,.22)}
+.scard{box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.agebadge{font-weight:800;color:var(--green)}
+@media(max-width:640px){.quickbar button{font-size:.78rem}}
 /* journal / news */
 .trade{margin-top:.75rem}
 .trade .head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
@@ -280,6 +345,12 @@ footer a{color:var(--accent);font-weight:800}
   <pre id="diagtext"></pre>
 </details>
 <div class="ticker" id="ticker" aria-label="نوار قیمت زنده دارایی‌ها"></div>
+<nav class="quickbar" aria-label="دسترسی سریع">
+  <button type="button" data-quick="chart" aria-label="رفتن سریع به چارت من"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>چارت من</button>
+  <button type="button" data-quick="plan" aria-label="رفتن سریع به بررسی پلن معامله"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/></svg>بررسی پلن</button>
+  <button type="button" data-quick="journal" aria-label="رفتن سریع به معامله‌های من"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>معامله‌های من</button>
+  <button type="button" data-quick="news" aria-label="رفتن سریع به اخبار بازار"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h13v14H4zM17 9h3v10h-3M7 9h7M7 13h7"/></svg>اخبار بازار</button>
+</nav>
 
 <!-- ===== calculator ===== -->
 <section class="tabpage on" id="page-calc">
@@ -344,7 +415,7 @@ footer a{color:var(--accent);font-weight:800}
       <p><b>لات:</b> حجم معامله است. ۰٫۰۱ کوچک‌ترین حجم و برای شروع بهترین است. لات دو برابر یعنی سود و زیان هم دو برابر.</p>
       <p><b>اهرم (لوریج):</b> فقط پولی را که قفل می‌شود کم می‌کند، سود و زیان هر حرکت را عوض نمی‌کند. مثال: ارزش معامله ۹۱٫۵۲ دلار با اهرم ۲۰ یعنی ۴٫۵۸ دلار قفل می‌شود. اهرم بالا خطر لیکویید شدن را زیاد می‌کند.</p>
       <p><b>جهت:</b> اگر فکر می‌کنی قیمت بالا می‌رود Buy و اگر پایین می‌رود Sell. <b>حد سود (TP)</b> جایی است که سودت را می‌گیری و <b>حد ضرر (SL)</b> جایی است که ضرر را متوقف می‌کنی؛ همیشه حد ضرر بگذار.</p>
-      <p><b>قیمت لیکوید:</b> قیمتی است که اگر بازار تا آنجا برخلاف تو حرکت کند، Gate معامله را خودش به زور می‌بندد. در کراس مارجین کل موجودی حساب پشتوانهٔ معامله است و وقتی موجودی (سرمایه + سود/زیان) به ۵۰٪ مارجین لازم برسد (استاپ‌اوت ۵۰٪) لیکوید اتفاق می‌افتد؛ پس زیان تا لیکوید = موجودی − نصف مارجین. در بخش نتیجه، قیمت لیکوید تخمینی و فاصله‌اش از نقطهٔ ورود و قیمت فعلی (واحد قیمت، پیپ و درصد) را می‌بینی. اگر حد ضررت آن‌طرف قیمت لیکوید باشد، برنامه هشدار می‌دهد، چون لیکوید زودتر از حد ضرر می‌رسد. معامله‌های باز دیگر، اسپرد، کارمزد و سواپ این قیمت را جابه‌جا می‌کنند؛ عدد دقیق را داخل Gate ببین.</p>
+      <p><b>قیمت لیکوید:</b> قیمتی است که اگر بازار تا آنجا برخلاف تو حرکت کند، Gate معامله را خودش به زور می‌بندد. در کراس مارجین کل موجودی حساب پشتوانهٔ معامله است و وقتی موجودی (سرمایه + سود/زیان) به ۵۰٪ مارجین لازم در همان لحظه برسد (استاپ‌اوت ۵۰٪) لیکوید اتفاق می‌افتد؛ مارجین لازم با قیمت عوض می‌شود و برنامه قیمت لیکوید را با مارجینِ همان قیمت دقیق حل می‌کند. در بخش نتیجه، قیمت لیکوید تخمینی و فاصله‌اش از نقطهٔ ورود و قیمت فعلی (واحد قیمت، پیپ و درصد) را می‌بینی. اگر حد ضررت آن‌طرف قیمت لیکوید باشد، برنامه هشدار می‌دهد، چون لیکوید زودتر از حد ضرر می‌رسد. معامله‌های باز دیگر، اسپرد، کارمزد و سواپ این قیمت را جابه‌جا می‌کنند؛ عدد دقیق را داخل Gate ببین.</p>
       <p><b>اسپرد و کارمزد از کجا پیدا می‌شود؟</b> اسپرد اختلاف قیمت خرید (Ask) و فروش (Bid) است؛ در اپ Gate روی دارایی بزن و در بخش <b>Info</b> عدد Spread را ببین، یا خودت Ask را منهای Bid کن. کارمزد جدول ثابت Gate دارد: فارکس و فلزات (طلا و نقره) هر لات ۶ دلار، نفت و شاخص‌ها هر لات ۳ دلار، برای هر طرف معامله. مثال: یورو/دلار با لات ۰٫۰۱ کارمزد هر طرفش ۰٫۰۶ دلار و رفت‌وبرگشتش ۰٫۱۲ دلار است.</p>
       <div class="specbox">
         <p style="margin:0"><b>مثال قدم‌به‌قدم (نفت برنت)</b></p>
@@ -391,6 +462,19 @@ footer a{color:var(--accent);font-weight:800}
       <h3>سشن‌های معاملاتی <span class="small dim" id="sessionclock" style="font-weight:700"></span></h3>
       <button type="button" class="sess-toggle" id="sessiontoggle" aria-label="نمایش محدودهٔ سشن‌ها روی چارت من" aria-pressed="true">محدوده روی چارت من: روشن</button>
     </div>
+    <div class="sesscontrols" aria-label="تنظیم نمایش سشن‌ها روی چارت">
+      <span class="small" style="font-weight:900">محدودهٔ نمایش روی چارت:</span>
+      <span class="seg" id="sessdays" role="group" aria-label="چند روز سشن روی چارت دیده شود">
+        <button type="button" data-sessdays="1">امروز</button>
+        <button type="button" data-sessdays="2">۲ روز</button>
+        <button type="button" data-sessdays="3">۳ روز</button>
+        <button type="button" data-sessdays="0">همهٔ نما</button>
+      </span>
+      <label class="small" style="font-weight:800">شفافیت رنگ
+        <input type="range" id="sessopacity" min="30" max="180" step="10" value="100" aria-label="شفافیت رنگ محدودهٔ سشن‌ها">
+      </label>
+      <span class="small dim">هر سشن را جدا از روی کارتش روشن/خاموش کن. پیش‌فرض فقط سشن‌های امروز دیده می‌شوند تا چارت شلوغ نشود.</span>
+    </div>
     <div class="sessiongrid" id="sessioncards"></div>
     <div class="tl" id="sessiontimeline" aria-label="نوار ۲۴ ساعتهٔ سشن‌ها به ساعت کابل"></div>
     <p class="small" id="sessionnote" style="margin:.55rem 0 0;line-height:1.8"></p>
@@ -413,6 +497,8 @@ footer a{color:var(--accent);font-weight:800}
         <button type="button" id="zoom-reset" aria-label="بازنشانی نمای چارت" title="بازنشانی نما"></button>
       </div>
     </div>
+    <div class="drawhint" id="drawhint" aria-live="polite"></div>
+    <div class="featureinfo" id="featureinfo" hidden></div>
     <div id="textrow" hidden style="margin-top:.5rem">
       <div style="display:flex;gap:.5rem">
         <input type="text" class="txtinput" id="textlabel" placeholder="متن روی چارت را بنویس…" aria-label="متن برچسب چارت" style="flex:1">
@@ -421,6 +507,11 @@ footer a{color:var(--accent);font-weight:800}
       </div>
     </div>
     <div id="editbar"></div>
+    <details class="card chartsettings" id="chartsettings">
+      <summary>⚙ تنظیمات چارت — سطوح مهم، SMC/ICT، سشن‌ها و رسم</summary>
+      <div id="settingsbody"></div>
+      <p class="small dim" style="line-height:1.8">همهٔ این تنظیم‌ها در مرورگر همین گوشی/کامپیوتر ذخیره می‌شوند. روی هر خط یا برچسب روی چارت (مثل PDH یا BOS) بزن تا توضیحش زیر چارت بیاید. تحلیل خودکار برآورد از روی کندل‌هاست و سیگنال خرید/فروش نیست.</p>
+    </details>
     <div class="smcbar" id="smcbar" aria-label="تحلیل خودکار SMC"></div>
     <div id="drawlist"></div>
     <p class="small dim"><b style="color:var(--text)">حرکت در چارت:</b> با ابزار «دست» (اولین ابزار سمت چپ) چارت را با یک انگشت در هر جهت بکش؛ با همان زوم به هر جای چارت می‌روی و مقیاس عوض نمی‌شود. دو انگشت را <b style="color:var(--text)">افقی</b> باز و بسته کن برای بزرگ و کوچک کردن کندل‌ها (زوم زمان) و <b style="color:var(--text)">عمودی</b> برای زوم قیمت. عددهای محور قیمت در سمت راست را بالا و پایین بکش تا مقیاس عمودی عوض شود و محور زمان در پایین را چپ و راست بکش برای مقیاس افقی. دکمه‌های + و − و بازنشانی پایین چارت‌اند و دوبار زدن روی چارت بزرگ‌نمایی و بازگشت است. وقتی از آخرین کندل دور شوی، دکمهٔ «آخرین کندل» می‌آید و قیمت لایو نمای تو را جابه‌جا نمی‌کند.</p>
@@ -442,6 +533,8 @@ footer a{color:var(--accent);font-weight:800}
       <span class="dim">این محدودیت خود ویجت جاسازی‌شدهٔ تریدینگ‌ویو است: دسته‌های پوزیشن مثل سایت اصلی تریدینگ‌ویو جدا جدا کشیده نمی‌شوند و فقط کل پوزیشن جابه‌جا می‌شود؛ از داخل سایت نمی‌شود این رفتار ویجت را عوض کرد. برای تنظیم دقیق ورود، حد سود و حد ضرر از ابزار پوزیشن «چارت من» استفاده کن؛ هر سه دسته جدا کشیده می‌شوند و قیمت دقیق هم با عدد وارد می‌شود.</span></p>
       <button type="button" class="primary" id="tv-to-own-pos" aria-label="رفتن به چارت من و ابزار پوزیشن لانگ" style="margin-top:.6rem">رفتن به «چارت من» و ابزار پوزیشن</button>
     </div>
+    <a class="tvopen" id="tv-open-main" href="https://www.tradingview.com/chart/" target="_blank" rel="noopener" aria-label="باز کردن این نماد در سایت اصلی تریدینگ‌ویو">باز کردن در تریدینگ‌ویو اصلی ↗</a>
+    <p class="small dim">در سایت اصلی تریدینگ‌ویو همهٔ ابزارها کامل کار می‌کنند (از جمله تنظیم دسته‌های پوزیشن). این دکمه همان نماد انتخاب‌شده را آنجا باز می‌کند.</p>
     <p class="small dim">تریدینگ‌ویو اجازه نمی‌دهد محدودهٔ سشن‌ها را داخل خود چارتش رنگ کنیم؛ برای همین محدوده و ساعت هر سشن را در پنل سشن بالای همین تب می‌بینی. روی «چارت من» همان محدوده‌ها مستقیم روی پس‌زمینهٔ چارت رنگ می‌شوند.</p>
   </div>
 
@@ -457,6 +550,72 @@ footer a{color:var(--accent);font-weight:800}
     </ul>
     <p>ساعت سشن‌ها به وقت کابل در طول سال ثابت نیست، چون اروپا، آمریکا و استرالیا ساعت را جلو و عقب می‌کشند (ساعت تابستانی)؛ پنل بالا این را خودکار حساب می‌کند.</p>
     <p><b>برای تازه‌کار:</b> در سشن فعالِ دارایی‌ات معامله کن، نه در ساعت‌های خلوت. در لحظهٔ باز شدن سشن و انتشار خبر بزرگ، نوسان و اسپرد زیاد می‌شود؛ عجله نکن و حد ضرر را فراموش نکن. آخر هفته بازار بسته است و دوشنبه ممکن است قیمت با «گپ» (پرش) باز شود. این توضیح آموزشی است، نه سیگنال خرید و فروش.</p>
+  </div>
+
+  <div class="card explain" id="howto">
+    <h3>SMC و ICT یعنی چه؟ روش معامله قدم‌به‌قدم</h3>
+    <p><b>SMC</b> یعنی «مفاهیم پول هوشمند» (Smart Money Concepts) و <b>ICT</b> روش معامله‌گری مایکل هادلستون است که SMC از آن گرفته شده. ایدهٔ هر دو یکی است: بانک‌ها و بازیگران بزرگ (پول هوشمند) قیمت را به سمت جاهایی می‌برند که سفارش و حد ضرر معامله‌گران خرد جمع شده (نقدینگی)، آنجا سفارش‌های بزرگ خودشان را پر می‌کنند و بعد قیمت را در جهت اصلی حرکت می‌دهند. ما نمی‌توانیم آینده را ببینیم؛ فقط یاد می‌گیریم این ردپاها را روی چارت بخوانیم و با ریسک کم همراه جهت اصلی شویم.</p>
+    <ol style="line-height:2;padding-inline-start:1.4rem;margin:.4rem 0">
+      <li><b>جهت کلی (بایاس) را در تایم‌فریم بالا پیدا کن:</b> در 4h یا 1d ببین سقف و کف‌ها بالاتر می‌روند (صعودی) یا پایین‌تر (نزولی) و آخرین BOS کدام طرف بوده است. فقط در همان جهت دنبال ورود بگرد.</li>
+      <li><b>نقدینگی را مشخص کن:</b> سقف/کف‌های برابر، PDH/PDL (سقف و کف روز قبل) و سقف/کف سشن آسیا جاهایی‌اند که حد ضررها جمع شده‌اند؛ قیمت معمولاً اول به سمت یکی از آن‌ها می‌رود.</li>
+      <li><b>در ساعت درست صبر کن:</b> بیشتر حرکت‌های اصلی در کیل‌زون لندن و نیویورک رخ می‌دهند (در تنظیمات چارت روشنشان کن تا روی چارت ببینی). بیرون از این ساعت‌ها عجله نکن.</li>
+      <li><b>منتظر جمع‌کردن نقدینگی (Sweep) بمان:</b> قیمت سقف یا کف مهم را با سایه می‌زند و برمی‌گردد (گاهی با حرکت فریبندهٔ Judas در ابتدای سشن). این یعنی حد ضررها زده شده و پول هوشمند سفارشش را پر کرده است.</li>
+      <li><b>تأیید تغییر ساختار بگیر:</b> در تایم‌فریم پایین‌تر (مثلاً 5m یا 15m) شکست ساختار در جهت بایاس (BOS/CHoCH) و یک FVG یا اوردر بلاک تازه ببین. بدون این تأیید وارد نشو.</li>
+      <li><b>ورود در ناحیهٔ ارزان/گران درست:</b> برای خرید، ورود در Discount (نیمهٔ پایین محدوده) و روی FVG/OB؛ برای فروش برعکس در Premium. وسط محدوده (EQ) جای خوبی برای ورود نیست.</li>
+      <li><b>حد ضرر و هدف را قبل از ورود مشخص کن:</b> حد ضرر آن‌طرف سقف/کف سوئینگ، هدف روی نقدینگی بعدی یا PDH/PDL. اگر نسبت سود به ضرر کمتر از 1:2 بود، معامله را رها کن. با ابزار پوزیشن لانگ/شورت روی چارت هر سه را دقیق تنظیم و سود/ضرر دلاری را قبل از ورود ببین.</li>
+      <li><b>مدیریت ریسک:</b> در هر معامله فقط بخش کوچکی از سرمایه (مثلاً نیم تا یک درصد) را ریسک کن، هنگام خبر بزرگ وارد نشو و نتیجه را در «معامله‌های من» ثبت کن تا از اشتباه‌ها یاد بگیری.</li>
+    </ol>
+    <p><b class="red">هشدار:</b> هیچ‌کدام از این نشانه‌ها قطعی نیستند؛ تحلیل خودکار این سایت هم فقط برآورد از روی کندل‌هاست و ممکن است اشتباه باشد. این آموزش سیگنال خرید و فروش نیست و معامله با لوریج می‌تواند تمام سرمایه‌ات را از بین ببرد.</p>
+  </div>
+
+  <div class="card glossary" id="glossary">
+    <h3 style="margin:.4rem 0 0;font-size:1rem;font-weight:900">واژه‌نامهٔ SMC و ICT — معنی هر اصطلاح و کاربردش</h3>
+    <input type="search" id="glosssearch" placeholder="جستجو: مثلاً BOS، نقدینگی، کیل‌زون…" aria-label="جستجو در واژه‌نامه">
+    <div id="glosslist"></div>
+  </div>
+
+  <div class="card explain" id="planchecker">
+    <h3>بررسی پلن معامله — این معامله چقدر با اصول درست مطابقت دارد؟</h3>
+    <p class="small dim" style="line-height:1.9">پلنت را وارد کن تا بی‌طرف بررسی شود: طبق کدام سبک است، کدام اصول کتاب‌های ترید در آن رعایت شده و کدام نشده، و برای بهتر شدنش چه کار کنی. اگر روی «چارت من» پوزیشن لانگ/شورت کشیده‌ای، با یک دکمه همان پلن اینجا می‌آید و با وضعیت فعلی چارت (روند، سشن، Premium/Discount، سطوح مهم و خبر) سنجیده می‌شود. این بررسی آموزشی است، نه سیگنال و نه پیش‌بینی بازار.</p>
+    <div class="btnrow">
+      <button type="button" class="ghost gold-b" id="plan-from-chart" aria-label="گرفتن پلن از پوزیشن روی چارت">از پوزیشن روی چارت بگیر</button>
+      <button type="button" class="ghost" id="plan-from-calc" aria-label="گرفتن پلن از ماشین‌حساب">از ماشین‌حساب بگیر</button>
+    </div>
+    <div class="plandir" role="group" aria-label="جهت معامله">
+      <button type="button" id="plan-buy" aria-pressed="true">خرید (لانگ) ▲</button>
+      <button type="button" id="plan-sell" aria-pressed="false">فروش (شورت) ▼</button>
+    </div>
+    <div class="planform">
+      <label>دارایی<select id="plan-asset" aria-label="دارایی پلن"></select></label>
+      <label>تایم‌فریم<select id="plan-tf" aria-label="تایم‌فریم پلن"></select></label>
+      <label>قیمت ورود<input id="plan-entry" class="num" inputmode="decimal" dir="ltr" style="text-align:left" aria-label="قیمت ورود پلن"></label>
+      <label>حد سود TP<input id="plan-tp" class="num" inputmode="decimal" dir="ltr" style="text-align:left" aria-label="حد سود پلن"></label>
+      <label>حد ضرر SL<input id="plan-sl" class="num" inputmode="decimal" dir="ltr" style="text-align:left" aria-label="حد ضرر پلن"></label>
+      <label>حجم لات<input id="plan-lot" class="num" inputmode="decimal" dir="ltr" style="text-align:left" value="0.01" aria-label="حجم لات پلن"></label>
+      <label>سرمایه حساب (USD)<input id="plan-capital" class="num" inputmode="decimal" dir="ltr" style="text-align:left" aria-label="سرمایه حساب پلن"></label>
+      <label>لوریج<input id="plan-lev" class="num" inputmode="decimal" dir="ltr" style="text-align:left" aria-label="لوریج پلن"></label>
+    </div>
+    <p class="small" style="font-weight:900;margin:.7rem 0 0">دلیل ورودت چیست؟ (هر کدام که هست انتخاب کن)</p>
+    <div class="plantags" id="plantags" role="group" aria-label="دلیل و سبک معامله"></div>
+    <button type="button" class="primary" id="plan-check" style="width:100%" aria-label="بررسی پلن معامله">بررسی پلن</button>
+    <div id="planresult" style="margin-top:.8rem"></div>
+  </div>
+
+  <div class="card explain" id="bettertrading">
+    <h3>راهنمای بهتر ترید کردن — درس‌های کتاب‌های ترید به زبان ساده</h3>
+    <ul style="line-height:2">
+      <li><b>اول سرمایه را حفظ کن، بعد سود:</b> مهم‌ترین قانون همهٔ کتاب‌ها مدیریت ریسک است؛ در هر معامله بیشتر از ۱ تا ۲ درصد سرمایه را در خطر نگذار تا یک رشته ضرر حسابت را نابود نکند.</li>
+      <li><b>بدون پلن وارد نشو:</b> قبل از ورود روی کاغذ یا در همین صفحه بنویس: چرا وارد می‌شوم، کجا اشتباه بودنم ثابت می‌شود (حد ضرر) و هدفم کجاست. معاملهٔ بدون پلن قمار است.</li>
+      <li><b>با روند تایم‌فریم بالا معامله کن:</b> «روند دوست توست»؛ خلاف جهت کلی جنگیدن با بازار است و بیشتر وقت‌ها می‌بازی.</li>
+      <li><b>نسبت سود به ضرر را رعایت کن:</b> اگر هدف دست‌کم یک‌ونیم تا دو برابر حد ضرر نیست، معامله ارزشش را ندارد؛ با نسبت 1:2 حتی با بردن ۴۰٪ معامله‌ها هم سود می‌کنی.</li>
+      <li><b>صبر، خودش یک پوزیشن است:</b> لازم نیست هر روز معامله کنی. ستاپ خوب در سشن فعال و کیل‌زون خودش می‌آید؛ معاملهٔ از روی بی‌حوصلگی و انتقام بعد از ضرر (Revenge Trading) حساب را خالی می‌کند.</li>
+      <li><b>بعد از ضرر، حجم را زیاد نکن:</b> دو برابر کردن لات برای جبران ضرر سریع‌ترین راه لیکوید شدن است. اگر دو ضرر پشت سر هم داشتی، آن روز را تمام کن.</li>
+      <li><b>ژورنال بنویس و مرور کن:</b> هر معامله را در «معامله‌های من» ثبت کن و هفته‌ای یک بار ببین کدام اشتباه تکرار می‌شود؛ بیشتر پیشرفت از حذف اشتباه‌های تکراری می‌آید، نه از سبک تازه.</li>
+      <li><b>اول دمو، بعد پول واقعی کم:</b> هر سبک تازه (SMC، ICT یا هر روش دیگر) را اول در حساب دمو و بعد با کوچک‌ترین لات آزمایش کن؛ هیچ سبکی بدون تمرین سود نمی‌دهد و هیچ روشی همیشه درست نیست.</li>
+      <li><b>خبر بزرگ یعنی صبر:</b> هنگام خبر مهم اسپرد پهن و حرکت‌ها بی‌قاعده می‌شوند؛ قبل از خبر وارد نشو و حد ضررت را هم به امید برگشت جابه‌جا نکن.</li>
+      <li><b>بی‌طرف بمان:</b> بازار به نظر تو اهمیت نمی‌دهد. اگر قیمت حد ضررت را زد یعنی پلنت اشتباه بوده، نه اینکه بازار با تو دشمنی دارد؛ ضرر کوچک و برنامه‌ریزی‌شده بخشی از کار است.</li>
+    </ul>
+    <p class="small dim">این درس‌ها اصول عمومی کتاب‌های مدیریت ریسک و روان‌شناسی معامله‌گری‌اند و تضمین سود نیستند؛ بیشتر معامله‌گران خرد ضرر می‌کنند و با پولی معامله کن که از دست دادنش زندگی‌ات را به هم نمی‌ریزد.</p>
   </div>
 </section>
 
@@ -708,7 +867,7 @@ function renderPrices(){
   var anyStale=ASSETS.some(function(a){var q=state.quotes[a.symbol];return q&&q.price!=null&&q.stale;});
   var el=$("livestatus");
   if(anyLive){
-    el.innerHTML='<span class="live-dot"></span>قیمت لایو · آخرین به‌روزرسانی <span class="num">'+kabulTime(state.fetchedAt||new Date().toISOString(),true)+'</span> به وقت کابل · منبع: <span dir="ltr" class="num">'+esc(state.sourceLabel||"")+'</span>'+
+    el.innerHTML='<span class="live-dot"></span>قیمت لایو · آخرین به‌روزرسانی <span class="num">'+kabulTime(state.fetchedAt||new Date().toISOString(),true)+'</span> به وقت کابل <span class="agebadge" id="liveage"></span> · منبع: <span dir="ltr" class="num">'+esc(state.sourceLabel||"")+'</span>'+
       (anyStale?' <span class="gold" style="font-weight:800">· بعضی قیمت‌ها ذخیره‌شده‌اند (ساعتشان روی کارت هر دارایی است)</span>':"");
   }else{
     var times=ASSETS.map(function(a){return state.quotes[a.symbol];}).filter(function(q){return q&&q.stale&&q.marketTime;}).map(function(q){return new Date(q.marketTime).getTime();});
@@ -798,7 +957,23 @@ function liquidation(o){
       if(lossBudget>=units){base.state="never";return base;}
       price=o.entry*units/(units-lossBudget);
     }
-  }else price=o.entry-sign*lossBudget/units;
+  }else if(o.margin>0||o.totalMargin>0){
+    /* explicit margin given (journal, shared cross balance): budget method */
+    price=o.entry-sign*lossBudget/units;
+  }else{
+    /* exact margin-level solve: equity = 50% × required margin AT the
+       liquidation price (required margin moves with price), i.e.
+       capital − loss = 0.5 × price×units/leverage */
+    var lev=o.leverage>0?o.leverage:1;
+    if(sign>0)price=(units*o.entry-(o.capital+(o.otherPnl||0)))/(units*(1-STOP_OUT/lev));
+    else price=(units*o.entry+(o.capital+(o.otherPnl||0)))/(units*(1+STOP_OUT/lev));
+    if(sign>0&&!(price>0)){base.state="never";return base;}
+    if(sign<0&&price<=o.entry){base.state="immediate";return base;}
+    var marginAtLiq=price*units/lev;
+    base.equityAtLiq=STOP_OUT*marginAtLiq;
+    base.lossBudget=(o.capital+(o.otherPnl||0))-base.equityAtLiq;
+    base.marginAtLiq=marginAtLiq;
+  }
   if(sign>0&&!(price>0)){base.state="never";return base;}
   base.price=price;
   base.distFromEntry=sign*(o.entry-price);
@@ -845,9 +1020,9 @@ function calcValues(){
 function liqCardHtml(v,livePrice,liveStale){
   var a=v.a,sign=state.direction==="buy"?1:-1,dec=a.decimals;
   var liq=liquidation({sign:sign,entry:v.price,lot:v.lot,contractSize:v.contractSize,
-    leverage:v.leverage,capital:v.capital,margin:v.margin,quoteJpy:!!a.quoteJpy,checkOpen:true});
+    leverage:v.leverage,capital:v.capital,quoteJpy:!!a.quoteJpy,checkOpen:true});
   var head='<p style="margin:0;font-weight:900">قیمت لیکوید تخمینی <span class="dim" style="font-weight:700">('+(sign>0?"بای":"سل")+' '+esc(a.nameFa)+')</span></p>';
-  var explain='<p class="small dim" style="margin:.5rem 0 0">چطور حساب شد؟ در کراس مارجین کل موجودی حساب TradFi پشتوانهٔ معامله است. Gate وقتی موجودی حساب (سرمایه + سود/زیان) به ۵۰٪ مارجین لازم برسد (استاپ‌اوت ۵۰٪) معامله را خودش می‌بندد؛ پس زیان تا لیکوید = موجودی − نصف مارجین. معامله‌های باز دیگر، اسپرد، کارمزد و سواپ شبانه این قیمت را جابه‌جا می‌کنند و عدد دقیق داخل Gate ممکن است کمی فرق داشته باشد.</p>';
+  var explain='<p class="small dim" style="margin:.5rem 0 0">چطور حساب شد؟ در کراس مارجین کل موجودی حساب TradFi پشتوانهٔ معامله است. Gate وقتی موجودی حساب (سرمایه + سود/زیان) به ۵۰٪ مارجین لازم در همان لحظه برسد (استاپ‌اوت ۵۰٪) معامله را خودش می‌بندد؛ مارجین لازم با قیمت عوض می‌شود و در حساب ما دقیقاً با مارجینِ قیمت لیکوید حل شده است. معامله‌های باز دیگر، اسپرد، کارمزد و سواپ شبانه این قیمت را جابه‌جا می‌کنند و عدد دقیق داخل Gate ممکن است کمی فرق داشته باشد.</p>';
   if(liq.state==="nocapital")
     return '<div class="liqbox close">'+head+'<p style="margin:.35rem 0 0"><b class="red">موجودی سرمایه را وارد کن</b> تا قیمت لیکوید از روی نقطهٔ ورود و موجودی حساب حساب شود.</p>'+explain+'</div>';
   if(liq.state==="cantopen"||liq.state==="immediate")
@@ -876,8 +1051,8 @@ function liqCardHtml(v,livePrice,liveStale){
     '<div class="rows" style="padding:0">'+
       rowHtml("فاصله از نقطهٔ ورود تا لیکوید",liqDistText(remEntry,dec),"",true)+
       (remLive?rowHtml("فاصله از قیمت فعلی"+(liveStale?" (ذخیره‌شده)":" (لایو)")+" تا لیکوید",liqDistText(remLive,dec)+(remLive.dist<=0?" (گذشته)":""),tone==="close"?"red":tone==="caution"?"gold":tone==="safe"?"green":"",true):"")+
-      rowHtml("زیان تا لیکوید (موجودی − نصف مارجین)",fmtUsd(liq.lossBudget),"red")+
-      rowHtml("موجودی حساب هنگام لیکوید (≈ نصف مارجین)",fmtUsd(liq.equityAtLiq))+
+      rowHtml("زیان تا لیکوید",fmtUsd(liq.lossBudget),"red")+
+      rowHtml("موجودی حساب هنگام لیکوید (۵۰٪ مارجین لازم در همان قیمت)",fmtUsd(liq.equityAtLiq))+
     '</div>'+
     '<p style="margin:.5rem 0 0">'+status+'</p>'+
     (slBeyond?'<p style="margin:.35rem 0 0"><b class="red">هشدار: حد ضرر تو آن‌طرف قیمت لیکوید است</b> (فاصلهٔ SL از ورود <span dir="ltr" class="num">'+fmtDistUnits(slDist,dec)+'</span> واحد، ولی لیکوید فقط <span dir="ltr" class="num">'+fmtDistUnits(liq.distFromEntry,dec)+'</span> واحد دور است)؛ یعنی لیکوید زودتر از حد ضرر اتفاق می‌افتد و حد ضرر از حسابت محافظت نمی‌کند. حد ضرر را نزدیک‌تر بگذار یا لات را کم کن.</p>':"")+
@@ -959,8 +1134,19 @@ function calc(){
   var tpDist=parseNum($("in-tp").value),slDist=parseNum($("in-sl").value),
       spread=parseNum($("in-spread").value),fee=parseNum($("in-fee").value);
   var spreadCost=v.valid&&spread>0?v.pnlPerMove(spread):0,feeCost=fee>0?fee:0;
-  var tpProfit=v.valid&&tpDist>0?v.pnlPerMove(tpDist)-spreadCost-feeCost:NaN;
-  var slLoss=v.valid&&slDist>0?-(v.pnlPerMove(slDist)+spreadCost+feeCost):NaN;
+  /* USDJPY profit converts at the EXIT rate, not the entry rate */
+  function pnlAt(dist){
+    if(!v.valid||!(dist>0))return NaN;
+    var exit=v.price+(state.direction==="buy"?1:-1)*dist;
+    return a.quoteJpy&&exit>0?v.units*dist/exit:v.pnlPerMove(dist);
+  }
+  function lossAt(dist){
+    if(!v.valid||!(dist>0))return NaN;
+    var exit=v.price-(state.direction==="buy"?1:-1)*dist;
+    return a.quoteJpy&&exit>0?v.units*dist/exit:v.pnlPerMove(dist);
+  }
+  var tpProfit=tpDist>0?pnlAt(tpDist)-spreadCost-feeCost:NaN;
+  var slLoss=slDist>0?-(lossAt(slDist)+spreadCost+feeCost):NaN;
   var rr=tpDist>0&&slDist>0?tpDist/slDist:NaN;
   var totalCost=spreadCost+feeCost,totalCostPips=v.pipValue>0?totalCost/v.pipValue:NaN;
   var html="";
@@ -973,7 +1159,7 @@ function calc(){
     html+='</div>';
     if(slDist>0){
       var liq2=liquidation({sign:state.direction==="buy"?1:-1,entry:v.price,lot:v.lot,contractSize:v.contractSize,
-        leverage:v.leverage,capital:v.capital,margin:v.margin,quoteJpy:!!a.quoteJpy,checkOpen:true});
+        leverage:v.leverage,capital:v.capital,quoteJpy:!!a.quoteJpy,checkOpen:true});
       if(liq2.state==="ok"&&slDist>liq2.distFromEntry)
         html+='<div class="warn" style="margin-top:.5rem">حد ضرر آن‌طرف قیمت لیکوید تخمینی (<span dir="ltr" class="num">'+fmtPrice(liq2.price,a.decimals)+'</span>) است؛ لیکوید زودتر از حد ضرر اتفاق می‌افتد و حد ضرر از حسابت محافظت نمی‌کند. حد ضرر را نزدیک‌تر بگذار یا لات را کم کن.</div>';
     }
@@ -1495,10 +1681,10 @@ function renderNews(){
    (Mon–Fri local), which gives the weekend closure and the Sunday-night
    Sydney reopening for free. */
 var SESSIONS=[
-{id:"sydney",fa:"سیدنی",short:"سیدنی",en:"Sydney",tz:"Australia/Sydney",open:8,close:17,color:"#2dd4bf",fill:"rgba(45,212,191,.07)",line:"rgba(45,212,191,.45)",block:"rgba(45,212,191,.55)"},
-{id:"tokyo",fa:"توکیو (آسیا)",short:"توکیو",en:"Tokyo",tz:"Asia/Tokyo",open:9,close:18,color:"#a78bfa",fill:"rgba(167,139,250,.08)",line:"rgba(167,139,250,.45)",block:"rgba(167,139,250,.55)"},
-{id:"london",fa:"لندن",short:"لندن",en:"London",tz:"Europe/London",open:8,close:17,color:"#3b82f6",fill:"rgba(59,130,246,.09)",line:"rgba(59,130,246,.5)",block:"rgba(59,130,246,.6)"},
-{id:"newyork",fa:"نیویورک",short:"نیویورک",en:"New York",tz:"America/New_York",open:8,close:17,color:"#f59e0b",fill:"rgba(245,158,11,.09)",line:"rgba(245,158,11,.5)",block:"rgba(245,158,11,.6)"}];
+{id:"sydney",fa:"سیدنی",short:"سیدنی",en:"Sydney",tz:"Australia/Sydney",open:8,close:17,color:"#2dd4bf",rgb:"45,212,191",fill:"rgba(45,212,191,.07)",line:"rgba(45,212,191,.45)",block:"rgba(45,212,191,.55)"},
+{id:"tokyo",fa:"توکیو (آسیا)",short:"توکیو",en:"Tokyo",tz:"Asia/Tokyo",open:9,close:18,color:"#a78bfa",rgb:"167,139,250",fill:"rgba(167,139,250,.08)",line:"rgba(167,139,250,.45)",block:"rgba(167,139,250,.55)"},
+{id:"london",fa:"لندن",short:"لندن",en:"London",tz:"Europe/London",open:8,close:17,color:"#3b82f6",rgb:"59,130,246",fill:"rgba(59,130,246,.09)",line:"rgba(59,130,246,.5)",block:"rgba(59,130,246,.6)"},
+{id:"newyork",fa:"نیویورک",short:"نیویورک",en:"New York",tz:"America/New_York",open:8,close:17,color:"#f59e0b",rgb:"245,158,11",fill:"rgba(245,158,11,.09)",line:"rgba(245,158,11,.5)",block:"rgba(245,158,11,.6)"}];
 var tzFmtCache={};
 function tzParts(tz,ms){
   var f=tzFmtCache[tz]||(tzFmtCache[tz]=new Intl.DateTimeFormat("en-US",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}));
@@ -1567,6 +1753,15 @@ function faDuration(ms){
   if(h>0)return faNum(h)+" ساعت و "+faNum(m)+" دقیقه";
   return faNum(m)+" دقیقه";
 }
+/* earliest time session shading may start: today / last 2 / last 3 Kabul
+   days, or 0 = whole visible range. Default 1 day keeps the chart clean. */
+function sessionCutoff(){
+  var days=chart.settings?chart.settings.sessionDays:1;
+  if(!days)return 0;
+  var kp=tzParts("Asia/Kabul",Date.now());
+  return zonedToUtc("Asia/Kabul",kp.year,kp.month,kp.day,0,0)-(days-1)*86400000;
+}
+function sessionEnabled(id){return !chart.settings||chart.settings.session[id]!==false;}
 function renderSessions(){
   var cards=$("sessioncards");if(!cards)return;
   var now=Date.now();
@@ -1583,12 +1778,14 @@ function renderSessions(){
     var stat=cur
       ?'<span class="sopen"><span class="live-dot"></span>باز است</span> <span class="dim">· تا بسته‌شدن '+faDuration(occ.close-now)+'</span>'
       :'<span class="dim">بسته · بازشدن بعدی '+kabulDayLabel(occ.open,now)+' ساعت <span dir="ltr" class="num">'+kabulHM(occ.open)+'</span> (تا '+faDuration(occ.open-now)+')</span>';
-    return '<div class="scard" style="'+(cur?"border-color:"+s.color+";box-shadow:0 0 12px "+s.fill:"")+'">'+
+    var en=sessionEnabled(s.id);
+    return '<div class="scard'+(en?"":" off")+'" style="'+(cur&&en?"border-color:"+s.color+";box-shadow:0 0 12px "+s.fill:"")+'">'+
       '<div class="sname"><span class="sdot" style="background:'+s.color+'"></span>'+s.fa+' <span class="sen">'+s.en+'</span></div>'+
       '<div class="stime num" dir="ltr" style="text-align:right">'+kabulHM(occ.open)+"–"+kabulHM(occ.close)+'</div>'+
       '<div class="small dim">'+kabulDayLabel(occ.open,now)+' به وقت کابل'+(nextDay?" · بسته‌شدن بامداد روز بعد":"")+
       ' · <span dir="ltr" class="num">'+(s.open<10?"0":"")+s.open+":00–"+s.close+':00</span> به وقت '+s.short+'</div>'+
-      '<div class="sstat">'+stat+'</div></div>';
+      '<div class="sstat">'+stat+'</div>'+
+      '<button type="button" class="scard-toggle'+(en?" on":"")+'" data-sesstoggle="'+s.id+'" aria-pressed="'+en+'" aria-label="نمایش محدودهٔ سشن '+s.fa+' روی چارت">'+(en?"روی چارت: روشن":"روی چارت: خاموش")+'</button></div>';
   }).join("");
   /* 24h Kabul timeline for today */
   var kp=tzParts("Asia/Kabul",now);
@@ -1622,12 +1819,47 @@ function renderSessions(){
     tg.className="sess-toggle"+(chart.showSessions?" on":"");
     tg.setAttribute("aria-pressed",String(!!chart.showSessions));
   }
+  document.querySelectorAll("[data-sesstoggle]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var id=b.getAttribute("data-sesstoggle");
+      chart.settings.session[id]=!sessionEnabled(id);
+      saveSettings();renderSessions();renderChartSettings();
+      if(chart.mode==="own")drawChart();
+    });
+  });
+  document.querySelectorAll("[data-sessdays]").forEach(function(b){
+    var on=Number(b.getAttribute("data-sessdays"))===chart.settings.sessionDays;
+    b.className=on?"on":"";b.setAttribute("aria-pressed",String(on));
+  });
+  var op=$("sessopacity");
+  if(op&&document.activeElement!==op)op.value=String(Math.round(chart.settings.sessionOpacity*100));
 }
 
 /* ================= chart: own canvas + drawings ================= */
 var TFS=[["1m",60000,"1"],["5m",300000,"5"],["15m",900000,"15"],["30m",1800000,"30"],["1h",3600000,"60"],["2h",7200000,"120"],["4h",14400000,"240"],["12h",43200000,"720"],["1d",86400000,"D"],["1w",604800000,"W"]];
 function tfMs(tf){for(var i=0;i<TFS.length;i++)if(TFS[i][0]===tf)return TFS[i][1];return 3600000;}
 var DRAW_KEY="gh-trade-drawings-v1";
+/* ---- chart settings (persisted; clean, uncluttered defaults) ---- */
+var SETTINGS_KEY="gh-trade-chart-settings-v2";
+function defaultSettings(){return{
+  sessionsOn:load("gh-trade-sessions-v1",true)!==false,
+  session:{sydney:true,tokyo:true,london:true,newyork:true},
+  sessionDays:1,sessionOpacity:1,sessionLabels:true,
+  levels:{pd:true,pw:true,sessionHL:false,swing:false,round:false},
+  smc:{bos:true,ob:true,fvg:true,liq:true,premium:false,killzone:false,sweep:true,breaker:false},
+  sensitivity:3,magnet:true};}
+function loadSettings(){
+  var d=defaultSettings(),saved=load(SETTINGS_KEY,null);
+  if(saved&&typeof saved==="object"){
+    ["sessionsOn","sessionDays","sessionOpacity","sessionLabels","sensitivity","magnet"].forEach(function(k){if(saved[k]!=null)d[k]=saved[k];});
+    ["session","levels","smc"].forEach(function(g){if(saved[g])Object.keys(d[g]).forEach(function(k){if(saved[g][k]!=null)d[g][k]=!!saved[g][k];});});
+  }
+  if([0,1,2,3].indexOf(d.sessionDays)<0)d.sessionDays=1;
+  if([2,3,5].indexOf(d.sensitivity)<0)d.sensitivity=3;
+  d.sessionOpacity=clampNum(Number(d.sessionOpacity)||1,0.3,1.8);
+  return d;
+}
+function saveSettings(){store(SETTINGS_KEY,chart.settings);store("gh-trade-sessions-v1",chart.settings.sessionsOn);}
 var chart={mode:"own",symbol:"XBRUSD",tf:"1h",candles:[],source:"",loading:false,error:"",
   /* view: end/count are floats (smooth pan/zoom). priceSpan/priceCenter null =
      auto price scale; once the user pans or zooms they are materialised and the
@@ -1635,18 +1867,23 @@ var chart={mode:"own",symbol:"XBRUSD",tf:"1h",candles:[],source:"",loading:false
   view:{end:0,count:90,priceSpan:null,priceCenter:null,autoPrice:true,follow:true},
   tool:"pan",magnet:true,drawings:load(DRAW_KEY,{}),selectedId:null,
   draft:null,drag:null,pointers:{},pinch:null,cross:null,undoStack:[],showList:false,
-  frozenScale:null,lastTap:null,inertia:null,
-  smc:{bos:true,ob:true,fvg:true,liq:true},pendingText:null,tvLoaded:false,tvKey:"",
-  showSessions:load("gh-trade-sessions-v1",true)!==false};
+  frozenScale:null,lastTap:null,inertia:null,pendingDraw:null,
+  smc:null,settings:loadSettings(),pendingText:null,tvLoaded:false,tvKey:"",
+  showSessions:true};
+chart.smc=chart.settings.smc;chart.magnet=chart.settings.magnet!==false;
+chart.showSessions=chart.settings.sessionsOn!==false;
 if(!chart.drawings||typeof chart.drawings!=="object")chart.drawings={};
 function drawingsOf(){return chart.drawings[chart.symbol]||[];}
 function saveDrawings(){chart.drawings[chart.symbol]=drawingsOf();store(DRAW_KEY,chart.drawings);}
 function pushUndo(){chart.undoStack.push(JSON.stringify(drawingsOf()));if(chart.undoStack.length>50)chart.undoStack.shift();}
 var TOOLS=[
 ["pan","جابه‌جایی چارت (دست)","M8 12V5.5a1.5 1.5 0 0 1 3 0V11m0-6.5v-1a1.5 1.5 0 0 1 3 0V11m0-6a1.5 1.5 0 0 1 3 0v7m0-4a1.5 1.5 0 0 1 3 0v5a7 7 0 0 1-7 7h-1c-2.5 0-4-1-5.5-3.5L4.6 13c-.5-1 .8-2 1.7-1.3L8 13"],
-["trend","خط روند","M4 20L20 4M4 20h.01M20 4h.01"],
-["hline","خط افقی","M3 12h18M12 12h.01"],
-["rect","ناحیه (مستطیل)","M4 6h16v12H4z"],
+["trend","خط روند — دو ضربه یا بکش","M4 20L20 4M4 20h.01M20 4h.01"],
+["ray","پرتو (خط روند ادامه‌دار) — دو ضربه یا بکش","M3 21L17 7M17 7h4M17 7V3M3 21h.01"],
+["hline","خط افقی — یک ضربه","M3 12h18M12 12h.01"],
+["rect","ناحیه (مستطیل) — دو ضربه یا بکش","M4 6h16v12H4z"],
+["fib","فیبوناچی اصلاحی — دو ضربه یا بکش","M3 5h18M3 10h18M3 14h13M3 19h18M6 5v14"],
+["channel","کانال موازی — سه ضربه","M3 17L17 5M7 21L21 9M3 17h.01M21 9h.01"],
 ["measure","اندازه‌گیری","M4 17h16M4 17v-4M20 17v-4M8 17v-2.5M12 17v-2.5M16 17v-2.5"],
 ["long","پوزیشن لانگ (خرید) — روی چارت بزن","M4 4h16v7H4zM4 13h16v7H4zM12 9.5v-4m0 0L9.8 7.7M12 5.5l2.2 2.2"],
 ["short","پوزیشن شورت (فروش) — روی چارت بزن","M4 4h16v7H4zM4 13h16v7H4zM12 14.5v4m0 0l-2.2-2.2M12 18.5l2.2-2.2"],
@@ -1655,7 +1892,7 @@ var TOOLS=[
 ["undo","برگرداندن آخرین تغییر","M8 5L4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3"],
 ["list","رسم‌های من","M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"],
 ["clear","پاک کردن همهٔ رسم‌ها","M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"]];
-function toolIcon(path){return '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';}
+function toolIcon(path){return '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';}
 function renderToolbar(){
   $("toolbar").innerHTML=TOOLS.map(function(t){
     var on=(t[0]===chart.tool)||(t[0]==="magnet"&&chart.magnet)||(t[0]==="list"&&chart.showList);
@@ -1671,9 +1908,37 @@ function renderToolbar(){
   $("zoom-reset").innerHTML=toolIcon("M4 10a8 8 0 1 1 2 6M4 4v6h6");
 }
 var clearArm=false;
+var TOOL_HINTS={
+ pan:"<b>دست:</b> چارت را بکش تا جابه‌جا شوی؛ روی رسم بزن تا انتخاب شود؛ روی خط‌ها و برچسب‌های چارت (PDH، BOS…) بزن تا توضیحشان بیاید.",
+ trend:"<b>خط روند:</b> نقطهٔ اول را بزن، بعد نقطهٔ دوم را بزن — یا بکش و رها کن. با آهن‌ربا دقیق روی سقف/کف کندل می‌نشیند.",
+ ray:"<b>پرتو:</b> نقطهٔ اول و دوم را بزن (یا بکش)؛ خط تا لبهٔ چارت ادامه پیدا می‌کند.",
+ hline:"<b>خط افقی:</b> فقط یک ضربه روی قیمت موردنظر بزن.",
+ rect:"<b>ناحیه:</b> گوشهٔ اول را بزن، بعد گوشهٔ دوم را بزن — یا بکش و رها کن.",
+ fib:"<b>فیبوناچی:</b> شروع موج را بزن، بعد پایان موج را بزن؛ سطح‌های 38.2، 50، 61.8 و 70.5٪ مهم‌ترین‌اند.",
+ channel:"<b>کانال موازی:</b> دو نقطهٔ خط اول را بزن، بعد با ضربهٔ سوم پهنای کانال را مشخص کن.",
+ measure:"<b>اندازه‌گیری:</b> نقطهٔ شروع و پایان را بزن تا فاصله به قیمت، پیپ و درصد دیده شود.",
+ long:"<b>پوزیشن لانگ:</b> روی چارت بزن تا گذاشته شود؛ بعد دسته‌های TP، ورود و SL را جدا بکش.",
+ short:"<b>پوزیشن شورت:</b> روی چارت بزن تا گذاشته شود؛ بعد دسته‌های TP، ورود و SL را جدا بکش.",
+ text:"<b>متن:</b> روی چارت بزن و متنت را بنویس."};
+function renderDrawHint(){
+  var box=$("drawhint");if(!box)return;
+  var pending=chart.pendingDraw;
+  var txt=pending
+    ?(pending.type==="channel"&&pending._stage===3
+      ?"<b>کانال:</b> حالا یک ضربه بزن تا پهنای کانال مشخص شود."
+      :"<b>نقطهٔ اول ثبت شد.</b> حالا نقطهٔ دوم را روی چارت بزن تا رسم کامل شود.")
+    :(TOOL_HINTS[chart.tool]||TOOL_HINTS.pan);
+  box.innerHTML="<span style='flex:1'>"+txt+"</span>"+
+    (pending?'<button type="button" id="draw-cancel" aria-label="لغو رسم">لغو رسم</button>':"");
+  var cb=$("draw-cancel");
+  if(cb)cb.addEventListener("click",function(){cancelPendingDraw();});
+}
+function cancelPendingDraw(){
+  chart.pendingDraw=null;chart.draft=null;renderDrawHint();drawChart();
+}
 function pickTool(tool){
   cancelInertia();
-  if(tool==="magnet"){chart.magnet=!chart.magnet;renderToolbar();return;}
+  if(tool==="magnet"){chart.magnet=!chart.magnet;chart.settings.magnet=chart.magnet;saveSettings();renderToolbar();renderChartSettings();return;}
   if(tool==="undo"){
     var prev=chart.undoStack.pop();
     if(prev!=null){chart.drawings[chart.symbol]=JSON.parse(prev);chart.selectedId=null;saveDrawings();drawChart();renderEditBar();renderDrawList();}
@@ -1685,7 +1950,8 @@ function pickTool(tool){
     if(!clearArm){clearArm=true;$("chartnote").innerHTML='<span class="red" style="font-weight:900">همهٔ رسم‌های '+esc(assetOf(chart.symbol).nameFa)+' پاک شود؟ دوباره روی سطل بزن تا پاک شود.</span>';setTimeout(function(){clearArm=false;renderChartNote();},4000);return;}
     clearArm=false;pushUndo();chart.drawings[chart.symbol]=[];chart.selectedId=null;saveDrawings();drawChart();renderEditBar();renderDrawList();renderChartNote();return;
   }
-  chart.tool=tool;chart.selectedId=null;renderToolbar();renderEditBar();drawChart();
+  chart.tool=tool;chart.selectedId=null;chart.pendingDraw=null;chart.draft=null;
+  renderToolbar();renderEditBar();renderDrawHint();drawChart();
 }
 function renderChartNote(){
   var a=assetOf(chart.symbol);
@@ -1704,6 +1970,8 @@ function syncChartAsset(){
     pickAsset(b.getAttribute("data-casset"));syncChartAsset();
     if(chart.mode==="own")loadCandles();else loadTV(true);
   });});
+  var tvOpen=$("tv-open-main");
+  if(tvOpen)tvOpen.href="https://www.tradingview.com/chart/?symbol="+encodeURIComponent(assetOf(chart.symbol).tv);
   $("mode-own").className=chart.mode==="own"?"on":"";
   $("mode-tv").className=chart.mode==="tv"?"on":"";
   $("ownchart").hidden=chart.mode!=="own";
@@ -1976,68 +2244,220 @@ function snapPoint(x,y,r){
   var t=candle?candle.t:timeOfIndex(idx);
   if(chart.magnet&&candle){
     var best=null,bestD=1e9;
-    [candle.o,candle.h,candle.l,candle.c].forEach(function(p){
+    [candle.o,candle.h,candle.l,candle.c].concat(chart._levelPrices||[]).forEach(function(p){
       var d=Math.abs(yOfPrice(p)-y);if(d<bestD){bestD=d;best=p;}
     });
-    if(bestD<16)price=best;
+    if(bestD<24)price=best;
   }
   return{t:t,price:price,index:ci};
 }
-/* ---- SMC ---- */
-function computeSMC(){
-  var c=chart.candles,out={lines:[],zones:[]};
-  if(c.length<20)return out;
+/* ---- SMC / ICT analysis + important levels ----
+   All derived from the loaded candles. Cached: recomputed only when the
+   candle set, timeframe, symbol or sensitivity changes. */
+var smcCache={key:"",val:null};
+function swingPoints(c,depth){
   var swings=[];
-  for(var i=3;i<c.length-3;i++){
+  for(var i=depth;i<c.length-depth;i++){
     var isHigh=true,isLow=true;
-    for(var k=1;k<=3;k++){
+    for(var k=1;k<=depth;k++){
       if(c[i].h<c[i-k].h||c[i].h<c[i+k].h)isHigh=false;
       if(c[i].l>c[i-k].l||c[i].l>c[i+k].l)isLow=false;
     }
     if(isHigh)swings.push({i:i,type:"high",price:c[i].h});
     if(isLow)swings.push({i:i,type:"low",price:c[i].l});
   }
+  return swings;
+}
+function computeSMC(){
+  var c=chart.candles;
+  var key=chart.symbol+"|"+chart.tf+"|"+c.length+"|"+(c.length?c[c.length-1].t+":"+c[c.length-1].c:"")+"|"+chart.settings.sensitivity;
+  if(smcCache.key===key&&smcCache.val)return smcCache.val;
+  var out={lines:[],zones:[],swings:[],premium:null,sweeps:[],killzones:[]};
+  if(c.length<20){smcCache={key:key,val:out};return out;}
+  var swings=swingPoints(c,chart.settings.sensitivity);
+  out.swings=swings;
   /* BOS / CHoCH */
   var trend=0,breaks=[];
-  swings.forEach(function(s){
-    for(var j=s.i+1;j<c.length;j++){
-      var broke=s.type==="high"?c[j].c>s.price:c[j].c<s.price;
+  swings.forEach(function(sw){
+    for(var j=sw.i+1;j<c.length;j++){
+      var broke=sw.type==="high"?c[j].c>sw.price:c[j].c<sw.price;
       if(broke){
-        var dir=s.type==="high"?1:-1;
-        breaks.push({from:s.i,to:j,price:s.price,dir:dir,label:trend!==0&&dir!==trend?"CHoCH":"BOS"});
+        var dir=sw.type==="high"?1:-1;
+        breaks.push({from:sw.i,to:j,price:sw.price,dir:dir,label:trend!==0&&dir!==trend?"CHoCH":"BOS"});
         trend=dir;break;
       }
     }
   });
+  out.trend=trend;
   breaks.slice(-6).forEach(function(b){
-    out.lines.push({kind:"bos",x1:b.from,x2:b.to,price:b.price,label:b.label,color:b.dir>0?"#16c784":"#ea3943"});
+    out.lines.push({kind:"bos",x1:b.from,x2:b.to,price:b.price,label:b.label,color:b.dir>0?"#16c784":"#ea3943",term:b.label==="CHoCH"?"choch":"bos"});
     /* order block: last opposite candle before the break leg */
     for(var j=b.to;j>Math.max(0,b.to-12);j--){
       var cd=c[j],opp=b.dir>0?cd.c<cd.o:cd.c>cd.o;
-      if(opp){out.zones.push({kind:"ob",x1:j,x2:Math.min(c.length-1,j+40),top:cd.h,bottom:cd.l,label:"OB",color:b.dir>0?"rgba(22,199,132,":"rgba(234,57,67,"});break;}
+      if(opp){
+        /* breaker/mitigation: price later closed through the block */
+        var broken=false;
+        for(var m=j+1;m<c.length;m++){if(b.dir>0?c[m].c<cd.l:c[m].c>cd.h){broken=true;break;}}
+        out.zones.push({kind:broken?"breaker":"ob",x1:j,x2:Math.min(c.length-1,j+40),top:cd.h,bottom:cd.l,
+          label:broken?"Breaker":"OB",term:broken?"breaker":"ob",
+          color:b.dir>0?"rgba(22,199,132,":"rgba(234,57,67,"});
+        break;
+      }
     }
   });
-  /* FVG */
+  /* FVG (mitigated ones are dropped unless breaker/mitigation display is on) */
   var fvgs=[];
   for(var i2=2;i2<c.length;i2++){
-    if(c[i2].l>c[i2-2].h)fvgs.push({x1:i2-1,top:c[i2].l,bottom:c[i2-2].h,color:"rgba(59,130,246,"});
-    else if(c[i2].h<c[i2-2].l)fvgs.push({x1:i2-1,top:c[i2-2].l,bottom:c[i2].h,color:"rgba(214,177,94,"});
+    if(c[i2].l>c[i2-2].h)fvgs.push({x1:i2-1,top:c[i2].l,bottom:c[i2-2].h,dir:1,color:"rgba(59,130,246,"});
+    else if(c[i2].h<c[i2-2].l)fvgs.push({x1:i2-1,top:c[i2-2].l,bottom:c[i2].h,dir:-1,color:"rgba(214,177,94,"});
   }
-  fvgs.slice(-6).forEach(function(f){
-    out.zones.push({kind:"fvg",x1:f.x1,x2:Math.min(c.length-1,f.x1+40),top:f.top,bottom:f.bottom,label:"FVG",color:f.color});
+  fvgs.slice(-10).forEach(function(f){
+    var mitigated=false;
+    for(var m=f.x1+2;m<c.length;m++){
+      if(f.dir>0?c[m].l<=f.bottom:c[m].h>=f.top){mitigated=true;break;}
+    }
+    f.mitigated=mitigated;
   });
-  /* liquidity: near-equal swing highs/lows */
+  fvgs.filter(function(f){return !f.mitigated;}).slice(-5).forEach(function(f){
+    out.zones.push({kind:"fvg",x1:f.x1,x2:Math.min(c.length-1,f.x1+40),top:f.top,bottom:f.bottom,label:"FVG",term:"fvg",color:f.color});
+  });
+  fvgs.filter(function(f){return f.mitigated;}).slice(-3).forEach(function(f){
+    out.zones.push({kind:"breaker",x1:f.x1,x2:Math.min(c.length-1,f.x1+40),top:f.top,bottom:f.bottom,label:"FVG پرشده",term:"mitigation",color:"rgba(154,163,181,"});
+  });
+  /* liquidity: near-equal swing highs/lows (EQH/EQL) */
   var liq=[];
   ["high","low"].forEach(function(type){
-    var list=swings.filter(function(s){return s.type===type;});
+    var list=swings.filter(function(sw){return sw.type===type;});
     for(var i3=1;i3<list.length;i3++){
       var p1=list[i3-1],p2=list[i3];
-      if(Math.abs(p1.price-p2.price)/p1.price<0.0012)liq.push({x1:p1.i,x2:p2.i,price:(p1.price+p2.price)/2});
+      if(Math.abs(p1.price-p2.price)/p1.price<0.0012)liq.push({x1:p1.i,x2:p2.i,price:(p1.price+p2.price)/2,type:type});
     }
   });
   liq.slice(-4).forEach(function(l){
-    out.lines.push({kind:"liq",x1:l.x1,x2:Math.min(c.length-1,l.x2+25),price:l.price,label:"نقدینگی",color:"#d6b15e"});
+    out.lines.push({kind:"liq",x1:l.x1,x2:Math.min(c.length-1,l.x2+25),price:l.price,
+      label:l.type==="high"?"نقدینگی EQH":"نقدینگی EQL",term:"liquidity",color:"#d6b15e"});
   });
+  /* liquidity sweep / Judas swing: wick beyond a swing, close back inside.
+     A sweep in the first 2 hours of London/New York is labelled Judas. */
+  var sweeps=[];
+  swings.slice(-14).forEach(function(sw){
+    for(var j=sw.i+1;j<Math.min(c.length,sw.i+60);j++){
+      var swept=sw.type==="high"?(c[j].h>sw.price&&c[j].c<sw.price):(c[j].l<sw.price&&c[j].c>sw.price);
+      if(swept){sweeps.push({i:j,type:sw.type,price:sw.type==="high"?c[j].h:c[j].l});break;}
+      if(sw.type==="high"?c[j].c>sw.price:c[j].c<sw.price)break; /* real break, not a sweep */
+    }
+  });
+  sweeps.slice(-4).forEach(function(sw){
+    var t=c[sw.i].t,judas=false;
+    sessionOccurrences(t-3*3600000,t+3600000).forEach(function(o){
+      if((o.s.id==="london"||o.s.id==="newyork")&&t>=o.open&&t<o.open+2*3600000)judas=true;
+    });
+    out.sweeps.push({i:sw.i,type:sw.type,price:sw.price,judas:judas,
+      label:judas?"Judas":"Sweep",term:judas?"judas":"sweep"});
+  });
+  /* premium / discount of the current dealing range (latest swing H/L) */
+  var lastHigh=null,lastLow=null;
+  swings.forEach(function(sw){if(sw.type==="high")lastHigh=sw;else lastLow=sw;});
+  if(lastHigh&&lastLow&&lastHigh.price>lastLow.price){
+    out.premium={x1:Math.min(lastHigh.i,lastLow.i),top:lastHigh.price,bottom:lastLow.price,
+      eq:(lastHigh.price+lastLow.price)/2};
+  }
+  smcCache={key:key,val:out};
+  return out;
+}
+/* ICT kill zones (New York local time): Asia 20–24, London 02–05,
+   New York 07–10, New York PM 13:30–16. Returned for [t0,t1]. */
+var KILLZONES=[
+ {id:"asia",fa:"کیل‌زون آسیا",openH:20,openM:0,closeH:24,closeM:0,color:"167,139,250"},
+ {id:"london",fa:"کیل‌زون لندن",openH:2,openM:0,closeH:5,closeM:0,color:"59,130,246"},
+ {id:"ny",fa:"کیل‌زون نیویورک",openH:7,openM:0,closeH:10,closeM:0,color:"245,158,11"},
+ {id:"nypm",fa:"کیل‌زون عصر نیویورک",openH:13,openM:30,closeH:16,closeM:0,color:"234,57,67"}];
+function killZoneOccurrences(t0,t1){
+  var out=[];
+  KILLZONES.forEach(function(kz){
+    var p=tzParts("America/New_York",t0);
+    var startNominal=Date.UTC(p.year,p.month-1,p.day)-2*86400000;
+    var days=Math.ceil((t1-t0)/86400000)+5;
+    for(var i=0;i<days;i++){
+      var nom=new Date(startNominal+i*86400000);
+      var y=nom.getUTCFullYear(),mo=nom.getUTCMonth()+1,d=nom.getUTCDate();
+      var wd=nom.getUTCDay();
+      if(wd===0||wd===6)continue;
+      var open=zonedToUtc("America/New_York",y,mo,d,kz.openH,kz.openM);
+      var close=kz.closeH>=24?zonedToUtc("America/New_York",y,mo,d,23,59)+60000
+                              :zonedToUtc("America/New_York",y,mo,d,kz.closeH,kz.closeM);
+      if(close>t0&&open<t1)out.push({kz:kz,open:open,close:close});
+    }
+  });
+  out.sort(function(a,b){return a.open-b.open;});
+  return out;
+}
+/* important highs/lows from candles: PDH/PDL, PWH/PWL (Kabul calendar),
+   latest session H/L, latest swing H/L, round numbers */
+function computeLevels(){
+  var c=chart.candles,out=[];
+  if(c.length<2)return out;
+  var lv=chart.settings.levels,last=c[c.length-1];
+  function groupHL(pred){
+    var hi=-Infinity,lo=Infinity,n=0;
+    c.forEach(function(cd){if(pred(cd)){hi=Math.max(hi,cd.h);lo=Math.min(lo,cd.l);n++;}});
+    return n?{hi:hi,lo:lo}:null;
+  }
+  if(lv.pd||lv.pw){
+    var todayNum=kabulDayNum(last.t);
+    if(lv.pd){
+      var prevDay=null;
+      for(var dnum=todayNum-1;dnum>=todayNum-7&&!prevDay;dnum--){
+        (function(dn){var g=groupHL(function(cd){return kabulDayNum(cd.t)===dn;});if(g)prevDay=g;})(dnum);
+      }
+      if(prevDay){
+        out.push({price:prevDay.hi,label:"PDH سقف روز قبل",color:"#d6b15e",term:"pdhl",dash:[8,4]});
+        out.push({price:prevDay.lo,label:"PDL کف روز قبل",color:"#d6b15e",term:"pdhl",dash:[8,4]});
+      }
+    }
+    if(lv.pw){
+      function weekStart(dn){var wd=new Date(dn*86400000).getUTCDay();return dn-((wd+6)%7);}
+      var ws=weekStart(todayNum),prevWeek=null;
+      for(var w=1;w<=3&&!prevWeek;w++){
+        (function(start){var g=groupHL(function(cd){var dn=kabulDayNum(cd.t);return dn>=start&&dn<start+7;});if(g)prevWeek=g;})(ws-w*7);
+      }
+      if(prevWeek){
+        out.push({price:prevWeek.hi,label:"PWH سقف هفته قبل",color:"#a855f7",term:"pdhl",dash:[2,4]});
+        out.push({price:prevWeek.lo,label:"PWL کف هفته قبل",color:"#a855f7",term:"pdhl",dash:[2,4]});
+      }
+    }
+  }
+  if(lv.sessionHL){
+    var now=Date.now();
+    SESSIONS.forEach(function(sess){
+      if(!sessionEnabled(sess.id))return;
+      var occs=sessionOccurrences(now-4*86400000,now+3600000).filter(function(o){return o.s.id===sess.id&&o.open<=now;});
+      var occ=occs[occs.length-1];
+      if(!occ)return;
+      var g=groupHL(function(cd){return cd.t>=occ.open&&cd.t<occ.close;});
+      if(g){
+        out.push({price:g.hi,label:"سقف "+sess.short,color:sess.color,term:"pdhl",dash:[5,4],x1t:occ.open,x2t:occ.close});
+        out.push({price:g.lo,label:"کف "+sess.short,color:sess.color,term:"pdhl",dash:[5,4],x1t:occ.open,x2t:occ.close});
+      }
+    });
+  }
+  if(lv.swing){
+    var sw=computeSMC().swings,lastHigh=null,lastLow=null;
+    sw.forEach(function(x){if(x.type==="high")lastHigh=x;else lastLow=x;});
+    if(lastHigh)out.push({price:lastHigh.price,label:"سقف سوئینگ",color:"#93c5fd",term:"swing",dash:[6,4],x1i:lastHigh.i});
+    if(lastLow)out.push({price:lastLow.price,label:"کف سوئینگ",color:"#93c5fd",term:"swing",dash:[6,4],x1i:lastLow.i});
+  }
+  if(lv.round){
+    var span=plot.max-plot.min,price=last.c;
+    if(span>0&&price>0){
+      var rawStep=span/5,pow=Math.pow(10,Math.floor(Math.log10(rawStep))),step=pow;
+      [1,2,2.5,5,10].forEach(function(m){if(Math.abs(m*pow-rawStep)<Math.abs(step-rawStep))step=m*pow;});
+      var startP=Math.ceil(plot.min/step)*step;
+      for(var rp=startP;rp<=plot.max&&out.length<40;rp+=step){
+        out.push({price:rp,label:"عدد رُند",color:"rgba(154,163,181,.8)",term:"swing",dash:[1,5],round:true});
+      }
+    }
+  }
   return out;
 }
 /* ---- drawing render ---- */
@@ -2055,21 +2475,24 @@ function resizeChart(){
   drawChart();
 }
 function drawSessions(ctx,r,pw,ph){
-  var t0=timeOfIndex(r.start),t1=timeOfIndex(r.end);
+  var t0=Math.max(timeOfIndex(r.start),sessionCutoff()),t1=timeOfIndex(r.end);
   if(!(t1>t0))return;
+  var op=chart.settings.sessionOpacity;
   sessionOccurrences(t0,t1).forEach(function(o){
-    var x1=xOfIndex(indexOfTime(o.open),r),x2=xOfIndex(indexOfTime(o.close),r);
+    if(!sessionEnabled(o.s.id))return;
+    if(o.close<=t0)return;
+    var x1=xOfIndex(indexOfTime(Math.max(o.open,t0)),r),x2=xOfIndex(indexOfTime(o.close),r);
     if(x2<0||x1>pw)return;
     var bx1=Math.max(0,x1),bx2=Math.min(pw,x2);
-    ctx.fillStyle=o.s.fill;ctx.fillRect(bx1,0,bx2-bx1,ph);
-    ctx.strokeStyle=o.s.line;ctx.lineWidth=1;ctx.setLineDash([3,4]);
+    ctx.fillStyle="rgba("+o.s.rgb+","+(0.085*op).toFixed(3)+")";ctx.fillRect(bx1,0,bx2-bx1,ph);
+    ctx.strokeStyle="rgba("+o.s.rgb+","+Math.min(0.85,0.5*op).toFixed(3)+")";ctx.lineWidth=1;ctx.setLineDash([3,4]);
     [x1,x2].forEach(function(x){
       if(x>0&&x<pw){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,ph);ctx.stroke();}
     });
     ctx.setLineDash([]);
     /* label at the top of the range; rows staggered per session so
        overlapping sessions (e.g. London+New York) stay readable */
-    if(bx2-bx1>18){
+    if(chart.settings.sessionLabels&&bx2-bx1>18){
       var idx=SESSIONS.indexOf(o.s);
       ctx.font="800 10px Vazirmatn, Tahoma, sans-serif";
       var label=o.s.short,tw=ctx.measureText(label).width;
@@ -2079,6 +2502,8 @@ function drawSessions(ctx,r,pw,ph){
       ctx.fillRect(cx-tw/2-5,y-10,tw+10,14);
       ctx.fillStyle=o.s.color;ctx.textAlign="center";
       ctx.fillText(label,cx,y+1);
+      chart._featureHits.push({x1:bx1,x2:bx2,y:y,term:"killzone",title:"سشن "+o.s.fa,
+        text:"محدودهٔ رنگی سشن "+o.s.fa+" است: از "+kabulHM(o.open)+" تا "+kabulHM(o.close)+" به وقت کابل. در این ساعت معامله‌گران آن منطقه فعال‌اند و نقدینگی و نوسان بیشتر است."});
     }
   });
 }
@@ -2096,6 +2521,7 @@ function drawChart(){
     return;
   }
   var r=computeScale(),pw=plot.w-plot.axisW,ph=plot.h-plot.timeH;
+  chart._featureHits=[];chart._levelPrices=[];
   updateGoLatest();
   /* clip candles/drawings to the plot area so panning past the edges never
      paints over the axes */
@@ -2122,16 +2548,56 @@ function drawChart(){
   /* session shading under everything (anchored to time via indexOfTime,
      so it tracks pan/zoom/timeframe/fullscreen exactly) */
   if(chart.showSessions)drawSessions(ctx,r,pw,ph);
-  /* SMC zones under candles */
   var smc=computeSMC();
+  /* ICT kill zones (same day-range limit as sessions, to stay clean) */
+  if(chart.smc.killzone){
+    var kzT0=Math.max(timeOfIndex(r.start),sessionCutoff()),kzT1=timeOfIndex(r.end);
+    if(kzT1>kzT0)killZoneOccurrences(kzT0,kzT1).forEach(function(o){
+      var kx1=Math.max(0,xOfIndex(indexOfTime(Math.max(o.open,kzT0)),r));
+      var kx2=Math.min(pw,xOfIndex(indexOfTime(o.close),r));
+      if(kx2<0||kx1>pw||kx2-kx1<3)return;
+      ctx.fillStyle="rgba("+o.kz.color+",.13)";ctx.fillRect(kx1,0,kx2-kx1,ph);
+      ctx.strokeStyle="rgba("+o.kz.color+",.65)";ctx.lineWidth=1;ctx.setLineDash([2,3]);
+      [kx1,kx2].forEach(function(x){if(x>0&&x<pw){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,ph);ctx.stroke();}});
+      ctx.setLineDash([]);
+      if(kx2-kx1>34){
+        ctx.font="800 10px Vazirmatn, Tahoma, sans-serif";ctx.textAlign="center";
+        var kl=o.kz.fa,ktw=ctx.measureText(kl).width;
+        var kcx=clampNum((kx1+kx2)/2,ktw/2+6,Math.max(ktw/2+6,pw-ktw/2-6));
+        ctx.fillStyle="rgba(13,17,25,.78)";ctx.fillRect(kcx-ktw/2-5,ph-24,ktw+10,15);
+        ctx.fillStyle="rgb("+o.kz.color+")";ctx.fillText(kl,kcx,ph-13);
+        chart._featureHits.push({x1:kx1,x2:kx2,y:ph-17,term:"killzone",title:o.kz.fa,
+          text:o.kz.fa+": از "+kabulHM(o.open)+" تا "+kabulHM(o.close)+" به وقت کابل. ساعت‌هایی که پول هوشمند معمولاً حرکت اصلی را شروع می‌کند؛ ورودها را بیشتر در این بازه‌ها برنامه‌ریزی کن."});
+      }
+    });
+  }
+  /* premium / discount dealing range */
+  if(chart.smc.premium&&smc.premium){
+    var pr=smc.premium,px1=Math.max(0,xOfIndex(pr.x1,r));
+    var yTop=yOfPrice(pr.top),yEq=yOfPrice(pr.eq),yBot=yOfPrice(pr.bottom);
+    ctx.fillStyle="rgba(234,57,67,.07)";ctx.fillRect(px1,Math.max(0,yTop),pw-px1,Math.max(0,Math.min(ph,yEq)-Math.max(0,yTop)));
+    ctx.fillStyle="rgba(22,199,132,.07)";ctx.fillRect(px1,Math.max(0,yEq),pw-px1,Math.max(0,Math.min(ph,yBot)-Math.max(0,yEq)));
+    ctx.strokeStyle="rgba(245,240,230,.55)";ctx.setLineDash([7,5]);ctx.lineWidth=1.2;
+    if(yEq>0&&yEq<ph){ctx.beginPath();ctx.moveTo(px1,yEq);ctx.lineTo(pw,yEq);ctx.stroke();}
+    ctx.setLineDash([]);
+    ctx.font="800 11px Vazirmatn, Tahoma, sans-serif";ctx.textAlign="left";
+    if(yTop>-10&&yEq>16){ctx.fillStyle="#f87171";ctx.fillText("Premium گران",px1+8,clampNum((yTop+yEq)/2+4,14,ph-4));}
+    if(yBot<ph+10&&yEq<ph-16){ctx.fillStyle="#4ade80";ctx.fillText("Discount ارزان",px1+8,clampNum((yEq+yBot)/2+4,14,ph-4));}
+    if(yEq>0&&yEq<ph){ctx.fillStyle="#f5f0e6";ctx.fillText("EQ 50%",px1+8,yEq-6);
+      chart._featureHits.push({x1:px1,x2:pw,y:yEq,term:"premium",title:"Premium / Discount",
+        text:"نیمهٔ بالای محدوده Premium (گران) و نیمهٔ پایین Discount (ارزان) است؛ خط وسط EQ یعنی تعادل ۵۰٪. برای خرید در Discount و برای فروش در Premium دنبال ورود بگرد."});}
+  }
+  /* SMC zones under candles */
   smc.zones.forEach(function(z){
-    if((z.kind==="ob"&&!chart.smc.ob)||(z.kind==="fvg"&&!chart.smc.fvg))return;
+    if((z.kind==="ob"&&!chart.smc.ob)||(z.kind==="fvg"&&!chart.smc.fvg)||(z.kind==="breaker"&&!chart.smc.breaker))return;
     var x1=xOfIndex(z.x1,r),x2=xOfIndex(z.x2,r),y1=yOfPrice(z.top),y2=yOfPrice(z.bottom);
     if(x2<0||x1>pw)return;
     ctx.fillStyle=z.color+"0.13)";ctx.fillRect(x1,y1,x2-x1,Math.max(2,y2-y1));
     ctx.strokeStyle=z.color+"0.45)";ctx.strokeRect(x1,y1,x2-x1,Math.max(2,y2-y1));
     ctx.fillStyle=z.color+"0.95)";ctx.font="800 11px Vazirmatn, Tahoma, sans-serif";ctx.textAlign="center";
     ctx.fillText(z.label,clampNum((x1+x2)/2,24,Math.max(24,pw-24)),clampNum((y1+y2)/2+4,14,ph-4));
+    chart._featureHits.push({x1:Math.max(0,x1),x2:Math.min(pw,x2),y:clampNum((y1+y2)/2,0,ph),term:z.term||"ob",
+      title:z.label+" · "+fmt(z.bottom,a.decimals)+" تا "+fmt(z.top,a.decimals)});
   });
   /* candles */
   var spacing=pw/chart.view.count,bodyW=clampNum(spacing*0.65,1,36);
@@ -2151,6 +2617,41 @@ function drawChart(){
     ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x2,y);ctx.stroke();ctx.setLineDash([]);
     ctx.fillStyle=l.color;ctx.font="800 11px Vazirmatn, Tahoma, sans-serif";ctx.textAlign="center";
     if(y>-6&&y<ph+14)ctx.fillText(l.label,clampNum((x1+x2)/2,30,Math.max(30,pw-30)),y-5);
+    if(y>0&&y<ph)chart._featureHits.push({x1:Math.max(0,x1),x2:Math.min(pw,x2),y:y,term:l.term||"bos",
+      title:l.label+" · "+fmt(l.price,a.decimals)});
+  });
+  /* liquidity sweep / Judas markers */
+  if(chart.smc.sweep)smc.sweeps.forEach(function(sw){
+    var sx=xOfIndex(sw.i,r),sy=yOfPrice(sw.price);
+    if(sx<0||sx>pw||sy<-20||sy>ph+20)return;
+    var above=sw.type==="high";
+    ctx.fillStyle=sw.judas?"#f59e0b":"#d6b15e";
+    ctx.beginPath();
+    if(above){ctx.moveTo(sx,sy-14);ctx.lineTo(sx-6,sy-24);ctx.lineTo(sx+6,sy-24);}
+    else{ctx.moveTo(sx,sy+14);ctx.lineTo(sx-6,sy+24);ctx.lineTo(sx+6,sy+24);}
+    ctx.closePath();ctx.fill();
+    ctx.font="800 10px Vazirmatn, Tahoma, sans-serif";ctx.textAlign="center";
+    ctx.fillText(sw.label,clampNum(sx,26,Math.max(26,pw-26)),above?sy-28:sy+38);
+    chart._featureHits.push({x1:sx-16,x2:sx+16,y:sy,term:sw.term,title:sw.label+" · "+fmt(sw.price,a.decimals)});
+  });
+  /* important highs/lows: PDH/PDL, PWH/PWL, session & swing H/L, round numbers */
+  computeLevels().forEach(function(lv){
+    var y=yOfPrice(lv.price);
+    chart._levelPrices.push(lv.price);
+    if(y<0||y>ph)return;
+    var lx1=lv.x1t!=null?xOfIndex(indexOfTime(lv.x1t),r):lv.x1i!=null?xOfIndex(lv.x1i,r):0;
+    var lx2=lv.x2t!=null?Math.min(pw,xOfIndex(indexOfTime(lv.x2t),r)):pw;
+    lx1=clampNum(lx1,0,pw);
+    if(lx2-lx1<8)lx2=pw;
+    ctx.strokeStyle=lv.color;ctx.lineWidth=lv.round?1:1.4;ctx.setLineDash(lv.dash||[]);
+    ctx.beginPath();ctx.moveTo(lx1,y);ctx.lineTo(lx2,y);ctx.stroke();ctx.setLineDash([]);
+    var txt=lv.label+" "+fmt(lv.price,a.decimals);
+    ctx.font="800 10.5px Vazirmatn, Tahoma, sans-serif";
+    var tw=ctx.measureText(txt).width;
+    var tx=clampNum(lx2-tw-14,4,Math.max(4,pw-tw-14));
+    ctx.fillStyle="rgba(13,17,25,.82)";ctx.fillRect(tx-4,y-19,tw+8,15);
+    ctx.fillStyle=lv.color;ctx.textAlign="left";ctx.fillText(txt,tx,y-8);
+    chart._featureHits.push({x1:lx1,x2:lx2,y:y,term:lv.term||"pdhl",title:txt});
   });
   /* last price line */
   var last=chart.candles[chart.candles.length-1],ly=last?yOfPrice(last.c):-1;
@@ -2228,7 +2729,7 @@ function posMetrics(d){
   if(!(contract>0))contract=a.contractSize;
   var capital=parseNum($("in-capital").value);
   var leverage=parseNum($("in-lev").value);
-  function pnl(dist){return dist*contract*d.lot/(a.quoteJpy&&entry>0?entry:1);}
+  function pnl(dist,exitPrice){return dist*contract*d.lot/(a.quoteJpy&&exitPrice>0?exitPrice:1);}
   /* liquidation from the calculator's capital balance + leverage and
      this position's entry and lot (cross margin, 50% stop-out) */
   var liq=liquidation({sign:sign,entry:entry,lot:d.lot,contractSize:contract,
@@ -2238,7 +2739,7 @@ function posMetrics(d){
     rr:slDist>0?tpDist/slDist:NaN,
     tpPips:tpDist/a.pipSize,slPips:slDist/a.pipSize,
     tpPct:entry>0?tpDist/entry*100:NaN,slPct:entry>0?slDist/entry*100:NaN,
-    profit:pnl(tpDist),loss:-pnl(slDist)};
+    profit:pnl(tpDist,tp),loss:-pnl(slDist,sl)};
 }
 /* Set ONE position price, clamped so TP/entry/SL can never cross.
    Pure apart from mutating d, so the drag rules are testable alone. */
@@ -2345,6 +2846,36 @@ function drawOne(ctx,d,r,selected){
   var p1=pointXY(d.p1,r),p2=d.p2?pointXY(d.p2,r):p1;
   if(d.type==="trend"||d.type==="measure"){
     ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();
+  }else if(d.type==="ray"){
+    var dx=p2.x-p1.x,dy=p2.y-p1.y;
+    var ex=p2.x,ey=p2.y;
+    if(Math.abs(dx)>0.01){var tt=((dx>0?pw:0)-p1.x)/dx;ex=p1.x+dx*tt;ey=p1.y+dy*tt;}
+    ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(ex,ey);ctx.stroke();
+  }else if(d.type==="fib"){
+    var fx1=Math.min(p1.x,p2.x),fx2=Math.max(p1.x,p2.x,p1.x+70);
+    var levels=[[0,"0"],["0.236","23.6"],["0.382","38.2"],[0.5,"50"],["0.618","61.8"],["0.705","70.5"],["0.786","78.6"],[1,"100"]];
+    ctx.font="800 10.5px Vazirmatn, Tahoma, sans-serif";ctx.textAlign="left";
+    levels.forEach(function(L){
+      var pr=d.p1.price+(d.p2.price-d.p1.price)*Number(L[0]),fy=yOfPrice(pr);
+      ctx.strokeStyle=L[0]===0.5||L[0]==="0.618"?"#d6b15e":(d.color||"#3b82f6");
+      ctx.lineWidth=L[0]===0.5||L[0]==="0.618"?1.8:1.1;
+      ctx.setLineDash(d.dashed||L[0]==="0.236"||L[0]==="0.705"?[5,4]:[]);
+      ctx.beginPath();ctx.moveTo(fx1,fy);ctx.lineTo(fx2,fy);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle=ctx.strokeStyle;
+      ctx.fillText(L[1]+"%  "+fmt(pr,a.decimals),fx1+4,fy-3);
+    });
+    ctx.strokeStyle=d.color||"#d6b15e";ctx.lineWidth=1;ctx.setLineDash([3,4]);
+    ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();ctx.setLineDash([]);
+  }else if(d.type==="channel"){
+    var p3=d.p3?pointXY(d.p3,r):{x:p1.x,y:p1.y+(p2.y-p1.y)*0+40};
+    var ox=p3.x-p1.x,oy=p3.y-p1.y;
+    ctx.globalAlpha=0.10;ctx.beginPath();
+    ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.lineTo(p2.x+ox,p2.y+oy);ctx.lineTo(p1.x+ox,p1.y+oy);
+    ctx.closePath();ctx.fill();ctx.globalAlpha=1;
+    ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(p1.x+ox,p1.y+oy);ctx.lineTo(p2.x+ox,p2.y+oy);ctx.stroke();
+    ctx.setLineDash([5,4]);ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(p1.x+ox/2,p1.y+oy/2);ctx.lineTo(p2.x+ox/2,p2.y+oy/2);ctx.stroke();ctx.setLineDash([]);
   }else if(d.type==="hline"){
     ctx.beginPath();ctx.moveTo(0,p1.y);ctx.lineTo(pw,p1.y);ctx.stroke();
   }else if(d.type==="rect"){
@@ -2374,10 +2905,14 @@ function drawOne(ctx,d,r,selected){
     ctx.fillStyle=d.color||"#d6b15e";ctx.textAlign="left";ctx.fillText(label,lx,ly+1);
   }
   if(selected&&d.type!=="text"){
-    [p1,p2].forEach(function(p){
+    var handles=[p1,p2];
+    if(d.type==="channel"&&d.p3)handles.push(pointXY(d.p3,r));
+    handles.forEach(function(p){
       if(d.type==="hline"&&p===p2)return;
-      ctx.beginPath();ctx.arc(d.type==="hline"?pw/2:p.x,p.y,7,0,Math.PI*2);
-      ctx.fillStyle="#fff";ctx.fill();ctx.strokeStyle=d.color||"#d6b15e";ctx.lineWidth=2;ctx.stroke();
+      ctx.beginPath();ctx.arc(d.type==="hline"?pw/2:p.x,p.y,11,0,Math.PI*2);
+      ctx.fillStyle="#fff";ctx.fill();ctx.strokeStyle=d.color||"#d6b15e";ctx.lineWidth=2.5;ctx.stroke();
+      ctx.beginPath();ctx.arc(d.type==="hline"?pw/2:p.x,p.y,3,0,Math.PI*2);
+      ctx.fillStyle=d.color||"#d6b15e";ctx.fill();
     });
   }
   ctx.restore();
@@ -2385,7 +2920,7 @@ function drawOne(ctx,d,r,selected){
 
 /* ---- drawing edit bar + list ---- */
 var DRAW_COLORS=["#d6b15e","#16c784","#ea3943","#3b82f6","#a855f7","#f5f0e6"];
-var TYPE_FA={trend:"خط روند",hline:"خط افقی",rect:"ناحیه",measure:"اندازه‌گیری",text:"متن",long:"پوزیشن لانگ (خرید)",short:"پوزیشن شورت (فروش)"};
+var TYPE_FA={trend:"خط روند",ray:"پرتو",hline:"خط افقی",rect:"ناحیه",fib:"فیبوناچی",channel:"کانال موازی",measure:"اندازه‌گیری",text:"متن",long:"پوزیشن لانگ (خرید)",short:"پوزیشن شورت (فروش)"};
 function selectedDrawing(){return drawingsOf().filter(function(d){return d.id===chart.selectedId;})[0]||null;}
 function posReadoutHtml(d){
   var m=posMetrics(d),dec=m.a.decimals;
@@ -2427,6 +2962,7 @@ function bindEditCommon(d){
     var dt=tfMs(chart.tf)*3,dp=(plot.max-plot.min)*0.03;
     copy.p1={t:copy.p1.t+dt,price:copy.p1.price+dp};
     if(copy.p2)copy.p2={t:copy.p2.t+dt,price:copy.p2.price+dp};
+    if(copy.p3)copy.p3={t:copy.p3.t+dt,price:copy.p3.price+dp};
     if(copy.slPrice!=null)copy.slPrice+=dp;
     drawingsOf().push(copy);chart.selectedId=copy.id;saveDrawings();drawChart();renderEditBar();renderDrawList();
   });
@@ -2550,14 +3086,143 @@ function renderDrawList(){
     saveDrawings();drawChart();renderEditBar();renderDrawList();renderChartNote();
   });});
 }
+var SMC_ITEMS=[["bos","BOS / CHoCH"],["ob","اوردر بلاک OB"],["fvg","FVG"],["liq","نقدینگی EQH/EQL"],
+ ["premium","Premium/Discount"],["killzone","کیل‌زون ICT"],["sweep","Sweep / Judas"],["breaker","Breaker / میتیگیشن"]];
 function renderSmcBar(){
-  var items=[["bos","BOS / CHoCH"],["ob","OB"],["fvg","FVG"],["liq","نقدینگی"]];
-  $("smcbar").innerHTML='<span class="small dim" style="font-weight:800">تحلیل خودکار SMC:</span>'+
-    items.map(function(p){return '<button type="button" data-smc="'+p[0]+'" aria-label="نمایش '+p[1]+'" aria-pressed="'+chart.smc[p[0]]+'" class="'+(chart.smc[p[0]]?"on":"")+'">'+p[1]+'</button>';}).join("")+
+  $("smcbar").innerHTML='<span class="small dim" style="font-weight:800">تحلیل خودکار SMC/ICT:</span>'+
+    SMC_ITEMS.map(function(p){return '<button type="button" data-smc="'+p[0]+'" aria-label="نمایش '+p[1]+'" aria-pressed="'+chart.smc[p[0]]+'" class="'+(chart.smc[p[0]]?"on":"")+'">'+p[1]+'</button>';}).join("")+
     '<span class="small dim">برآورد خودکار از روی کندل‌ها؛ قطعی نیست.</span>';
   document.querySelectorAll("[data-smc]").forEach(function(b){b.addEventListener("click",function(){
-    var k=b.getAttribute("data-smc");chart.smc[k]=!chart.smc[k];renderSmcBar();drawChart();
+    var k=b.getAttribute("data-smc");chart.smc[k]=!chart.smc[k];saveSettings();
+    renderSmcBar();renderChartSettings();drawChart();
   });});
+}
+function setToggle(group,key,label){
+  var on=group==="root"?!!chart.settings[key]:!!chart.settings[group][key];
+  return '<button type="button" data-setgroup="'+group+'" data-setkey="'+key+'" aria-pressed="'+on+'" class="'+(on?"on":"")+'">'+(on?"✓ ":"")+label+'</button>';
+}
+function renderChartSettings(){
+  var box=$("settingsbody");if(!box)return;
+  var st=chart.settings;
+  box.innerHTML=
+   '<div class="setgroup"><h4>سشن‌ها روی چارت</h4><div class="chips2">'+
+     setToggle("root","sessionsOn","نمایش سشن‌ها")+
+     SESSIONS.map(function(sess){return setToggle("session",sess.id,sess.short);}).join("")+
+     setToggle("root","sessionLabels","برچسب نام سشن")+
+   '</div><p class="small dim" style="margin:.3rem 0 0">محدودهٔ روزها (امروز / ۲ روز / ۳ روز / همهٔ نما) و شفافیت رنگ در پنل سشن‌های بالای چارت تنظیم می‌شود.</p></div>'+
+   '<div class="setgroup"><h4>سقف و کف‌های مهم</h4><div class="chips2">'+
+     setToggle("levels","pd","PDH/PDL روز قبل")+
+     setToggle("levels","pw","PWH/PWL هفته قبل")+
+     setToggle("levels","sessionHL","سقف/کف سشن‌ها")+
+     setToggle("levels","swing","سقف/کف سوئینگ")+
+     setToggle("levels","round","عددهای رُند")+
+   '</div></div>'+
+   '<div class="setgroup"><h4>تحلیل SMC / ICT</h4><div class="chips2">'+
+     SMC_ITEMS.map(function(p){return setToggle("smc",p[0],p[1]);}).join("")+
+   '</div></div>'+
+   '<div class="setgroup"><h4>رسم و حساسیت</h4><div class="chips2">'+
+     setToggle("root","magnet","آهن‌ربا (چسبیدن به کندل و سطوح مهم)")+
+     [[2,"حساسیت سوئینگ: زیاد"],[3,"حساسیت سوئینگ: معمولی"],[5,"حساسیت سوئینگ: کم"]].map(function(p){
+       var on=st.sensitivity===p[0];
+       return '<button type="button" data-setsens="'+p[0]+'" aria-pressed="'+on+'" class="'+(on?"on":"")+'">'+(on?"✓ ":"")+p[1]+'</button>';
+     }).join("")+
+     '<button type="button" id="settings-reset" aria-label="بازنشانی تنظیمات چارت">بازنشانی تنظیمات چارت</button>'+
+   '</div><p class="small dim" style="margin:.3rem 0 0">حساسیت زیاد یعنی سقف/کف‌های کوچک‌تر هم سوئینگ حساب می‌شوند و نشانه‌ها بیشتر (و شلوغ‌تر) می‌شوند؛ حساسیت کم فقط سوئینگ‌های بزرگ را می‌گیرد.</p></div>';
+  box.querySelectorAll("[data-setgroup]").forEach(function(b){b.addEventListener("click",function(){
+    var g=b.getAttribute("data-setgroup"),k=b.getAttribute("data-setkey");
+    if(g==="root")chart.settings[k]=!chart.settings[k];
+    else chart.settings[g][k]=!chart.settings[g][k];
+    chart.showSessions=chart.settings.sessionsOn!==false;
+    chart.magnet=chart.settings.magnet!==false;
+    saveSettings();renderChartSettings();renderSmcBar();renderToolbar();renderSessions();
+    if(chart.mode==="own")drawChart();
+  });});
+  box.querySelectorAll("[data-setsens]").forEach(function(b){b.addEventListener("click",function(){
+    chart.settings.sensitivity=Number(b.getAttribute("data-setsens"));
+    saveSettings();renderChartSettings();
+    if(chart.mode==="own")drawChart();
+  });});
+  $("settings-reset").addEventListener("click",function(){
+    chart.settings=defaultSettings();chart.smc=chart.settings.smc;
+    chart.showSessions=chart.settings.sessionsOn;chart.magnet=chart.settings.magnet;
+    saveSettings();renderChartSettings();renderSmcBar();renderToolbar();renderSessions();
+    if(chart.mode==="own")drawChart();
+  });
+}
+/* ---- SMC/ICT glossary ---- */
+var GLOSSARY=[
+{key:"smc",fa:"پول هوشمند",en:"SMC — Smart Money Concepts",
+ meaning:"روشی برای خواندن ردپای بانک‌ها و بازیگران بزرگ روی چارت: آن‌ها برای پر کردن سفارش‌های بزرگ به نقدینگی نیاز دارند، پس قیمت را اول به سمت حد ضررهای جمع‌شده می‌برند و بعد در جهت اصلی حرکت می‌دهند.",
+ trade:"جهت کلی را از تایم‌فریم بالا بگیر، نقدینگی را مشخص کن، منتظر جمع‌شدن آن و تأیید تغییر ساختار بمان و در ناحیهٔ OB/FVG وارد شو."},
+{key:"ict",fa:"روش ICT",en:"ICT — Inner Circle Trader",
+ meaning:"روش مایکل هادلستون که SMC از آن گرفته شده؛ بر زمان (کیل‌زون‌ها و سشن‌ها) و قیمت (نقدینگی، FVG، Premium/Discount) با هم تأکید دارد.",
+ trade:"فقط در کیل‌زون لندن یا نیویورک دنبال ستاپ بگرد و ورود را با FVG و نقدینگی ترکیب کن."},
+{key:"bos",fa:"شکست ساختار",en:"BOS — Break of Structure",
+ meaning:"قیمت با بدنهٔ کندل از آخرین سقف سوئینگ (در روند صعودی) یا کف سوئینگ (در روند نزولی) عبور می‌کند؛ یعنی روند فعلی ادامه دارد.",
+ trade:"BOS در جهت بایاس تایم‌فریم بالا تأیید ادامهٔ روند است؛ بعد از آن در پول‌بک به OB/FVG دنبال ورود بگرد، نه وسط حرکت."},
+{key:"choch",fa:"تغییر شخصیت بازار",en:"CHoCH — Change of Character",
+ meaning:"اولین شکست ساختار برخلاف روند قبلی؛ مثلاً در روند صعودی قیمت کف سوئینگ قبلی را می‌شکند. نشانهٔ احتمالی برگشت روند است، نه قطعی.",
+ trade:"بعد از جمع‌شدن نقدینگی و CHoCH در تایم‌فریم پایین، برگشت محتمل‌تر می‌شود؛ با حد ضرر آن‌طرف سوئینگ وارد شو."},
+{key:"ob",fa:"اوردر بلاک",en:"OB — Order Block",
+ meaning:"آخرین کندل مخالف قبل از حرکت قوی و شکست ساختار؛ جایی که سفارش‌های بزرگ پول هوشمند احتمالاً آنجا بوده‌اند و قیمت هنگام برگشت به آن واکنش نشان می‌دهد.",
+ trade:"در پول‌بک به OB هم‌جهت با بایاس وارد شو؛ حد ضرر را آن‌طرف بلاک بگذار. OB بدون شکست ساختار اعتبار کمی دارد."},
+{key:"fvg",fa:"شکاف ارزش منصفانه",en:"FVG — Fair Value Gap",
+ meaning:"فضای خالی بین سایهٔ کندل اول و سوم وقتی کندل وسط با قدرت حرکت کرده؛ بازار معمولاً برمی‌گردد تا بخشی از این شکاف را پر کند (میتیگیشن).",
+ trade:"ورود روی لبهٔ FVG هم‌جهت با روند و در Discount/Premium درست؛ هدف، نقدینگی بعدی است."},
+{key:"liquidity",fa:"نقدینگی",en:"Liquidity — EQH / EQL",
+ meaning:"جایی که سفارش و حد ضرر زیادی جمع شده: سقف‌های برابر (EQH)، کف‌های برابر (EQL)، PDH/PDL و سقف/کف سشن‌ها. قیمت مثل آهن‌ربا به سمت نقدینگی کشیده می‌شود.",
+ trade:"یا منتظر بمان قیمت نقدینگی را جمع کند و بعد برگردد، یا هدف معامله‌ات را روی نقدینگی بعدی بگذار؛ حد ضررت را دقیقاً روی سقف برابر نگذار."},
+{key:"sweep",fa:"جارو کردن نقدینگی",en:"Liquidity Sweep / Stop Hunt",
+ meaning:"قیمت با سایه از سقف یا کف مهم رد می‌شود، حد ضررها را می‌زند و با بدنه برمی‌گردد داخل محدوده. نشانهٔ جمع‌شدن نقدینگی است.",
+ trade:"بعد از Sweep و تأیید CHoCH در جهت مخالف، ورود برگشتی معنا پیدا می‌کند؛ بدون تأیید، سایه به‌تنهایی کافی نیست."},
+{key:"judas",fa:"حرکت فریبندهٔ ابتدای سشن",en:"Judas Swing",
+ meaning:"در ابتدای کیل‌زون لندن یا نیویورک قیمت اول برخلاف جهت اصلی حرکت می‌کند و نقدینگی یک طرف را جمع می‌کند، بعد برمی‌گردد و حرکت اصلی روز را می‌سازد.",
+ trade:"در ساعت اول سشن عجله نکن؛ اگر حرکت اولیه سقف/کف آسیا را زد و برگشت، جهت اصلی احتمالاً برعکس آن است."},
+{key:"premium",fa:"گران / ارزان",en:"Premium / Discount / EQ",
+ meaning:"محدودهٔ معاملاتی (بین آخرین سقف و کف سوئینگ) به دو نیم تقسیم می‌شود: نیمهٔ بالا Premium (گران)، نیمهٔ پایین Discount (ارزان) و خط وسط EQ یعنی تعادل ۵۰٪.",
+ trade:"خرید فقط در Discount و فروش فقط در Premium؛ ورود در EQ یعنی وسط راه و نسبت سود به ضرر ضعیف."},
+{key:"killzone",fa:"کیل‌زون",en:"Kill Zone",
+ meaning:"ساعت‌های پرنوسان روز به وقت نیویورک: آسیا ۲۰ تا ۲۴، لندن ۲ تا ۵ بامداد، نیویورک ۷ تا ۱۰ صبح و عصر نیویورک ۱۳:۳۰ تا ۱۶. روی چارت با ساعت کابل نشان داده می‌شوند.",
+ trade:"ستاپ‌ها را در کیل‌زون لندن و نیویورک جستجو کن؛ بیرون از آن‌ها حرکت‌ها کند و فریبنده‌ترند."},
+{key:"pdhl",fa:"سقف و کف روز/هفته قبل",en:"PDH / PDL / PWH / PWL",
+ meaning:"بالاترین و پایین‌ترین قیمت روز قبل (PDH/PDL) و هفتهٔ قبل (PWH/PWL)؛ از مهم‌ترین جاهای نقدینگی و حمایت/مقاومت‌اند. در این سایت بر اساس روز تقویمی کابل حساب می‌شوند.",
+ trade:"شکست و ماندن بالای PDH یعنی قدرت خریدار؛ سایه‌زدن PDH و برگشت یعنی جمع‌شدن نقدینگی و احتمال برگشت. هدف‌ها را هم می‌توانی روی این سطوح بگذاری."},
+{key:"swing",fa:"سقف و کف سوئینگ",en:"Swing High / Swing Low",
+ meaning:"نقطهٔ چرخش قیمت: کندلی که سقفش از کندل‌های اطراف بالاتر است (سقف سوئینگ) یا کفش پایین‌تر است (کف سوئینگ). ساختار بازار از همین نقاط ساخته می‌شود.",
+ trade:"روند را با توالی سوئینگ‌ها بخوان و حد ضرر را آن‌طرف سوئینگ معتبر بگذار، نه چسبیده به قیمت ورود."},
+{key:"inducement",fa:"تلهٔ ورود زودهنگام",en:"Inducement (IDM)",
+ meaning:"سقف یا کف کوچکی که معامله‌گران خرد را زود وارد می‌کند و حد ضررشان نقدینگی می‌شود؛ پول هوشمند اول آن را می‌زند و بعد به OB/FVG اصلی می‌رسد.",
+ trade:"اگر ورودت خیلی واضح و جلوی چشم همه است، صبر کن؛ ورود عمیق‌تر روی OB/FVG اصلی امن‌تر است."},
+{key:"mitigation",fa:"پر شدن ناحیه",en:"Mitigation",
+ meaning:"برگشت قیمت به داخل OB یا FVG برای پر کردن سفارش‌های باقی‌مانده. وقتی FVG کامل پر شود، دیگر آن ناحیه اعتبار قبلی را ندارد.",
+ trade:"FVG یا OB پرشده را دوباره مثل ناحیهٔ تازه معامله نکن؛ در تنظیمات چارت «Breaker / میتیگیشن» را روشن کن تا این ناحیه‌ها خاکستری دیده شوند."},
+{key:"breaker",fa:"بلاک برگشتی",en:"Breaker Block",
+ meaning:"اوردر بلاکی که قیمت از آن رد شده و حالا در جهت مخالف عمل می‌کند؛ حمایت شکسته‌شده تبدیل به مقاومت می‌شود و برعکس.",
+ trade:"در پول‌بک به Breaker هم‌جهت با ساختار جدید می‌توانی وارد شوی؛ حد ضرر آن‌طرف بلاک."},
+{key:"displacement",fa:"حرکت قدرتی",en:"Displacement",
+ meaning:"کندل‌های بزرگ و پی‌درپی در یک جهت که ساختار را می‌شکنند و FVG می‌سازند؛ نشانهٔ ورود پول هوشمند است.",
+ trade:"OB و FVG فقط وقتی معتبرند که بعدشان Displacement و شکست ساختار آمده باشد."},
+{key:"ote",fa:"ناحیهٔ ورود بهینه",en:"OTE — Optimal Trade Entry",
+ meaning:"محدودهٔ فیبوناچی ۶۲ تا ۷۹٪ اصلاح موج، داخل Discount برای خرید یا Premium برای فروش؛ جایی که ICT ورود را بهینه می‌داند.",
+ trade:"با ابزار فیبوناچی روی چارت موج را اندازه بگیر و ورود را در ۶۱٫۸ تا ۷۰٫۵٪ با تأیید FVG/OB ترکیب کن."},
+{key:"rr",fa:"نسبت سود به ضرر و مدیریت ریسک",en:"Risk : Reward",
+ meaning:"اگر حد ضرر ۱۰ پیپ و حد سود ۲۰ پیپ باشد، نسبت 1:2 است؛ یعنی با بردن نیمی از معامله‌ها هم سود می‌کنی. در هر معامله فقط بخش کوچکی از سرمایه (نیم تا یک درصد) باید در خطر باشد.",
+ trade:"قبل از ورود با ابزار پوزیشن روی چارت نسبت را ببین؛ کمتر از 1:1.5 بود، معامله را رها کن و لات را طوری انتخاب کن که ضرر حد ضرر از یک درصد سرمایه بیشتر نشود."}
+];
+function glossaryTerm(key){
+  for(var i=0;i<GLOSSARY.length;i++)if(GLOSSARY[i].key===key)return GLOSSARY[i];
+  return null;
+}
+function renderGlossary(query){
+  var box=$("glosslist");if(!box)return;
+  var q=String(query||"").trim().toLowerCase();
+  var list=GLOSSARY.filter(function(g){
+    return !q||(g.fa+" "+g.en+" "+g.meaning).toLowerCase().indexOf(q)>=0;
+  });
+  box.innerHTML=list.length?list.map(function(g){
+    return '<details'+(q?' open':"")+'><summary>'+esc(g.fa)+' <span class="en">'+esc(g.en)+'</span></summary>'+
+      '<div class="gbody"><p>'+esc(g.meaning)+'</p><p><b>کاربرد در معامله:</b> '+esc(g.trade)+'</p></div></details>';
+  }).join(""):'<p class="small dim">چیزی پیدا نشد؛ کلمهٔ دیگری بنویس.</p>';
 }
 /* ---- pointer interaction ---- */
 function distToSegment(px,py,x1,y1,x2,y2){
@@ -2593,12 +3258,18 @@ function hitTest(x,y,r){
       continue;
     }
     var p1=pointXY(d.p1,r),p2=d.p2?pointXY(d.p2,r):p1;
-    if(d.type!=="hline"&&Math.hypot(x-p1.x,y-p1.y)<16)return{d:d,part:"p1"};
-    if(d.p2&&d.type!=="hline"&&Math.hypot(x-p2.x,y-p2.y)<16)return{d:d,part:"p2"};
-    if(d.type==="trend"||d.type==="measure"){
-      if(distToSegment(x,y,p1.x,p1.y,p2.x,p2.y)<12)return{d:d,part:"body"};
+    if(d.type!=="hline"&&Math.hypot(x-p1.x,y-p1.y)<24)return{d:d,part:"p1"};
+    if(d.p2&&d.type!=="hline"&&Math.hypot(x-p2.x,y-p2.y)<24)return{d:d,part:"p2"};
+    if(d.type==="channel"&&d.p3){var p3h=pointXY(d.p3,r);if(Math.hypot(x-p3h.x,y-p3h.y)<24)return{d:d,part:"p3"};}
+    if(d.type==="trend"||d.type==="measure"||d.type==="ray"){
+      if(distToSegment(x,y,p1.x,p1.y,p2.x,p2.y)<16)return{d:d,part:"body"};
+    }else if(d.type==="channel"||d.type==="fib"){
+      var minX2=Math.min(p1.x,p2.x)-10,maxX2=Math.max(p1.x,p2.x)+10;
+      var minY2=Math.min(p1.y,p2.y)-14,maxY2=Math.max(p1.y,p2.y)+14;
+      if(d.type==="channel"&&d.p3){var p3b=pointXY(d.p3,r);minY2=Math.min(minY2,p3b.y-14);maxY2=Math.max(maxY2,p3b.y+14);}
+      if(x>=minX2&&x<=maxX2&&y>=minY2&&y<=maxY2)return{d:d,part:"body"};
     }else if(d.type==="hline"){
-      if(Math.abs(y-p1.y)<12)return{d:d,part:"body"};
+      if(Math.abs(y-p1.y)<16)return{d:d,part:"body"};
     }else if(d.type==="rect"){
       var minX=Math.min(p1.x,p2.x),maxX=Math.max(p1.x,p2.x),minY=Math.min(p1.y,p2.y),maxY=Math.max(p1.y,p2.y);
       if(x>=minX-8&&x<=maxX+8&&y>=minY-8&&y<=maxY+8)return{d:d,part:"body"};
@@ -2617,6 +3288,36 @@ function updateOhlc(x,y,r){
     "  O "+fmt(c.o,a.decimals)+"  H "+fmt(c.h,a.decimals)+"  L "+fmt(c.l,a.decimals)+"  C "+fmt(c.c,a.decimals)+
     "  "+(chg>=0?"+":"−")+fmt(Math.abs(chg),2)+"% · "+fmtSignedPips(pips);
 }
+function drawReadout(d){
+  var a=assetOf(chart.symbol),box=$("ohlc");
+  if(!d||!d.p2)return;
+  var diff=d.p2.price-d.p1.price;
+  var bars=Math.abs(Math.round(indexOfTime(d.p2.t)-indexOfTime(d.p1.t)));
+  box.hidden=false;
+  box.textContent=fmt(d.p1.price,a.decimals)+" → "+fmt(d.p2.price,a.decimals)+
+    "  "+(diff>=0?"+":"−")+fmt(Math.abs(diff),a.decimals)+
+    " · "+fmtSignedPips(diff/a.pipSize)+
+    (d.p1.price?" · "+fmt(diff/d.p1.price*100,2)+"%":"")+" · "+bars+" کندل";
+}
+function showFeatureInfo(hit){
+  var box=$("featureinfo");if(!box||!hit)return;
+  var g=glossaryTerm(hit.term);
+  box.hidden=false;
+  box.innerHTML="<b>"+esc(hit.title||"")+"</b><br>"+esc(hit.text||(g?g.meaning:""))+
+    (g&&g.trade?"<br><b>کاربرد در معامله:</b> "+esc(g.trade):"")+
+    ' <button type="button" class="linkbtn" id="feature-close" aria-label="بستن توضیح">بستن</button>';
+  $("feature-close").addEventListener("click",function(){box.hidden=true;});
+}
+function featureTap(x,y){
+  var hits=chart._featureHits||[],best=null,bestD=1e9;
+  hits.forEach(function(h){
+    if(x<h.x1-6||x>h.x2+6)return;
+    var d=Math.abs(y-h.y);
+    if(d<18&&d<bestD){bestD=d;best=h;}
+  });
+  if(best){showFeatureInfo(best);return true;}
+  return false;
+}
 function bindChart(){
   var cv=$("chartcv");
   function pos(e){var rect=cv.getBoundingClientRect();return{x:e.clientX-rect.left,y:e.clientY-rect.top};}
@@ -2632,7 +3333,7 @@ function bindChart(){
     var drag=chart.drag;
     if(drag&&(drag.kind==="move"||drag.kind==="endpoint")){
       var d=drawingsOf().filter(function(x){return x.id===drag.id;})[0];
-      if(d){d.p1=drag.orig.p1;d.p2=drag.orig.p2;if(drag.orig.slPrice!=null)d.slPrice=drag.orig.slPrice;}
+      if(d){d.p1=drag.orig.p1;d.p2=drag.orig.p2;if(drag.orig.p3)d.p3=drag.orig.p3;if(drag.orig.slPrice!=null)d.slPrice=drag.orig.slPrice;}
     }
     if(drag&&drag.kind==="draw")chart.draft=null;
   }
@@ -2695,6 +3396,15 @@ function bindChart(){
       cv.style.cursor="ew-resize";drawChart();return;
     }
     chart.cross=p;updateOhlc(p.x,p.y,r);
+    if(chart.pendingDraw){
+      /* tap-tap drawing: this tap sets the next point (drag to fine-tune) */
+      var ps=snapPoint(p.x,p.y,r),pd=chart.pendingDraw;
+      if(pd.type==="channel"&&pd._stage===3)pd.p3={t:ps.t,price:ps.price};
+      else pd.p2={t:ps.t,price:ps.price};
+      chart.draft=pd;
+      chart.drag={kind:"draw",startX:p.x,startY:p.y,moved:0,downT:performance.now(),tapStep:true};
+      drawChart();return;
+    }
     if(chart.tool==="text"){
       chart.pendingText=snapPoint(p.x,p.y,r);chart.frozenScale=null;
       $("textrow").hidden=false;$("textlabel").value="";$("textlabel").focus();
@@ -2763,9 +3473,17 @@ function bindChart(){
     }
     if(!chart.candles.length)return;
     if(!chart.drag){
-      if(e.pointerType==="mouse"){
+      if(e.pointerType==="mouse"||chart.pendingDraw){
         var r0=computeScale();
-        if(p.x<pw&&p.y<ph){chart.cross=p;updateOhlc(p.x,p.y,r0);}
+        if(p.x<pw&&p.y<ph){
+          chart.cross=p;updateOhlc(p.x,p.y,r0);
+          if(chart.pendingDraw){
+            var hs=snapPoint(p.x,p.y,r0),hd=chart.pendingDraw;
+            if(hd.type==="channel"&&hd._stage===3)hd.p3={t:hs.t,price:hs.price};
+            else hd.p2={t:hs.t,price:hs.price};
+            chart.draft=hd;drawReadout(hd);
+          }
+        }
         else{chart.cross=null;$("ohlc").hidden=true;}
         cv.style.cursor=p.x>=pw?"ns-resize":p.y>=ph?"ew-resize":chart.tool==="pan"?"grab":"crosshair";
         drawChart();
@@ -2810,9 +3528,12 @@ function bindChart(){
         chart.draft.p1={t:s.t,price:s.price};
         chart.draft.p2={t:s.t+drag.posDist.widthMs,price:s.price+sign2*drag.posDist.tpDist};
         chart.draft.slPrice=s.price-sign2*drag.posDist.slDist;
+      }else if(chart.draft.type==="channel"&&chart.draft._stage===3){
+        chart.draft.p3={t:s.t,price:s.price};drawReadout(chart.draft);
       }else{
         chart.draft.p2={t:s.t,price:s.price};
         if(chart.draft.type==="hline")chart.draft.p1={t:s.t,price:s.price};
+        drawReadout(chart.draft);
       }
     }else if(drag.kind==="move"||drag.kind==="endpoint"){
       chart.cross=p;updateOhlc(p.x,p.y,r);
@@ -2847,6 +3568,7 @@ function bindChart(){
           var dp=priceOfY(p.y)-priceOfY(drag.startY);
           d.p1={t:drag.orig.p1.t+dt2,price:drag.orig.p1.price+dp};
           if(d.p2&&drag.orig.p2)d.p2={t:drag.orig.p2.t+dt2,price:drag.orig.p2.price+dp};
+          if(d.p3&&drag.orig.p3)d.p3={t:drag.orig.p3.t+dt2,price:drag.orig.p3.price+dp};
         }
       }
     }
@@ -2865,17 +3587,28 @@ function bindChart(){
     if(remaining.length<2)chart.pinch=null;
     var drag=chart.drag;
     if(drag&&drag.kind==="draw"&&chart.draft){
-      if(!cancelled){
-        var d=chart.draft,r=computeScale(),p1=pointXY(d.p1,r),p2=pointXY(d.p2,r);
+      var d=chart.draft;
+      if(cancelled){chart.draft=null;chart.pendingDraw=null;renderDrawHint();}
+      else{
+        var r=computeScale(),p1=pointXY(d.p1,r),p2=pointXY(d.p2,r);
         var big=isPos(d)||d.type==="hline"||Math.hypot(p2.x-p1.x,p2.y-p1.y)>8;
-        if(big){
-          pushUndo();drawingsOf().push(d);chart.selectedId=d.id;saveDrawings();renderEditBar();renderDrawList();renderChartNote();
+        var twoPoint=["trend","ray","rect","fib","measure","channel"].indexOf(d.type)>=0;
+        if(twoPoint&&!drag.tapStep&&(drag.moved||0)<8){
+          /* simple tap: keep as pending, next tap sets point 2 */
+          chart.pendingDraw=d;chart.draft=d;renderDrawHint();
+        }else if(d.type==="channel"&&d._stage!==3&&!d.p3){
+          d._stage=3;d.p3={t:d.p1.t,price:d.p1.price+(plot.max-plot.min)*0.06};
+          chart.pendingDraw=d;chart.draft=d;renderDrawHint();
+        }else if(big||drag.tapStep){
+          delete d._stage;
+          pushUndo();drawingsOf().push(d);chart.selectedId=d.id;
+          chart.pendingDraw=null;chart.draft=null;
+          saveDrawings();renderEditBar();renderDrawList();renderChartNote();renderDrawHint();
           /* back to the hand tool so the new position's handles can be
              dragged straight away instead of placing another position */
-          if(isPos(d)){chart.tool="pan";renderToolbar();}
-        }
+          if(isPos(d)){chart.tool="pan";renderToolbar();renderDrawHint();}
+        }else{chart.draft=null;chart.pendingDraw=null;renderDrawHint();}
       }
-      chart.draft=null;
     }
     if(drag&&(drag.kind==="move"||drag.kind==="endpoint")){
       saveDrawings();
@@ -2884,6 +3617,7 @@ function bindChart(){
     }
     if(drag&&!cancelled&&(drag.kind==="pan"||drag.kind==="priceAxis"||drag.kind==="timeAxis")){
       var quick=performance.now()-(drag.downT||0)<350;
+      if(drag.kind==="pan"&&(drag.moved||0)<7&&quick)featureTap(drag.startX,drag.startY);
       if((drag.moved||0)<7&&quick)chart.lastTap={t:performance.now(),x:drag.startX,y:drag.startY};
       else if(drag.kind==="pan"&&(drag.moved||0)>=7&&performance.now()-(drag.lastT||0)<90)
         startInertia(drag.vx||0,drag.vy||0);
@@ -2928,6 +3662,12 @@ function bindChart(){
     else if(e.key==="-"||e.key==="_")zoomAt(1/1.3,1/1.3,plotW()/2,plotH()/2,true);
     else if(e.key==="0")resetView();
     else if(e.key==="End")goLatest();
+    else if(e.key==="Escape"){if(chart.pendingDraw)cancelPendingDraw();else{chart.selectedId=null;renderEditBar();drawChart();}}
+    else if((e.key==="Delete"||e.key==="Backspace")&&chart.selectedId!=null){
+      pushUndo();
+      chart.drawings[chart.symbol]=drawingsOf().filter(function(x){return x.id!==chart.selectedId;});
+      chart.selectedId=null;saveDrawings();drawChart();renderEditBar();renderDrawList();renderChartNote();
+    }
     else handled=false;
     if(handled)e.preventDefault();
   });
@@ -2967,11 +3707,25 @@ function bindChart(){
   });
   $("sessiontoggle").addEventListener("click",function(){
     chart.showSessions=!chart.showSessions;
-    store("gh-trade-sessions-v1",chart.showSessions);
-    renderSessions();
+    chart.settings.sessionsOn=chart.showSessions;saveSettings();
+    renderSessions();renderChartSettings();
     if(chart.mode==="own")drawChart();
   });
-  renderToolbar();renderSmcBar();
+  document.querySelectorAll("[data-sessdays]").forEach(function(b){
+    b.addEventListener("click",function(){
+      chart.settings.sessionDays=Number(b.getAttribute("data-sessdays"));
+      saveSettings();renderSessions();
+      if(chart.mode==="own")drawChart();
+    });
+  });
+  $("sessopacity").addEventListener("input",function(){
+    chart.settings.sessionOpacity=Number($("sessopacity").value)/100;
+    saveSettings();
+    if(chart.mode==="own")drawChart();
+  });
+  renderToolbar();renderSmcBar();renderChartSettings();renderDrawHint();renderGlossary("");
+  var gs=$("glosssearch");
+  if(gs)gs.addEventListener("input",function(){renderGlossary(gs.value);});
 }
 /* ---- TradingView widget ---- */
 function renderTvTf(){
@@ -3069,11 +3823,305 @@ function loadTV(force){
   document.head.appendChild(script);
 }
 
+/* ================= trade plan checker =================
+   Impartial scorecard from established trading-book principles:
+   risk 1–2% per trade, R:R at least 1:1.5–2, trade with the higher
+   timeframe trend, enter at a meaningful level, invalidation beyond
+   structure, active-session liquidity, avoid major news, position size
+   fits capital, liquidation safely beyond the stop. Educational only. */
+var PLAN_TAGS=[["smc","SMC"],["ict","ICT"],["pa","پرایس اکشن"],["trend","هم‌جهت روند"],
+ ["sr","حمایت/مقاومت"],["breakout","شکست سطح"],["range","رنج (محدوده‌ای)"],["news","خبر"],["session","سشن فعال"]];
+var planState={dir:"buy",tags:{}};
+function evaluatePlan(plan,ctx){
+  ctx=ctx||{};
+  var a=assetOf(plan.symbol),sign=plan.dir==="buy"?1:-1;
+  var entry=plan.entry,tp=plan.tp,sl=plan.sl;
+  var tpDist=sign*(tp-entry),slDist=sign*(entry-sl);
+  var checks=[],suggestions=[];
+  function add(points,max,ok,title,detail,suggest){
+    checks.push({points:points,max:max,ok:ok,title:title,detail:detail});
+    if(suggest&&(ok===false||points<max*0.6))suggestions.push(suggest);
+  }
+  if(!(entry>0&&tp>0&&sl>0))return{error:"قیمت ورود، حد سود و حد ضرر را کامل وارد کن."};
+  if(tpDist<=0||slDist<=0)return{error:"حد سود و حد ضرر سمت درست نیستند: در خرید حد سود باید بالای ورود و حد ضرر پایین ورود باشد؛ در فروش برعکس."};
+  var rr=tpDist/slDist;
+  var contract=plan.contractSize>0?plan.contractSize:a.contractSize;
+  function pnl(dist,exitPrice){return dist*contract*plan.lot/(a.quoteJpy&&exitPrice>0?exitPrice:1);}
+  var lossUsd=Math.abs(pnl(slDist,sl)),profitUsd=Math.abs(pnl(tpDist,tp));
+  var riskPct=plan.capital>0?lossUsd/plan.capital*100:NaN;
+  /* 1) R:R */
+  add(rr>=2?15:rr>=1.5?11:rr>=1?6:0,15,rr>=1.5,
+    "نسبت سود به ضرر (R:R)",
+    "نسبت این پلن 1:"+fmt(rr,2)+" است؛ کتاب‌ها دست‌کم 1:1.5 تا 1:2 را توصیه می‌کنند. با این نسبت برای سر‌به‌سر شدن باید "+fmt(100/(1+rr),0)+"٪ معامله‌ها را ببری.",
+    "هدف را دورتر (روی نقدینگی یا سطح بعدی) یا ورود را نزدیک‌تر به حد ضرر انتخاب کن تا نسبت دست‌کم 1:1.5 شود؛ اگر نشد، این معامله را رها کن.");
+  /* 2) risk % */
+  if(isFinite(riskPct))add(riskPct<=1?15:riskPct<=2?11:riskPct<=5?5:0,15,riskPct<=2,
+    "ریسک سرمایه در این معامله",
+    "اگر حد ضرر بخورد "+fmtUsd(lossUsd)+" از دست می‌دهی؛ یعنی "+fmt(riskPct,1)+"٪ سرمایه‌ات. قانون کتاب‌ها: در هر معامله بیشتر از ۱ تا ۲ درصد سرمایه در خطر نباشد.",
+    "لات را کم کن تا ضرر حد ضرر حداکثر ۱ تا ۲ درصد سرمایه شود؛ با سرمایهٔ کم، لات ۰٫۰۱ و حد ضرر نزدیک‌تر لازم است.");
+  else add(5,15,null,"ریسک سرمایه در این معامله","سرمایه را وارد نکردی تا درصد ریسک حساب شود.","سرمایهٔ حسابت را وارد کن تا درصد ریسک دقیق حساب شود.");
+  /* 3) trend alignment */
+  if(ctx.trend===sign)add(12,12,true,"هم‌جهت روند چارت",
+    "جهت معامله با روند فعلی چارت ("+(sign>0?"صعودی":"نزولی")+" بر اساس ساختار سوئینگ‌ها) یکی است؛ «روند دوست توست».");
+  else if(ctx.trend===-sign)add(0,12,false,"هم‌جهت روند چارت",
+    "این معامله خلاف روند فعلی چارت است؛ معاملهٔ خلاف روند فقط با تأیید برگشت قوی (جمع‌شدن نقدینگی + CHoCH) معنا دارد.",
+    "یا صبر کن روند برگردد و تأیید بگیری، یا در جهت روند دنبال ورود بگرد.");
+  else add(6,12,null,"هم‌جهت روند چارت",
+    "روند واضحی از چارت خوانده نشد (یا کندل این دارایی روی چارت نیست)؛ جهت کلی را در تایم‌فریم بالاتر خودت بررسی کن.",
+    "قبل از ورود، جهت را در 4h یا 1d مشخص کن و فقط در همان جهت معامله کن.");
+  /* 4) meaningful level / confluence */
+  var levelTags=plan.tags.smc||plan.tags.ict||plan.tags.sr||plan.tags.pa;
+  if(ctx.nearLevel)add(12,12,true,"ورود در سطح معنادار",
+    "قیمت ورود نزدیک "+ctx.nearLevel+" است؛ ورود در سطح مهم شانس واکنش قیمت را بیشتر می‌کند.");
+  else if(levelTags)add(8,12,null,"ورود در سطح معنادار",
+    "دلیل ورودت را مشخص کرده‌ای، ولی ورود نزدیک سطح مهم شناخته‌شده‌ای روی چارت نیست؛ مطمئن شو سطحت واقعی است.",
+    "ورود را روی حمایت/مقاومت، OB/FVG یا PDH/PDL بگذار، نه وسط راه.");
+  else add(3,12,false,"ورود در سطح معنادار",
+    "نه سطح مهمی نزدیک ورود است و نه دلیل مشخصی انتخاب کرده‌ای؛ ورود وسط راه معمولاً حد ضرر بزرگ و شانس کم دارد.",
+    "صبر کن قیمت به سطح مهم برسد و دلیل ورودت را از قبل مشخص کن.");
+  /* 5) premium/discount */
+  if(ctx.premiumPos!=null){
+    var pos=ctx.premiumPos,good=sign>0?pos<0.45:pos>0.55,mid=pos>=0.45&&pos<=0.55;
+    add(good?10:mid?5:0,10,good,"جای ورود در محدوده (Premium/Discount)",
+      "ورود در "+fmt(pos*100,0)+"٪ محدودهٔ فعلی است ("+(pos<0.5?"Discount، نیمهٔ ارزان":"Premium، نیمهٔ گران")+"). در ICT/SMC خرید در Discount و فروش در Premium انجام می‌شود.",
+      sign>0?"برای خرید صبر کن قیمت به نیمهٔ پایین محدوده (Discount) برگردد.":"برای فروش صبر کن قیمت به نیمهٔ بالای محدوده (Premium) برگردد.");
+  }else add(5,10,null,"جای ورود در محدوده (Premium/Discount)",
+    "محدودهٔ فعلی از چارت خوانده نشد؛ خودت بررسی کن خرید در نیمهٔ پایین و فروش در نیمهٔ بالای محدوده باشد.");
+  /* 6) stop beyond structure / not too tight */
+  if(ctx.atr>0){
+    var ratio=slDist/ctx.atr;
+    add(ratio>=0.8?8:ratio>=0.4?5:1,8,ratio>=0.8,"حد ضرر و ساختار بازار",
+      "فاصلهٔ حد ضرر "+fmt(slDist/a.pipSize,0)+" پیپ است؛ حدود "+fmt(ratio,1)+" برابر میانگین حرکت هر کندل (ATR) در این تایم‌فریم. حد ضرر خیلی نزدیک با نوسان عادی زده می‌شود.",
+      "حد ضرر را آن‌طرف سقف/کف سوئینگ بگذار و برای جبران، لات را کم کن؛ حد ضرر را فقط برای کم‌کردن ضرر تنگ نکن.");
+  }else add(4,8,null,"حد ضرر و ساختار بازار",
+    "حد ضرر باید آن‌طرف سقف/کف سوئینگ یا سطحی باشد که اگر رد شد، دلیل ورودت باطل می‌شود.");
+  /* 7) session / kill zone */
+  if(ctx.killzone)add(8,8,true,"زمان معامله (سشن و کیل‌زون)",
+    "الآن "+ctx.killzone+" است؛ از بهترین ساعت‌های حرکت بازار.");
+  else if(ctx.sessionActive&&ctx.sessionActive.length)add(6,8,true,"زمان معامله (سشن و کیل‌زون)",
+    "الآن سشن "+ctx.sessionActive.join(" و ")+" باز است و نقدینگی وجود دارد.");
+  else add(1,8,false,"زمان معامله (سشن و کیل‌زون)",
+    "الآن هیچ سشن اصلی باز نیست؛ بازار خلوت، اسپرد پهن و حرکت‌ها فریبنده‌اند.",
+    "تا باز شدن لندن یا نیویورک (بهتر: کیل‌زون آن‌ها) صبر کن.");
+  /* 8) position size / liquidation safety */
+  var liq=liquidation({sign:sign,entry:entry,lot:plan.lot,contractSize:contract,
+    leverage:plan.leverage,capital:plan.capital,quoteJpy:!!a.quoteJpy,checkOpen:true});
+  if(liq&&liq.state==="ok"){
+    var safe=liq.distFromEntry>slDist*1.5,before=liq.distFromEntry<=slDist;
+    add(safe?8:before?0:4,8,safe,"اندازهٔ پوزیشن و فاصله تا لیکوید",
+      "قیمت لیکوید تخمینی "+fmt(liq.price,a.decimals)+" است؛ "+(before?"قبل از حد ضرر می‌رسد و حد ضرر محافظت نمی‌کند!":"بعد از حد ضرر است"+(safe?" و فاصله‌اش امن است.":" ولی خیلی نزدیک است.")),
+      "لات را کم کن یا سرمایه را بیشتر کن تا قیمت لیکوید خیلی دورتر از حد ضرر باشد.");
+  }else if(liq&&(liq.state==="cantopen"||liq.state==="immediate")){
+    add(0,8,false,"اندازهٔ پوزیشن و فاصله تا لیکوید",
+      "با این سرمایه و لات، پوزیشن عملاً باز نمی‌شود و از همان اول در خطر لیکوید است.",
+      "لات را به حداقل (۰٫۰۱) برسان و سرمایه را بیشتر کن؛ با سرمایهٔ خیلی کم بعضی دارایی‌ها قابل معامله نیستند.");
+  }else add(6,8,null,"اندازهٔ پوزیشن و فاصله تا لیکوید",
+    "قیمت لیکوید با این سرمایه و لوریج عملاً دور است؛ با این حال لات را با قانون ۱ تا ۲ درصد ریسک انتخاب کن.");
+  /* 9) news */
+  if(ctx.newsSoon===true)add(0,6,false,"خبر مهم نزدیک",
+    "خبر پُراثر تازه‌ای برای این دارایی آمده است؛ هنگام خبر اسپرد و نوسان بی‌قاعده می‌شود.",
+    "تا آرام شدن بازار بعد از خبر صبر کن؛ روی خبر معامله نکن.");
+  else if(ctx.newsSoon===false)add(6,6,true,"خبر مهم نزدیک",
+    "خبر پُراثر تازه‌ای برای این دارایی در خبرهای سایت دیده نمی‌شود.");
+  else add(3,6,null,"خبر مهم نزدیک",
+    "وضعیت خبر بررسی نشد (تب خبرها را باز کن)؛ قبل از ورود تقویم خبرهای مهم را ببین.");
+  /* 10) written reason */
+  var tagCount=Object.keys(plan.tags).filter(function(k){return plan.tags[k];}).length;
+  add(tagCount>=2?6:tagCount===1?4:0,6,tagCount>=1,"پلن و دلیل مشخص",
+    tagCount?"دلیل ورودت مشخص است ("+tagCount+" مورد)؛ معاملهٔ با پلن قابل بررسی و یادگیری است.":
+      "هیچ دلیلی برای ورود انتخاب نکرده‌ای؛ معاملهٔ بدون دلیل نوشته‌شده معمولاً احساسی است.",
+    "قبل از ورود دلیلت را در یک جمله بنویس؛ اگر نتوانستی، وارد نشو.");
+  var total=checks.reduce(function(s,c){return s+c.points;},0);
+  var maxTotal=checks.reduce(function(s,c){return s+c.max;},0);
+  var score=Math.round(total/maxTotal*100);
+  /* style match */
+  var styles=[
+    ["SMC",((plan.tags.smc?35:0)+(ctx.nearLevel&&/OB|FVG|نقدینگی/.test(ctx.nearLevel)?35:0)+((ctx.premiumPos!=null&&(sign>0?ctx.premiumPos<0.5:ctx.premiumPos>0.5))?30:0))],
+    ["ICT",((plan.tags.ict?35:0)+(ctx.killzone?35:0)+((ctx.premiumPos!=null&&(sign>0?ctx.premiumPos<0.5:ctx.premiumPos>0.5))?30:0))],
+    ["پرایس اکشن",((plan.tags.pa?40:0)+(ctx.nearLevel?35:0)+(ctx.trend===sign?25:0))],
+    ["معامله با روند",((plan.tags.trend?40:0)+(ctx.trend===sign?45:0)+(rr>=1.5?15:0))],
+    ["شکست سطح (Breakout)",((plan.tags.breakout?55:0)+(ctx.trend===sign?25:0)+(ctx.nearLevel?20:0))],
+    ["حمایت/مقاومت",((plan.tags.sr?55:0)+(ctx.nearLevel?45:0))],
+    ["رنج (محدوده‌ای)",((plan.tags.range?55:0)+(!ctx.trend?25:0)+((ctx.premiumPos!=null&&(ctx.premiumPos<0.25||ctx.premiumPos>0.75))?20:0))],
+    ["معامله روی خبر",((plan.tags.news?70:0)+(ctx.newsSoon?30:0))]];
+  styles.sort(function(x,y){return y[1]-x[1];});
+  var chance=score>=85?[55,65]:score>=70?[48,58]:score>=55?[40,50]:score>=40?[32,42]:[22,35];
+  return{score:score,checks:checks,suggestions:suggestions,rr:rr,riskPct:riskPct,
+    lossUsd:lossUsd,profitUsd:profitUsd,breakeven:100/(1+rr),
+    style:styles[0][1]>=25?styles[0]:null,style2:styles[1][1]>=40?styles[1]:null,
+    chance:chance,liq:liq};
+}
+function planContext(symbol,entry){
+  var ctx={trend:0,premiumPos:null,nearLevel:null,atr:0,sessionActive:[],killzone:null,newsSoon:null};
+  var now=Date.now();
+  sessionOccurrences(now-3600000,now+3600000).forEach(function(o){
+    if(o.open<=now&&now<o.close&&ctx.sessionActive.indexOf(o.s.short)<0)ctx.sessionActive.push(o.s.short);
+  });
+  killZoneOccurrences(now-3600000,now+3600000).forEach(function(o){
+    if(o.open<=now&&now<o.close)ctx.killzone=o.kz.fa;
+  });
+  if(newsState.items.length){
+    ctx.newsSoon=false;
+    newsState.items.forEach(function(item){
+      if(!item.publishedAt)return;
+      var age=now-new Date(item.publishedAt).getTime();
+      if(age<0||age>90*60000)return;
+      try{
+        var an=analyzeNews(item);
+        if(an.highImpact&&an.perAsset.some(function(p){return p.symbol===symbol;}))ctx.newsSoon=true;
+      }catch(e){}
+    });
+  }
+  if(chart.candles.length&&chart.candleSymbol===symbol){
+    var smc=computeSMC();
+    ctx.trend=smc.trend||0;
+    if(smc.premium&&smc.premium.top>smc.premium.bottom)
+      ctx.premiumPos=clampNum((entry-smc.premium.bottom)/(smc.premium.top-smc.premium.bottom),0,1);
+    var tol=Math.max(entry*0.002,assetOf(symbol).pipSize*15),best=null,bestD=1e18;
+    computeLevels().forEach(function(lv){
+      var d=Math.abs(lv.price-entry);
+      if(d<tol&&d<bestD){bestD=d;best=lv.label;}
+    });
+    smc.zones.forEach(function(z){
+      if(entry>=Math.min(z.top,z.bottom)-tol&&entry<=Math.max(z.top,z.bottom)+tol&&!best)
+        best=z.label==="OB"?"اوردر بلاک OB":z.label==="FVG"?"شکاف FVG":z.label;
+    });
+    smc.lines.forEach(function(l){
+      if(l.kind==="liq"&&Math.abs(l.price-entry)<tol&&!best)best="نقدینگی (سقف/کف برابر)";
+    });
+    ctx.nearLevel=best;
+    var c=chart.candles,n=Math.min(14,c.length-1),sum=0;
+    for(var i=c.length-n;i<c.length;i++)sum+=c[i].h-c[i].l;
+    ctx.atr=n?sum/n:0;
+  }
+  return ctx;
+}
+function renderPlanTags(){
+  $("plantags").innerHTML=PLAN_TAGS.map(function(t){
+    var on=!!planState.tags[t[0]];
+    return '<button type="button" data-plantag="'+t[0]+'" aria-pressed="'+on+'" class="'+(on?"on":"")+'">'+(on?"✓ ":"")+t[1]+'</button>';
+  }).join("");
+  document.querySelectorAll("[data-plantag]").forEach(function(b){b.addEventListener("click",function(){
+    var k=b.getAttribute("data-plantag");planState.tags[k]=!planState.tags[k];renderPlanTags();
+  });});
+}
+function paintPlanDir(){
+  $("plan-buy").className=planState.dir==="buy"?"on-buy":"";
+  $("plan-sell").className=planState.dir==="sell"?"on-sell":"";
+  $("plan-buy").setAttribute("aria-pressed",String(planState.dir==="buy"));
+  $("plan-sell").setAttribute("aria-pressed",String(planState.dir==="sell"));
+}
+function fillPlan(o){
+  if(o.symbol)$("plan-asset").value=o.symbol;
+  if(o.dir)planState.dir=o.dir;
+  if(o.entry!=null)$("plan-entry").value=o.entry;
+  if(o.tp!=null)$("plan-tp").value=o.tp;
+  if(o.sl!=null)$("plan-sl").value=o.sl;
+  if(o.lot!=null)$("plan-lot").value=o.lot;
+  if(o.capital!=null)$("plan-capital").value=o.capital;
+  if(o.leverage!=null)$("plan-lev").value=o.leverage;
+  paintPlanDir();
+}
+function bindPlanChecker(){
+  $("plan-asset").innerHTML=ASSETS.map(function(a){
+    return '<option value="'+a.symbol+'">'+a.symbol+" — "+esc(a.nameFa)+"</option>";
+  }).join("");
+  $("plan-tf").innerHTML=TFS.map(function(t){
+    return '<option value="'+t[0]+'"'+(t[0]===chart.tf?" selected":"")+">"+t[0]+"</option>";
+  }).join("");
+  $("plan-asset").value=chart.symbol;
+  $("plan-capital").value=$("in-capital").value;
+  $("plan-lev").value=$("in-lev").value;
+  $("plan-lot").value=$("in-lot").value;
+  var q=state.quotes[chart.symbol];
+  if(q&&q.price!=null)$("plan-entry").value=q.price;
+  renderPlanTags();paintPlanDir();
+  $("plan-buy").addEventListener("click",function(){planState.dir="buy";paintPlanDir();});
+  $("plan-sell").addEventListener("click",function(){planState.dir="sell";paintPlanDir();});
+  $("plan-from-chart").addEventListener("click",function(){
+    var list=drawingsOf().filter(isPos);
+    var d=selectedDrawing();
+    if(!isPos(d))d=list[list.length-1];
+    if(!d){
+      $("planresult").innerHTML='<p class="small" style="line-height:1.9"><b class="gold">پوزیشنی روی چارت نیست.</b> اول با دکمهٔ «پوزیشن لانگ/شورت» بالای چارت یک پوزیشن بکش و TP و SL را تنظیم کن، بعد اینجا بیا؛ یا پلن را دستی وارد کن.</p>';
+      return;
+    }
+    ensurePos(d);
+    fillPlan({symbol:chart.symbol,dir:d.type==="long"?"buy":"sell",
+      entry:d.p1.price,tp:d.p2.price,sl:d.slPrice,lot:d.lot,
+      capital:$("in-capital").value,leverage:$("in-lev").value});
+    $("plan-tf").value=chart.tf;
+    $("plan-check").click();
+  });
+  $("plan-from-calc").addEventListener("click",function(){
+    var v=calcValues();
+    var entry=parseNum($("in-price").value);
+    var tpDist=parseNum($("in-tp").value),slDist=parseNum($("in-sl").value);
+    var sign=state.direction==="buy"?1:-1;
+    fillPlan({symbol:state.symbol,dir:state.direction,entry:entry,
+      tp:tpDist>0?entry+sign*tpDist:null,sl:slDist>0?entry-sign*slDist:null,
+      lot:$("in-lot").value,capital:$("in-capital").value,leverage:$("in-lev").value});
+    if(!(tpDist>0&&slDist>0))
+      $("planresult").innerHTML='<p class="small" style="line-height:1.9">از ماشین‌حساب گرفته شد؛ فاصلهٔ حد سود و حد ضرر در ماشین‌حساب خالی بود، پس TP و SL را اینجا دستی وارد کن و «بررسی پلن» را بزن.</p>';
+    else $("plan-check").click();
+  });
+  $("plan-check").addEventListener("click",function(){
+    var plan={symbol:$("plan-asset").value,dir:planState.dir,
+      entry:parseNum($("plan-entry").value),tp:parseNum($("plan-tp").value),
+      sl:parseNum($("plan-sl").value),lot:parseNum($("plan-lot").value)||0.01,
+      capital:parseNum($("plan-capital").value),leverage:parseNum($("plan-lev").value)||20,
+      tf:$("plan-tf").value,tags:planState.tags};
+    var ctx=planContext(plan.symbol,plan.entry);
+    var res=evaluatePlan(plan,ctx);
+    var box=$("planresult");
+    if(res.error){box.innerHTML='<p class="red" style="font-weight:900;line-height:1.9">'+esc(res.error)+"</p>";return;}
+    var verdict=res.score>=85?"پلن قوی و اصولی":res.score>=70?"پلن قابل قبول با چند ضعف":
+      res.score>=55?"پلن متوسط؛ قبل از ورود بهترش کن":res.score>=40?"پلن ضعیف؛ ریسکش بالاست":"پلن خطرناک؛ با این شکل وارد نشو";
+    var col=res.score>=70?"var(--green)":res.score>=55?"var(--accent)":"var(--red)";
+    box.innerHTML=
+      '<div style="display:flex;align-items:center;gap:.8rem;flex-wrap:wrap">'+
+        '<span style="font-size:2rem;font-weight:900;color:'+col+'" class="num" dir="ltr">'+res.score+"٪</span>"+
+        '<span><b style="font-size:1.05rem">'+verdict+"</b><br>"+
+        '<span class="small dim">مطابقت با اصول کتاب‌های ترید</span></span></div>'+
+      '<div class="scorebar"><span style="width:'+res.score+"%;background:"+col+'"></span></div>'+
+      '<p style="line-height:1.95;margin:.4rem 0">'+
+        (res.style?"این پلن بیشتر به سبک <b>"+esc(res.style[0])+"</b> می‌خورد (مطابقت حدود "+fmt(res.style[1],0)+"٪)"+
+          (res.style2?" و بعد از آن «"+esc(res.style2[0])+"» ("+fmt(res.style2[1],0)+"٪)":"")+". "
+          :"سبک مشخصی از این پلن خوانده نمی‌شود؛ دلیل ورود را مشخص کن تا سبکت معلوم شود. ")+
+        "برآورد آموزشی شانس موفقیت این پلن حدود <b>"+faNum(res.chance[0])+" تا "+faNum(res.chance[1])+"٪</b> است؛ "+
+        "این برآورد بر اساس رعایت اصول است، نه پیش‌بینی بازار؛ حتی پلن کامل هم گاهی می‌بازد. "+
+        "با نسبت 1:"+fmt(res.rr,2)+" برای سودده بودن در بلندمدت باید بیشتر از "+fmt(res.breakeven,0)+"٪ معامله‌هایت را ببری. "+
+        "سود احتمالی "+fmtSignedUsd(res.profitUsd)+" و ضرر احتمالی "+fmtSignedUsd(-res.lossUsd)+
+        (isFinite(res.riskPct)?" ("+fmt(res.riskPct,1)+"٪ سرمایه)":"")+".</p>"+
+      res.checks.map(function(c){
+        var mark=c.ok===true?'<span class="mark green">✓</span>':c.ok===false?'<span class="mark red">✗</span>':'<span class="mark gold">؟</span>';
+        return '<div class="plancheck">'+mark+'<span><b>'+esc(c.title)+"</b> "+
+          '<span class="small dim num" dir="ltr">('+c.points+"/"+c.max+")</span><br>"+esc(c.detail)+"</span></div>";
+      }).join("")+
+      (res.suggestions.length?'<p style="font-weight:900;margin:.7rem 0 .2rem">برای بهتر شدن این پلن:</p><ul style="line-height:1.95;margin:.2rem 0;padding-inline-start:1.3rem">'+
+        res.suggestions.map(function(t){return "<li>"+esc(t)+"</li>";}).join("")+"</ul>":"")+
+      '<p class="small dim" style="line-height:1.9">این بررسی بی‌طرف و آموزشی است و سیگنال خرید یا فروش نیست؛ تصمیم نهایی و مسئولیتش با خودت است. قبل از پول واقعی، پلن را در دمو آزمایش کن.</p>';
+  });
+}
+
 /* ================= init ================= */
 (function init(){
   renderNav();
+  document.querySelectorAll("[data-quick]").forEach(function(b){b.addEventListener("click",function(){
+    var k=b.getAttribute("data-quick");
+    if(k==="plan"){setTab("chart");setTimeout(function(){var el=$("planchecker");if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"});},80);}
+    else{setTab(k);window.scrollTo({top:0,behavior:"smooth"});}
+  });});
+  setInterval(function(){
+    var age=$("liveage");
+    if(age&&state.fetchedAt){
+      var sec=Math.max(0,Math.round((Date.now()-new Date(state.fetchedAt).getTime())/1000));
+      age.textContent=sec<3?"(همین حالا)":"("+faNum(sec)+" ثانیه پیش)";
+    }
+  },1000);
   bindCalc();
   bindChart();
+  bindPlanChecker();
   renderTvTf();
   var sp=specOf(state.symbol);$("in-contract").value=sp.contract;$("in-pip").value=sp.pip;
   var q=state.quotes[state.symbol];

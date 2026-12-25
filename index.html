@@ -102,6 +102,13 @@ details.diag pre{white-space:pre-wrap;word-break:break-word;font-size:11px;line-
 .ghost.gold-b{border-color:var(--accent);color:var(--accent)}
 .ghost.red-b{border-color:var(--red);color:var(--red)}
 .warn{border:1px solid var(--red);background:rgba(234,57,67,.08);border-radius:var(--radius);padding:1rem;font-weight:700;line-height:1.8;color:var(--red);margin-top:.75rem}
+/* liquidation estimate: purple normally, gold when getting close, red when very close/passed, green when far away */
+.liqbox{margin-top:.75rem;border:1px solid #a855f7;background:rgba(168,85,247,.08);border-radius:var(--radius);padding:1rem;line-height:1.85}
+.liqbox.caution{border-color:var(--accent);background:rgba(214,177,94,.08)}
+.liqbox.close{border-color:var(--red);background:rgba(234,57,67,.10)}
+.liqbox.safe{border-color:var(--green);background:rgba(22,199,132,.07)}
+.liqbox .liqprice{font-size:1.9rem;font-weight:900;direction:ltr;text-align:center;margin:.2rem 0;color:#c084fc}
+.liqbox.caution .liqprice{color:var(--accent)} .liqbox.close .liqprice{color:var(--red)} .liqbox.safe .liqprice{color:var(--green)}
 details.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;margin-top:1.5rem}
 details.panel summary{cursor:pointer;font-weight:800;font-size:1rem;min-height:2.25rem}
 details.panel .body{margin-top:.75rem;font-size:.9rem;line-height:1.9}
@@ -239,6 +246,7 @@ main{padding-left:max(1rem,env(safe-area-inset-left,0px));padding-right:max(1rem
 .pnl-big{text-align:center;font-size:2.1rem;font-weight:900;direction:ltr;margin:.4rem 0 0}
 .tpsl{border-radius:10px;padding:.5rem .75rem;font-size:.88rem;font-weight:700;line-height:1.8;margin-top:.4rem}
 .tpsl.tp{background:rgba(22,199,132,.09)} .tpsl.sl{background:rgba(234,57,67,.09)} .tpsl.none{background:var(--surface2);color:var(--dim);font-weight:500}
+.tpsl.liq{background:rgba(168,85,247,.13)} .tpsl.liq.caution{background:rgba(214,177,94,.15)} .tpsl.liq.close{background:rgba(234,57,67,.18)}
 .btnrow{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
 .btnrow button{flex:1;min-width:6.5rem}
 .linkbtn{background:none;border:0;color:var(--accent);font-weight:900;text-decoration:underline;min-height:2rem;padding:0 .2rem}
@@ -295,7 +303,7 @@ footer a{color:var(--accent);font-weight:800}
       <button type="button" id="dir-sell" aria-label="سل، فروش">سل (فروش)</button>
     </div>
     <div class="grid2" style="margin-top:1rem">
-      <div class="field"><label for="in-capital">سرمایه حساب</label><div class="wrap"><input id="in-capital" class="num" inputmode="decimal" dir="ltr" style="text-align:left;padding-left:3.2rem" value="5"><span class="suffix">USD</span></div><p class="hint">کل پولی که در حساب TradFi داری؛ همه‌اش پشتوانهٔ معامله است.</p></div>
+      <div class="field"><label for="in-capital">سرمایه حساب</label><div class="wrap"><input id="in-capital" class="num" inputmode="decimal" dir="ltr" style="text-align:left;padding-left:3.2rem" value="5"><span class="suffix">USD</span></div><p class="hint">کل پولی که در حساب TradFi داری؛ همه‌اش پشتوانهٔ معامله است و قیمت لیکوید از همین موجودی حساب می‌شود.</p></div>
       <div class="field"><label for="in-lot">حجم لات</label><div class="wrap"><input id="in-lot" class="num" inputmode="decimal" dir="ltr" style="text-align:left" value="0.01"></div><p class="hint">حجم معامله؛ برای شروع و سرمایهٔ کم ۰٫۰۱ بگذار.</p></div>
     </div>
     <div class="chips" id="lotchips" role="group" aria-label="لات سریع"></div>
@@ -336,6 +344,7 @@ footer a{color:var(--accent);font-weight:800}
       <p><b>لات:</b> حجم معامله است. ۰٫۰۱ کوچک‌ترین حجم و برای شروع بهترین است. لات دو برابر یعنی سود و زیان هم دو برابر.</p>
       <p><b>اهرم (لوریج):</b> فقط پولی را که قفل می‌شود کم می‌کند، سود و زیان هر حرکت را عوض نمی‌کند. مثال: ارزش معامله ۹۱٫۵۲ دلار با اهرم ۲۰ یعنی ۴٫۵۸ دلار قفل می‌شود. اهرم بالا خطر لیکویید شدن را زیاد می‌کند.</p>
       <p><b>جهت:</b> اگر فکر می‌کنی قیمت بالا می‌رود Buy و اگر پایین می‌رود Sell. <b>حد سود (TP)</b> جایی است که سودت را می‌گیری و <b>حد ضرر (SL)</b> جایی است که ضرر را متوقف می‌کنی؛ همیشه حد ضرر بگذار.</p>
+      <p><b>قیمت لیکوید:</b> قیمتی است که اگر بازار تا آنجا برخلاف تو حرکت کند، Gate معامله را خودش به زور می‌بندد. در کراس مارجین کل موجودی حساب پشتوانهٔ معامله است و وقتی موجودی (سرمایه + سود/زیان) به ۵۰٪ مارجین لازم برسد (استاپ‌اوت ۵۰٪) لیکوید اتفاق می‌افتد؛ پس زیان تا لیکوید = موجودی − نصف مارجین. در بخش نتیجه، قیمت لیکوید تخمینی و فاصله‌اش از نقطهٔ ورود و قیمت فعلی (واحد قیمت، پیپ و درصد) را می‌بینی. اگر حد ضررت آن‌طرف قیمت لیکوید باشد، برنامه هشدار می‌دهد، چون لیکوید زودتر از حد ضرر می‌رسد. معامله‌های باز دیگر، اسپرد، کارمزد و سواپ این قیمت را جابه‌جا می‌کنند؛ عدد دقیق را داخل Gate ببین.</p>
       <p><b>اسپرد و کارمزد از کجا پیدا می‌شود؟</b> اسپرد اختلاف قیمت خرید (Ask) و فروش (Bid) است؛ در اپ Gate روی دارایی بزن و در بخش <b>Info</b> عدد Spread را ببین، یا خودت Ask را منهای Bid کن. کارمزد جدول ثابت Gate دارد: فارکس و فلزات (طلا و نقره) هر لات ۶ دلار، نفت و شاخص‌ها هر لات ۳ دلار، برای هر طرف معامله. مثال: یورو/دلار با لات ۰٫۰۱ کارمزد هر طرفش ۰٫۰۶ دلار و رفت‌وبرگشتش ۰٫۱۲ دلار است.</p>
       <div class="specbox">
         <p style="margin:0"><b>مثال قدم‌به‌قدم (نفت برنت)</b></p>
@@ -415,7 +424,7 @@ footer a{color:var(--accent);font-weight:800}
     <div class="smcbar" id="smcbar" aria-label="تحلیل خودکار SMC"></div>
     <div id="drawlist"></div>
     <p class="small dim"><b style="color:var(--text)">حرکت در چارت:</b> با ابزار «دست» (اولین ابزار سمت چپ) چارت را با یک انگشت در هر جهت بکش؛ با همان زوم به هر جای چارت می‌روی و مقیاس عوض نمی‌شود. دو انگشت را <b style="color:var(--text)">افقی</b> باز و بسته کن برای بزرگ و کوچک کردن کندل‌ها (زوم زمان) و <b style="color:var(--text)">عمودی</b> برای زوم قیمت. عددهای محور قیمت در سمت راست را بالا و پایین بکش تا مقیاس عمودی عوض شود و محور زمان در پایین را چپ و راست بکش برای مقیاس افقی. دکمه‌های + و − و بازنشانی پایین چارت‌اند و دوبار زدن روی چارت بزرگ‌نمایی و بازگشت است. وقتی از آخرین کندل دور شوی، دکمهٔ «آخرین کندل» می‌آید و قیمت لایو نمای تو را جابه‌جا نمی‌کند.</p>
-    <p class="small dim">رسم‌ها و پوزیشن‌های لانگ/شورت برای هر دارایی در مرورگر همین گوشی/کامپیوتر ذخیره می‌شوند و با بستن و باز کردن صفحه می‌مانند. روی رسم یا پوزیشن بزن تا انتخاب شود؛ می‌توانی جابه‌جایش کنی، سرها و دسته‌هایش را بکشی، قفل یا پنهانش کنی. رسم‌ها به زمان و قیمت چسبیده‌اند و هنگام جابه‌جایی، زوم و عوض کردن تایم‌فریم سر جایشان می‌مانند. سود و زیان پوزیشن با لات خودش و اندازهٔ قرارداد ماشین‌حساب حساب می‌شود و بدون اسپرد و کارمزد است.</p>
+    <p class="small dim">رسم‌ها و پوزیشن‌های لانگ/شورت برای هر دارایی در مرورگر همین گوشی/کامپیوتر ذخیره می‌شوند و با بستن و باز کردن صفحه می‌مانند. روی رسم یا پوزیشن بزن تا انتخاب شود؛ می‌توانی جابه‌جایش کنی، سرها و دسته‌هایش را بکشی، قفل یا پنهانش کنی. رسم‌ها به زمان و قیمت چسبیده‌اند و هنگام جابه‌جایی، زوم و عوض کردن تایم‌فریم سر جایشان می‌مانند. سود و زیان پوزیشن با لات خودش و اندازهٔ قرارداد ماشین‌حساب حساب می‌شود و بدون اسپرد و کارمزد است. خط بنفش خط‌چین <b style="color:#c084fc">LIQ</b> قیمت لیکوید تخمینی پوزیشن است و از موجودی سرمایه و لوریج ماشین‌حساب و نقطهٔ ورود و لات پوزیشن حساب می‌شود؛ اگر بیرون از محدودهٔ چارت باشد، برچسبش با فلش در لبهٔ چارت دیده می‌شود و فاصله‌اش زیر چارت نوشته شده است.</p>
   </div>
 
   <div id="tvchart" hidden>
@@ -759,6 +768,64 @@ function pickAsset(symbol){
 function rowHtml(label,value,tone,strong){
   return '<div><span class="lab">'+label+'</span><span class="val num '+(strong?"strong":"")+' '+(tone||"")+'">'+value+'</span></div>';
 }
+/* ---- estimated liquidation price (Gate TradFi, cross margin) ----
+   Gate stop-out is 50%: the position is force-closed when account
+   equity (balance + floating PnL) falls to 50% of the required
+   margin. So the loss the account can take before liquidation is
+     lossBudget = capital (+ other open trades' PnL) − 0.5 × margin
+   and the liquidation price is where this trade's loss equals that.
+   Required margin is taken at the entry price; spread, fees, swap
+   and other trades moving at the same time shift the real price,
+   so this is an estimate — Gate's own number is the exact one. */
+var STOP_OUT=0.5;
+function liquidation(o){
+  var sign=o.sign>0?1:-1,units=o.contractSize*o.lot;
+  var positionValue=o.quoteJpy?units:o.entry*units;
+  var margin=o.margin>0?o.margin:(o.leverage>0?positionValue/o.leverage:NaN);
+  var totalMargin=o.totalMargin>0?o.totalMargin:margin;
+  var lossBudget=o.capital+(o.otherPnl||0)-STOP_OUT*totalMargin;
+  var base={sign:sign,units:units,margin:margin,totalMargin:totalMargin,lossBudget:lossBudget,
+    equityAtLiq:STOP_OUT*totalMargin,price:NaN,distFromEntry:NaN,state:"ok"};
+  if(!(o.entry>0)||!(o.lot>0)||!(o.contractSize>0)||!(margin>0)) {base.state="invalid";return base;}
+  if(!(o.capital>0)){base.state="nocapital";return base;}
+  if(o.checkOpen&&margin>o.capital){base.state="cantopen";return base;}
+  if(!(lossBudget>0)){base.state="immediate";return base;}
+  var price;
+  if(o.quoteJpy){
+    /* PnL in USD = sign×(price−entry)×units/price, solved exactly */
+    if(sign>0)price=o.entry*units/(units+lossBudget);
+    else{
+      if(lossBudget>=units){base.state="never";return base;}
+      price=o.entry*units/(units-lossBudget);
+    }
+  }else price=o.entry-sign*lossBudget/units;
+  if(sign>0&&!(price>0)){base.state="never";return base;}
+  base.price=price;
+  base.distFromEntry=sign*(o.entry-price);
+  return base;
+}
+/* how far a reference price still is from liquidation (negative = past it) */
+function liqRemaining(liq,refPrice,pipSize){
+  if(!liq||liq.state!=="ok"||!(refPrice>0))return null;
+  var dist=liq.sign*(refPrice-liq.price);
+  return{dist:dist,pips:pipSize>0?dist/pipSize:NaN,pct:dist/refPrice*100};
+}
+function liqTone(rem){
+  if(!rem)return"";
+  if(rem.dist<=0||rem.pct<=2)return"close";
+  if(rem.pct<=5)return"caution";
+  if(rem.pct>=20)return"safe";
+  return"";
+}
+function fmtDistUnits(dist,decimals){
+  var d=Math.abs(dist)<0.01?Math.max(decimals,4):decimals;
+  return fmt(Math.abs(dist),d);
+}
+function liqDistText(rem,decimals){
+  return '<span dir="rtl"><span dir="ltr" class="num">'+fmtDistUnits(rem.dist,decimals)+'</span> واحد قیمت · '+
+    '<span dir="ltr" class="num">'+fmt(Math.abs(rem.pips),Math.abs(rem.pips)<10?1:0)+'</span> پیپ · '+
+    '<span dir="ltr" class="num">'+fmt(Math.abs(rem.pct),2)+'%</span></span>';
+}
 function calcValues(){
   var a=assetOf(state.symbol),sp=specOf(state.symbol);
   var price=parseNum($("in-price").value),capital=parseNum($("in-capital").value),
@@ -774,6 +841,47 @@ function calcValues(){
     pnlPerMove:pnlPerMove,pipValue:pnlPerMove(pipSize),perUnitMove:pnlPerMove(1),
     positionValue:positionValue,margin:margin,freeMargin:valid?capital-margin:NaN,
     maxLot:valid&&perLotValue>0?(capital*leverage)/perLotValue:NaN};
+}
+function liqCardHtml(v,livePrice,liveStale){
+  var a=v.a,sign=state.direction==="buy"?1:-1,dec=a.decimals;
+  var liq=liquidation({sign:sign,entry:v.price,lot:v.lot,contractSize:v.contractSize,
+    leverage:v.leverage,capital:v.capital,margin:v.margin,quoteJpy:!!a.quoteJpy,checkOpen:true});
+  var head='<p style="margin:0;font-weight:900">قیمت لیکوید تخمینی <span class="dim" style="font-weight:700">('+(sign>0?"بای":"سل")+' '+esc(a.nameFa)+')</span></p>';
+  var explain='<p class="small dim" style="margin:.5rem 0 0">چطور حساب شد؟ در کراس مارجین کل موجودی حساب TradFi پشتوانهٔ معامله است. Gate وقتی موجودی حساب (سرمایه + سود/زیان) به ۵۰٪ مارجین لازم برسد (استاپ‌اوت ۵۰٪) معامله را خودش می‌بندد؛ پس زیان تا لیکوید = موجودی − نصف مارجین. معامله‌های باز دیگر، اسپرد، کارمزد و سواپ شبانه این قیمت را جابه‌جا می‌کنند و عدد دقیق داخل Gate ممکن است کمی فرق داشته باشد.</p>';
+  if(liq.state==="nocapital")
+    return '<div class="liqbox close">'+head+'<p style="margin:.35rem 0 0"><b class="red">موجودی سرمایه را وارد کن</b> تا قیمت لیکوید از روی نقطهٔ ورود و موجودی حساب حساب شود.</p>'+explain+'</div>';
+  if(liq.state==="cantopen"||liq.state==="immediate")
+    return '<div class="liqbox close">'+head+'<p style="margin:.35rem 0 0"><b class="red">با این سرمایه و لات، معامله باز نمی‌شود و از همان اول در خطر لیکوید است:</b> مارجین لازم <span dir="ltr" class="num">'+fmtUsd(liq.margin)+'</span> از موجودی سرمایه <span dir="ltr" class="num">'+fmtUsd(v.capital)+'</span> بیشتر است. لات را کم کن، لوریج را بالا ببر یا سرمایه را بیشتر کن.</p>'+explain+'</div>';
+  if(liq.state==="never")
+    return '<div class="liqbox safe">'+head+'<p style="margin:.35rem 0 0"><b class="green">با این سرمایه و لات، عملاً لیکوید نمی‌شوی:</b> زیانی که حسابت تا استاپ‌اوت تحمل می‌کند (<span dir="ltr" class="num">'+fmtUsd(liq.lossBudget)+'</span>) آن‌قدر زیاد است که قیمت لیکوید '+(sign>0?"زیر صفر می‌افتد":"به بی‌نهایت می‌رسد")+'؛ یعنی حتی حرکت خیلی بزرگ برخلاف تو هم حسابت را به لیکوید نمی‌رساند. باز هم حد ضرر بگذار، چون ضرر بزرگ ممکن است.</p>'+explain+'</div>';
+  if(liq.state!=="ok")return"";
+  var remEntry=liqRemaining(liq,v.price,a.pipSize);
+  var remLive=livePrice!=null?liqRemaining(liq,livePrice,a.pipSize):null;
+  var tone=liqTone(remLive||remEntry);
+  var slDist=parseNum($("in-sl").value);
+  var slBeyond=slDist>0&&slDist>liq.distFromEntry;
+  var status;
+  if(remLive&&remLive.dist<=0)
+    status='<b class="red">قیمت فعلی از قیمت لیکوید گذشته است؛ با این موجودی و لات، معامله تا حالا لیکوید شده بود.</b>';
+  else if(tone==="close")
+    status='<b class="red">خیلی نزدیک است!</b> یک حرکت کوچک برخلاف تو معامله را لیکوید می‌کند؛ لات را کم کن یا سرمایه را بیشتر کن.';
+  else if(tone==="caution")
+    status='<b class="gold">نزدیک است؛ مراقب باش.</b> حرکت معمول بازار می‌تواند قیمت را به لیکوید برساند.';
+  else if(tone==="safe")
+    status='<b class="green">فاصله خیلی زیاد و امن است؛</b> قیمت باید حرکت بسیار بزرگی برخلاف تو بکند تا به لیکوید برسد.';
+  else
+    status='قیمت باید این‌قدر برخلاف تو حرکت کند تا معامله لیکوید شود.';
+  return '<div class="liqbox '+tone+'">'+head+
+    '<p class="liqprice num">'+fmtPrice(liq.price,dec)+'</p>'+
+    '<div class="rows" style="padding:0">'+
+      rowHtml("فاصله از نقطهٔ ورود تا لیکوید",liqDistText(remEntry,dec),"",true)+
+      (remLive?rowHtml("فاصله از قیمت فعلی"+(liveStale?" (ذخیره‌شده)":" (لایو)")+" تا لیکوید",liqDistText(remLive,dec)+(remLive.dist<=0?" (گذشته)":""),tone==="close"?"red":tone==="caution"?"gold":tone==="safe"?"green":"",true):"")+
+      rowHtml("زیان تا لیکوید (موجودی − نصف مارجین)",fmtUsd(liq.lossBudget),"red")+
+      rowHtml("موجودی حساب هنگام لیکوید (≈ نصف مارجین)",fmtUsd(liq.equityAtLiq))+
+    '</div>'+
+    '<p style="margin:.5rem 0 0">'+status+'</p>'+
+    (slBeyond?'<p style="margin:.35rem 0 0"><b class="red">هشدار: حد ضرر تو آن‌طرف قیمت لیکوید است</b> (فاصلهٔ SL از ورود <span dir="ltr" class="num">'+fmtDistUnits(slDist,dec)+'</span> واحد، ولی لیکوید فقط <span dir="ltr" class="num">'+fmtDistUnits(liq.distFromEntry,dec)+'</span> واحد دور است)؛ یعنی لیکوید زودتر از حد ضرر اتفاق می‌افتد و حد ضرر از حسابت محافظت نمی‌کند. حد ضرر را نزدیک‌تر بگذار یا لات را کم کن.</p>':"")+
+    explain+'</div>';
 }
 function calc(){
   var v=calcValues(),a=v.a,q=state.quotes[state.symbol],livePrice=q?q.price:null;
@@ -833,6 +941,7 @@ function calc(){
       rowHtml("حداکثر لات با این سرمایه و لوریج",fmt(v.maxLot,v.maxLot<0.1?4:3),"gold")+
       rowHtml("ارزش هر پیپ",fmtUsd(v.pipValue))+
     '</div>'+
+    liqCardHtml(v,livePrice,q&&q.stale)+
     '<div class="card" style="margin-top:.75rem"><p style="margin:0 0 .25rem;font-weight:800;font-size:.92rem">اگر قیمت بالا برود، سود و زیان چقدر است؟</p>'+
     '<p class="small dim" style="margin:0 0 .5rem">در سل برعکس می‌شود: بالا رفتن قیمت یعنی زیان.</p>'+
     '<table class="mini"><thead><tr><th>حرکت قیمت</th><th style="text-align:left"><span dir="ltr">Buy</span> بای</th><th style="text-align:left"><span dir="ltr">Sell</span> سل</th></tr></thead><tbody>'+
@@ -862,6 +971,12 @@ function calc(){
     if(isFinite(rr))html+=rowHtml("نسبت ریسک به ریوارد","1 : "+fmt(rr,2),"gold");
     if(spreadCost>0||feeCost>0)html+=rowHtml("هزینه اسپرد + کارمزد (کم شده از سود)",fmtUsd(totalCost));
     html+='</div>';
+    if(slDist>0){
+      var liq2=liquidation({sign:state.direction==="buy"?1:-1,entry:v.price,lot:v.lot,contractSize:v.contractSize,
+        leverage:v.leverage,capital:v.capital,margin:v.margin,quoteJpy:!!a.quoteJpy,checkOpen:true});
+      if(liq2.state==="ok"&&slDist>liq2.distFromEntry)
+        html+='<div class="warn" style="margin-top:.5rem">حد ضرر آن‌طرف قیمت لیکوید تخمینی (<span dir="ltr" class="num">'+fmtPrice(liq2.price,a.decimals)+'</span>) است؛ لیکوید زودتر از حد ضرر اتفاق می‌افتد و حد ضرر از حسابت محافظت نمی‌کند. حد ضرر را نزدیک‌تر بگذار یا لات را کم کن.</div>';
+    }
   }else{
     html+='<p class="small" style="line-height:1.9">فاصله حد سود و حد ضرر را از قیمت ورود بنویس تا سود، زیان و درصد سرمایه را ببینی. همیشه قبل از باز کردن معامله حد ضرر بگذار.</p>';
   }
@@ -875,10 +990,12 @@ function calc(){
   }
   html+='<p class="small dim">اسپرد زنده تغییر می‌کند؛ عدد اسپرد اینجا از عکس صفحهٔ Info در Gate است و می‌توانی با اسپرد لحظه‌ای (Ask منهای Bid) عوضش کنی. کارمزد دقیق هنگام تأیید سفارش در Gate نشان داده می‌شود.</p>';
   $("tpslresult").innerHTML=html;
-  /* a selected position's readout follows calculator capital changes */
+  /* a selected position's readout (and its LIQ line) follows
+     calculator capital/leverage changes */
   if(typeof chart!=="undefined"&&chart.mode==="own"){
     var selPos=selectedDrawing();
     if(selPos&&isPos(selPos))syncPosEditInputs(selPos);
+    if(state.tab==="chart")drawChart();
   }
 }
 function bindCalc(){
@@ -985,6 +1102,43 @@ function tpslHtml(t,now){
   }else html+='<div class="tpsl none">حد ضرر SL ثبت نشده است؛ همیشه حد ضرر بگذار. <button type="button" class="linkbtn" data-edit="'+t.id+'" aria-label="ثبت حد ضرر معامله '+t.symbol+'">ثبت کن</button></div>';
   return html;
 }
+function tradeLiqHtml(t,now,capital,open){
+  var a=assetOf(t.symbol),sign=t.direction==="buy"?1:-1,dec=a.decimals;
+  if(!(capital>0))
+    return '<div class="tpsl liq">قیمت لیکوید تخمینی: برای حسابش <b>موجودی سرمایه</b> را در بخش ماشین‌حساب وارد کن.</div>';
+  /* cross margin: one shared balance backs every open trade, so the
+     other trades' floating PnL and margin move this trade's price */
+  var otherPnl=0,totalMargin=0,missingOther=false;
+  open.forEach(function(x){
+    totalMargin+=x.marginEntered>0?x.marginEntered:(x.symbol==="USDJPY"?x.contractSize*x.lot:x.entryPrice*x.contractSize*x.lot)/(x.leverage>0?x.leverage:1);
+    if(x.id!==t.id){
+      var q=state.quotes[x.symbol];
+      if(q&&q.price!=null)otherPnl+=tradePnl(x,q.price);else missingOther=true;
+    }
+  });
+  var liq=liquidation({sign:sign,entry:t.entryPrice,lot:t.lot,contractSize:t.contractSize,
+    leverage:t.leverage,capital:capital,margin:t.marginEntered,totalMargin:totalMargin,
+    otherPnl:otherPnl,quoteJpy:!!a.quoteJpy});
+  if(liq.state==="immediate")
+    return '<div class="tpsl liq close"><b class="red">در خطر لیکوید فوری:</b> موجودی حساب به ۵۰٪ مارجین لازم (استاپ‌اوت Gate) رسیده یا از آن کمتر است.</div>';
+  if(liq.state==="never")
+    return '<div class="tpsl liq"><b class="green">قیمت لیکوید تخمینی: عملاً ندارد؛</b> با موجودی فعلی و این لات، فاصله تا لیکوید آن‌قدر زیاد است که '+(sign>0?"زیر صفر می‌افتد":"به بی‌نهایت می‌رسد")+'.</div>';
+  if(liq.state!=="ok")return"";
+  var rem=liqRemaining(liq,now!=null?now:t.entryPrice,a.pipSize);
+  var tone=liqTone(rem);
+  var s='<div class="tpsl liq '+tone+'"><span style="color:#c084fc;font-weight:900">قیمت لیکوید تخمینی</span> <span dir="ltr" class="num" style="font-weight:900">'+fmtPrice(liq.price,dec)+'</span>';
+  if(now!=null){
+    s+=rem.dist>0?' · از قیمت فعلی <b>'+liqDistText(rem,dec)+'</b> تا لیکوید مانده'
+      :' · <b class="red">قیمت فعلی از لیکوید گذشته است ('+liqDistText(rem,dec)+')</b>';
+  }else s+=' · از نقطهٔ ورود <b>'+liqDistText(rem,dec)+'</b> فاصله دارد';
+  if(tone==="close"&&rem.dist>0)s+=' · <b class="red">خیلی نزدیک است!</b>';
+  else if(tone==="caution")s+=' · <b class="gold">نزدیک است؛ مراقب باش.</b>';
+  else if(tone==="safe")s+=' · <b class="green">فاصله زیاد و امن است.</b>';
+  if(t.slPrice!=null&&sign*(t.entryPrice-t.slPrice)>liq.distFromEntry)
+    s+='<br><b class="red">حد ضرر آن‌طرف قیمت لیکوید است؛ لیکوید زودتر از حد ضرر اتفاق می‌افتد و حد ضرر محافظت نمی‌کند.</b>';
+  if(open.length>1)s+='<br><span class="dim">با موجودی مشترک کراس و اثر معامله‌های باز دیگر حساب شده'+(missingOther?" (قیمت یکی از آن‌ها نیست، تقریبی است)":"")+'؛ عدد دقیق Gate ممکن است فرق داشته باشد.</span>';
+  return s+'</div>';
+}
 function renderJournal(){
   var open=trades.filter(function(t){return t.status==="open";});
   var closed=trades.filter(function(t){return t.status==="closed";});
@@ -1039,7 +1193,7 @@ function renderJournal(){
         rowHtml("مارجین واردشده",fmtUsd(t.marginEntered))+
         rowHtml("ارزش معامله",fmtUsd(t.positionValue))+
         rowHtml("سود/زیان هر پیپ",fmtUsd(pipVal),"gold")+'</div>'+
-        tpslHtml(t,now);
+        tpslHtml(t,now)+tradeLiqHtml(t,now,capital,open);
       if(journalState.editingId===t.id)s+=tradeFormHtml(t,"ذخیره تغییرات");
       else if(journalState.closingId===t.id){
         s+='<div class="card" style="border-color:var(--accent);background:var(--surface2);margin-top:.75rem">'+
@@ -2073,8 +2227,13 @@ function posMetrics(d){
   var contract=parseNum(specOf(chart.symbol).contract);
   if(!(contract>0))contract=a.contractSize;
   var capital=parseNum($("in-capital").value);
+  var leverage=parseNum($("in-lev").value);
   function pnl(dist){return dist*contract*d.lot/(a.quoteJpy&&entry>0?entry:1);}
-  return{a:a,sign:sign,entry:entry,tp:tp,sl:sl,lot:d.lot,capital:capital,
+  /* liquidation from the calculator's capital balance + leverage and
+     this position's entry and lot (cross margin, 50% stop-out) */
+  var liq=liquidation({sign:sign,entry:entry,lot:d.lot,contractSize:contract,
+    leverage:leverage,capital:capital,quoteJpy:!!a.quoteJpy,checkOpen:true});
+  return{a:a,sign:sign,entry:entry,tp:tp,sl:sl,lot:d.lot,capital:capital,leverage:leverage,liq:liq,
     tpDist:tpDist,slDist:slDist,
     rr:slDist>0?tpDist/slDist:NaN,
     tpPips:tpDist/a.pipSize,slPips:slDist/a.pipSize,
@@ -2141,6 +2300,24 @@ function drawPosition(ctx,d,r,selected){
     ctx.strokeStyle=L[1];ctx.lineWidth=L[2];
     ctx.beginPath();ctx.moveTo(g.x1,L[0]);ctx.lineTo(g.x2,L[0]);ctx.stroke();
   });
+  /* estimated liquidation line (purple dashed), from calculator
+     capital + leverage and this position's entry/lot */
+  var liqTxt="";
+  if(m.liq&&m.liq.state==="ok"){
+    var yL=yOfPrice(m.liq.price),ph=plot.h-plot.timeH;
+    var liqPips=m.liq.distFromEntry/a.pipSize;
+    if(yL>=0&&yL<=ph){
+      ctx.strokeStyle="#a855f7";ctx.lineWidth=2;ctx.setLineDash([6,4]);
+      ctx.beginPath();ctx.moveTo(g.x1,yL);ctx.lineTo(g.x2,yL);ctx.stroke();
+      ctx.setLineDash([]);
+      liqTxt="LIQ "+fmt(m.liq.price,dec)+"  "+fmt(liqPips,0)+" pip";
+      posPill(ctx,liqTxt,g.x1+7,m.sign>0?Math.min(ph-13,yL+15):Math.max(13,yL-15),"#c084fc",pw);
+    }else{
+      /* off-chart: edge label with an arrow toward the liquidation price */
+      liqTxt="LIQ "+fmt(m.liq.price,dec)+"  "+fmt(liqPips,0)+" pip "+(yL>ph?"▼":"▲");
+      posPill(ctx,liqTxt,g.x1+7,yL>ph?ph-13:13,"#c084fc",pw);
+    }
+  }
   /* labels: price, pips, % move, USD result, R:R */
   var tpTxt="TP "+fmt(m.tp,dec)+"  +"+fmt(m.tpPips,0)+" pip  +"+fmt(m.tpPct,2)+"%  "+fmtSignedUsd(m.profit);
   var slTxt="SL "+fmt(m.sl,dec)+"  −"+fmt(m.slPips,0)+" pip  −"+fmt(m.slPct,2)+"%  "+fmtSignedUsd(m.loss);
@@ -2213,9 +2390,23 @@ function selectedDrawing(){return drawingsOf().filter(function(d){return d.id===
 function posReadoutHtml(d){
   var m=posMetrics(d),dec=m.a.decimals;
   var capPct=function(v){return m.capital>0?" ("+fmt(v/m.capital*100,1)+"% سرمایه)":"";};
+  var liqLine="";
+  if(m.liq&&m.liq.state==="ok"){
+    var rem=liqRemaining(m.liq,m.entry,m.a.pipSize),tone=liqTone(rem);
+    liqLine='<br><span style="color:#c084fc;font-weight:900">قیمت لیکوید تخمینی LIQ</span> <span dir="ltr" class="num" style="font-weight:900">'+fmt(m.liq.price,dec)+'</span> · از ورود <b>'+liqDistText(rem,dec)+'</b> فاصله دارد'+
+      (tone==="close"?' · <b class="red">خیلی نزدیک است!</b>':tone==="caution"?' · <b class="gold">نزدیک است.</b>':tone==="safe"?' · <b class="green">فاصله زیاد و امن است.</b>':"")+
+      ' <span class="dim">(خط بنفش روی چارت؛ با موجودی سرمایه و لوریج ماشین‌حساب)</span>'+
+      (m.slDist>m.liq.distFromEntry?'<br><b class="red">حد ضرر آن‌طرف قیمت لیکوید است؛ لیکوید زودتر از حد ضرر اتفاق می‌افتد و حد ضرر محافظت نمی‌کند.</b>':"");
+  }else if(m.liq&&m.liq.state==="never"){
+    liqLine='<br><span style="color:#c084fc;font-weight:900">قیمت لیکوید تخمینی:</span> <b class="green">عملاً ندارد</b> <span class="dim">(با موجودی سرمایه و لوریج ماشین‌حساب، فاصله تا لیکوید خیلی زیاد است)</span>';
+  }else if(m.liq&&(m.liq.state==="cantopen"||m.liq.state==="immediate")){
+    liqLine='<br><b class="red">با موجودی سرمایه و لوریج ماشین‌حساب، این پوزیشن باز نمی‌شود و از همان اول در خطر لیکوید است؛ لات را کم کن.</b>';
+  }else if(m.liq&&m.liq.state==="nocapital"){
+    liqLine='<br><span class="dim">برای خط لیکوید، موجودی سرمایه را در ماشین‌حساب وارد کن.</span>';
+  }
   return '<span class="green">حد سود TP</span> <span dir="ltr" class="num">'+fmt(m.tp,dec)+'</span> · '+fmt(m.tpPips,0)+' پیپ · +'+fmt(m.tpPct,2)+'% · سود <span dir="ltr" class="num green">'+fmtSignedUsd(m.profit)+'</span>'+capPct(m.profit)+'<br>'+
     '<span class="red">حد ضرر SL</span> <span dir="ltr" class="num">'+fmt(m.sl,dec)+'</span> · '+fmt(m.slPips,0)+' پیپ · −'+fmt(m.slPct,2)+'% · زیان <span dir="ltr" class="num red">'+fmtSignedUsd(m.loss)+'</span>'+capPct(m.loss)+'<br>'+
-    'نسبت ریسک به ریوارد <b dir="ltr" class="num gold">1 : '+fmt(m.rr,2)+'</b> · لات <span dir="ltr" class="num">'+m.lot+'</span> <span class="dim">(بدون اسپرد و کارمزد)</span>';
+    'نسبت ریسک به ریوارد <b dir="ltr" class="num gold">1 : '+fmt(m.rr,2)+'</b> · لات <span dir="ltr" class="num">'+m.lot+'</span> <span class="dim">(بدون اسپرد و کارمزد)</span>'+liqLine;
 }
 function syncPosEditInputs(d){
   /* live-update the numeric boxes while a handle is dragged, without

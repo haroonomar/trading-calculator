@@ -37,7 +37,7 @@ h2.sec{font-size:1rem;font-weight:800;margin:1.5rem 0 .5rem}
 .topnav button{flex:1;border:0;background:transparent;border-radius:999px;padding:.6rem .5rem;font-weight:800;font-size:.9rem;color:var(--dim);white-space:nowrap}
 .topnav button.on{background:var(--accent);color:var(--on-accent);box-shadow:0 0 18px rgba(214,177,94,.35)}}
 .botnav{position:fixed;inset-inline:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--border);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-.botnav .grid{display:grid;grid-template-columns:repeat(5,1fr)}
+.botnav .grid{display:grid;grid-template-columns:repeat(6,1fr)}
 .botnav button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:.45rem 0 .3rem;font-size:11px;font-weight:800;color:var(--dim);min-height:56px}
 .botnav button.on{color:var(--accent)}
 .botnav .dot{height:4px;width:24px;border-radius:999px;background:transparent}
@@ -394,7 +394,7 @@ body{background:radial-gradient(1200px 500px at 80% -10%,rgba(214,177,94,.07),tr
 h2.sec{letter-spacing:-.01em}
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 input:focus,select:focus{border-color:var(--accent)!important;outline:none;box-shadow:0 0 0 3px rgba(214,177,94,.18)}
-.quickbar{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;margin:.2rem 0 .8rem}
+.quickbar{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem;margin:.2rem 0 .8rem}
 .quickbar button{border:1px solid var(--border);background:linear-gradient(180deg,var(--surface2),var(--surface));border-radius:14px;padding:.6rem .25rem;font-weight:900;font-size:.83rem;color:var(--text);display:flex;flex-direction:column;align-items:center;gap:.25rem;min-height:3.6rem;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .quickbar button:active{border-color:var(--accent);color:var(--accent)}
 .quickbar svg{color:var(--accent)}
@@ -436,6 +436,26 @@ input:focus,select:focus{border-color:var(--accent)!important;outline:none;box-s
 .bars .dlab{font-size:9px;color:var(--dim);margin-top:3px}
 footer{margin-top:2rem;border-top:1px solid var(--border);padding:1rem 0 .5rem;text-align:center}
 footer a{color:var(--accent);font-weight:800}
+
+/* demo trading (virtual $1000) */
+.botnav button{font-size:11px;padding-inline:1px}
+.quickbar button{line-height:1.35;text-align:center}
+.quickbar button.demo-quick{border-color:var(--accent);background:linear-gradient(180deg,rgba(214,177,94,.25),var(--surface));color:var(--accent)}
+@media(max-width:640px){.quickbar button{font-size:.72rem;padding:.55rem .1rem}}
+.demobadge{display:inline-block;background:var(--accent);color:var(--on-accent);border-radius:999px;padding:.05rem .6rem;font-size:.75rem;font-weight:900;vertical-align:middle}
+.demo-stats{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.5rem}
+@media(min-width:768px){.demo-stats{grid-template-columns:repeat(4,1fr)}}
+.demo-stat{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:.65rem .75rem;min-width:0}
+.demo-stat .lab{font-size:.78rem;color:var(--dim);line-height:1.6}
+.demo-stat .val{font-size:1.05rem;font-weight:900;direction:ltr;text-align:right;line-height:1.45;overflow-wrap:anywhere}
+.demo-openbtn{margin-top:.85rem;font-size:1.12rem;padding:.95rem}
+.demo-openbtn.buy{background:var(--green);color:#fff;box-shadow:0 8px 22px rgba(22,199,132,.25)}
+.demo-openbtn.sell{background:var(--red);color:#fff;box-shadow:0 8px 22px rgba(234,57,67,.25)}
+.demo-notice{font-weight:800;line-height:1.95;margin:.65rem 0 0}
+.demo-notice:empty{margin:0}
+.demo-curve{width:100%;height:110px;display:block;margin-top:.5rem}
+.demo-hist{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding:.65rem 0;border-top:1px solid var(--border)}
+.demo-hist:first-of-type{border-top:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
@@ -453,6 +473,7 @@ footer a{color:var(--accent);font-weight:800}
 </details>
 <div class="ticker" id="ticker" aria-label="نوار قیمت زنده دارایی‌ها"></div>
 <nav class="quickbar" aria-label="دسترسی سریع">
+  <button type="button" class="demo-quick" data-quick="demo" aria-label="رفتن سریع به معاملهٔ دمو با موجودی مجازی هزار دلار"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-6 4 3 7-8M15 6h5v5"/></svg>معاملهٔ دمو</button>
   <button type="button" data-quick="chart" aria-label="رفتن سریع به چارت من"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>چارت من</button>
   <button type="button" data-quick="plan" aria-label="رفتن سریع به بررسی پلن معامله"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/></svg>بررسی پلن</button>
   <button type="button" data-quick="journal" aria-label="رفتن سریع به معامله‌های من"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>معامله‌های من</button>
@@ -744,6 +765,80 @@ footer a{color:var(--accent);font-weight:800}
   </div>
 </section>
 
+<!-- ===== demo trading (virtual money) ===== -->
+<section class="tabpage" id="page-demo">
+  <h2 class="sec" style="margin-top:.25rem">معاملهٔ دمو <span class="demobadge">مجازی · $1,000</span></h2>
+  <p class="small dim">با موجودی مجازی <b dir="ltr" class="num">$1,000</b> و قیمت زنده تمرین کن: خرید و فروش با لات و اهرم، سود و زیان زنده، حد سود و حد ضرر خودکار و لیکوید. <b>پول واقعی نیست و به Gate.io وصل نیست</b>؛ هیچ سفارشی در بازار اجرا نمی‌شود. حساب دمو در مرورگر همین گوشی/کامپیوتر ذخیره می‌شود و از «معامله‌های من» کاملاً جداست.</p>
+  <div id="demo-account"></div>
+
+  <h2 class="sec">باز کردن معاملهٔ دمو</h2>
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem" id="demo-pricehead"></div>
+    <div class="field"><label for="demo-asset">دارایی</label>
+      <select id="demo-asset" aria-label="دارایی معاملهٔ دمو" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:.65rem .75rem;font-weight:800"></select>
+    </div>
+    <div class="dirgrid" role="group" aria-label="جهت معاملهٔ دمو">
+      <button type="button" id="demo-dir-buy" aria-label="خرید بای در معاملهٔ دمو">خرید (بای)</button>
+      <button type="button" id="demo-dir-sell" aria-label="فروش سل در معاملهٔ دمو">فروش (سل)</button>
+    </div>
+    <div class="grid2" style="margin-top:.85rem">
+      <div class="field"><label for="demo-lot">حجم لات</label><div class="wrap">
+        <input id="demo-lot" class="num" inputmode="decimal" dir="ltr" style="text-align:left" value="0.01" aria-label="حجم لات معاملهٔ دمو"></div>
+        <div class="chips" id="demo-lotchips"></div>
+      </div>
+      <div class="field"><label for="demo-lev">اهرم (لوریج)</label><div class="wrap">
+        <input id="demo-lev" class="num" inputmode="numeric" dir="ltr" style="text-align:left" value="20" aria-label="اهرم معاملهٔ دمو">
+        <span class="suffix">x</span></div>
+        <div class="chips" id="demo-levchips"></div>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:.85rem">
+      <div class="field"><label for="demo-tp">قیمت حد سود TP (اختیاری)</label><div class="wrap">
+        <input id="demo-tp" class="num" inputmode="decimal" dir="ltr" style="text-align:left" placeholder="خالی = ندارد" aria-label="قیمت حد سود معاملهٔ دمو"></div>
+        <p class="hint">قیمت برسد، معامله خودش بسته می‌شود.</p>
+      </div>
+      <div class="field"><label for="demo-sl">قیمت حد ضرر SL (اختیاری)</label><div class="wrap">
+        <input id="demo-sl" class="num" inputmode="decimal" dir="ltr" style="text-align:left" placeholder="خالی = ندارد" aria-label="قیمت حد ضرر معاملهٔ دمو"></div>
+        <p class="hint">همیشه حد ضرر بگذار تا ضرر محدود بماند.</p>
+      </div>
+    </div>
+    <div id="demo-preview"></div>
+    <button type="button" class="primary demo-openbtn buy" id="demo-open" aria-label="باز کردن معاملهٔ دمو">باز کردن معاملهٔ خرید (بای)</button>
+    <p id="demo-notice" class="demo-notice" role="status"></p>
+  </div>
+
+  <h2 class="sec">پوزیشن‌های باز دمو</h2>
+  <div id="demo-positions"></div>
+
+  <h2 class="sec">تاریخچه و نتیجهٔ دمو</h2>
+  <div id="demo-history"></div>
+
+  <div class="card" style="margin-top:.75rem">
+    <p style="margin:0;font-weight:900">شروع دوباره با $1,000</p>
+    <p class="small dim" style="margin:.35rem 0 0">همهٔ پوزیشن‌های باز و تاریخچهٔ دمو پاک می‌شود و موجودی مجازی دوباره $1,000 می‌شود. «معامله‌های من» دست نمی‌خورد.</p>
+    <div class="btnrow"><button type="button" class="ghost red-b" id="demo-reset" aria-label="شروع دوباره حساب دمو با هزار دلار">شروع دوبارهٔ دمو</button></div>
+    <div id="demo-reset-confirm" hidden>
+      <p class="red" style="font-weight:900;line-height:1.9;margin:.75rem 0 0">مطمئنی؟ نتیجه و تاریخچهٔ دمو پاک می‌شود و از $1,000 شروع می‌کنی.</p>
+      <div class="btnrow">
+        <button type="button" class="ghost red-b" id="demo-reset-yes" aria-label="تأیید شروع دوباره دمو">بله، از اول شروع کن</button>
+        <button type="button" class="ghost" id="demo-reset-no" aria-label="لغو شروع دوباره دمو">لغو</button>
+      </div>
+    </div>
+  </div>
+
+  <details class="panel">
+    <summary>حساب دمو چطور کار می‌کند؟</summary>
+    <div class="body">
+      <p><b>موجودی و اکوییتی:</b> موجودی همان پول مجازی بسته‌شدهٔ حساب است؛ اکوییتی = موجودی + سود/زیان شناور پوزیشن‌های باز (بعد از کم‌کردن کارمزد بستن). نتیجهٔ نهایی تو از اختلاف اکوییتی با $1,000 معلوم می‌شود.</p>
+      <p><b>مارجین:</b> هنگام باز کردن، مارجین لازم (ارزش معامله ÷ اهرم) قفل می‌شود و مارجین آزاد = اکوییتی − مارجین قفل‌شده است. اگر مارجین لازم از مارجین آزاد بیشتر باشد معامله باز نمی‌شود.</p>
+      <p><b>هزینه‌ها:</b> مثل ماشین‌حساب، کارمزد Gate برای هر طرف (باز و بستن جدا) کم می‌شود و اسپرد هم در قیمت ورود و خروج حساب می‌شود: خرید کمی بالاتر از قیمت زنده و فروش کمی پایین‌تر باز می‌شود، پس هر معامله از اول به اندازهٔ اسپرد و کارمزد عقب است.</p>
+      <p><b>حد سود و حد ضرر:</b> وقتی قیمت زنده به TP یا SL برسد، معامله با همان قیمت زندهٔ لحظهٔ رسیدن خودش بسته می‌شود و در تاریخچه می‌آید. اگر صفحه بسته باشد، هنگام برگشتن و آمدن قیمت زنده بررسی و بسته می‌شود.</p>
+      <p><b>لیکوید:</b> مثل Gate، اگر اکوییتی به ۵۰٪ مارجین قفل‌شده برسد (استاپ‌اوت ۵۰٪) همهٔ پوزیشن‌های باز دمو خودکار بسته می‌شوند. قیمت لیکوید هر پوزیشن و فاصله تا آن زنده نشان داده می‌شود.</p>
+      <p><b>هدف دمو:</b> اول اینجا با پول مجازی تمرین کن؛ وقتی چند هفته نتیجه‌ات در دمو ثابت و مثبت شد، آن وقت با پول خیلی کم واقعی شروع کن. سود دمو تضمین سود واقعی نیست، چون در معاملهٔ واقعی احساسات و لغزش قیمت هم هست.</p>
+    </div>
+  </details>
+</section>
+
 <!-- ===== journal ===== -->
 <section class="tabpage" id="page-journal">
   <h2 class="sec" style="margin-top:.25rem">معامله‌های من</h2>
@@ -845,8 +940,9 @@ var state={tab:"calc",symbol:"XBRUSD",direction:"buy",priceManual:false,feeManua
 ASSETS.forEach(function(a){state.quotes[a.symbol]={symbol:a.symbol,price:SNAPSHOT[a.symbol][0],changePercent:SNAPSHOT[a.symbol][1],marketTime:SNAPSHOT_AT,stale:true,source:"snapshot"};});
 
 var TABS=[
-{id:"calc",label:"ماشین‌حساب",icon:"M5 3h14v18H5zM8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"},
+{id:"calc",label:"حساب",full:"ماشین‌حساب",icon:"M5 3h14v18H5zM8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"},
 {id:"chart",label:"نمودار",full:"نمودار زنده",icon:"M4 20V10M9.5 20V4M15 20v-9M20 20V7"},
+{id:"demo",label:"دمو",full:"معاملهٔ دمو",icon:"M4 17l5-6 4 3 7-8M15 6h5v5"},
 {id:"journal",label:"معامله‌ها",full:"معامله‌های من",icon:"M4 6h16v12H4zM4 10h16M8 15h4"},
 {id:"monthly",label:"گزارش",full:"گزارش ماهانه",icon:"M5 20V12M10 20V6M15 20v-7M20 20V9"},
 {id:"news",label:"اخبار",full:"اخبار بازار",icon:"M4 5h13v14H4zM17 9h3v10h-3M7 9h7M7 13h7M7 17h5"}];
@@ -861,6 +957,7 @@ function setTab(tab){
   TABS.forEach(function(t){$("page-"+t.id).classList.toggle("on",t.id===tab);});
   window.scrollTo({top:0});
   if(tab==="chart"){syncChartAsset();renderSessions();if(chart.mode==="own"){resizeChart();if(!chart.candles.length)loadCandles();}else loadTV();}
+  if(tab==="demo")renderDemo();
   if(tab==="journal")renderJournal();
   if(tab==="monthly")renderMonthly();
   if(tab==="news")loadNews(false);
@@ -974,6 +1071,7 @@ function fetchPrices(){
     renderPrices();calc();
     if(state.tab==="journal"&&!journalBusy())renderJournal();
     updateChartLiveCandle();
+    demoOnPrices();
   })
   .catch(function(e){state.diagnostics=[String(e&&e.message||e)];renderPrices();})
   .then(function(){state.fetching=false;$("refreshbtn").disabled=false;$("refreshbtn").textContent="تازه‌سازی";});
@@ -1047,6 +1145,8 @@ function pickAsset(symbol){
   $("in-price").value=q&&q.price!=null?String(q.price):"";
   var sp=specOf(symbol);$("in-contract").value=sp.contract;$("in-pip").value=sp.pip;
   renderPrices();calc();
+  var ds=$("demo-asset");if(ds&&ds.options.length)ds.value=symbol;
+  if(state.tab==="demo")renderDemoPreview();
   if(state.tab==="chart")syncChartAsset();
 }
 function rowHtml(label,value,tone,strong){
@@ -1320,6 +1420,476 @@ function bindCalc(){
   $("dir-sell").addEventListener("click",function(){state.direction="sell";calc();});
   $("backlive").addEventListener("click",function(){state.priceManual=false;var q=state.quotes[state.symbol];if(q&&q.price!=null)$("in-price").value=String(q.price);calc();});
   $("refreshbtn").addEventListener("click",fetchPrices);
+}
+
+/* ================= demo trading (virtual $1000, visitor localStorage) =================
+   Practice account only: no real money, not connected to Gate, and stored
+   under its own key so the owner's journal (gh-trade-journal-v1) is never
+   touched. Prices are the same live quotes the calculator uses; costs
+   mirror the calculator (Gate commission per side + known spread in the
+   fill prices). TP/SL and stop-out are checked on every live price update. */
+/* DEMO-CORE-START */
+var DEMO_START_BALANCE=1000;
+function demoSpread(a){return a.gateSpec&&a.gateSpec.spreadPrice!==undefined?a.gateSpec.spreadPrice:0;}
+function demoSpreadKnown(a){return !!(a.gateSpec&&a.gateSpec.spreadPrice!==undefined);}
+/* buy opens at ask / closes at bid, sell opens at bid / closes at ask:
+   the round trip pays the spread once, like the calculator's cost model */
+function demoFillPrice(a,direction,livePrice,opening){
+  var half=demoSpread(a)/2;
+  if(direction==="buy")return opening?livePrice+half:livePrice-half;
+  return opening?livePrice-half:livePrice+half;
+}
+function demoUnits(a,lot){return a.contractSize*lot;}
+function demoPositionValue(a,lot,price){return a.quoteJpy?demoUnits(a,lot):price*demoUnits(a,lot);}
+function demoMargin(a,lot,price,leverage){return leverage>0?demoPositionValue(a,lot,price)/leverage:NaN;}
+function demoFee(a,lot){return lot*a.commission;}
+function demoGrossPnl(a,pos,exitPrice){
+  var sign=pos.direction==="buy"?1:-1;
+  return sign*(exitPrice-pos.entryPrice)*demoUnits(a,pos.lot)/(a.quoteJpy?exitPrice:1);
+}
+/* floating PnL net of the closing fee (opening fee was paid from balance) */
+function demoFloatingPnl(a,pos,livePrice){
+  return demoGrossPnl(a,pos,demoFillPrice(a,pos.direction,livePrice,false))-demoFee(a,pos.lot);
+}
+function demoAccountState(demo,quotes){
+  var floating=0,locked=0;
+  demo.positions.forEach(function(p){
+    var a=assetOf(p.symbol),q=quotes[p.symbol];
+    locked+=p.margin;
+    floating+=q&&q.price>0?demoFloatingPnl(a,p,q.price):-demoFee(a,p.lot);
+  });
+  var equity=demo.balance+floating;
+  return{balance:demo.balance,floating:floating,equity:equity,lockedMargin:locked,
+    freeMargin:equity-locked,marginLevel:locked>0?equity/locked*100:Infinity,
+    result:equity-DEMO_START_BALANCE,
+    resultPct:(equity-DEMO_START_BALANCE)/DEMO_START_BALANCE*100};
+}
+/* TP/SL trigger on the price the position would actually close at */
+function demoTrigger(pos,exitPrice){
+  var buy=pos.direction==="buy";
+  if(pos.tpPrice!=null&&(buy?exitPrice>=pos.tpPrice:exitPrice<=pos.tpPrice))return"tp";
+  if(pos.slPrice!=null&&(buy?exitPrice<=pos.slPrice:exitPrice>=pos.slPrice))return"sl";
+  return null;
+}
+/* Gate stop-out: force-close when equity falls to 50% of locked margin */
+function demoIsLiquidated(acct){return acct.lockedMargin>0&&acct.equity<=STOP_OUT*acct.lockedMargin;}
+/* liquidation price of one position inside the shared demo account:
+   equity = balance + floating - grossNow + grossAtPrice, set to
+   STOP_OUT x lockedMargin and solved for the price (exact for USDJPY) */
+function demoLiquidationPrice(a,pos,balance,floating,lockedMargin,grossNow){
+  var sign=pos.direction==="buy"?1:-1,units=demoUnits(a,pos.lot);
+  var lossBudget=balance+floating-grossNow-STOP_OUT*lockedMargin;
+  if(!(lossBudget>0))return{state:"immediate",price:NaN,lossBudget:lossBudget};
+  var price;
+  if(a.quoteJpy){
+    if(sign>0)price=pos.entryPrice*units/(units+lossBudget);
+    else{
+      if(lossBudget>=units)return{state:"never",price:NaN,lossBudget:lossBudget};
+      price=pos.entryPrice*units/(units-lossBudget);
+    }
+  }else price=pos.entryPrice-sign*lossBudget/units;
+  if(sign>0&&!(price>0))return{state:"never",price:NaN,lossBudget:lossBudget};
+  return{state:"ok",price:price,lossBudget:lossBudget,
+    distFromEntry:sign*(pos.entryPrice-price)};
+}
+function demoValidateOpen(o){
+  var a=o.asset,g=a.gateSpec;
+  if(!(o.livePrice>0))return{error:"قیمت زندهٔ این دارایی هنوز نیامده است؛ چند لحظه صبر کن یا دکمهٔ تازه‌سازی را بزن."};
+  if(!(o.lot>0))return{error:"حجم لات را درست وارد کن (مثل 0.01)."};
+  if(Math.abs(o.lot*100-Math.round(o.lot*100))>1e-9)
+    return{error:"لات را با دو رقم اعشار وارد کن (مثل 0.01 یا 0.05 یا 0.10)."};
+  if(o.lot<g.minLot)return{error:"حداقل لات این دارایی در Gate برابر "+g.minLot+" است."};
+  if(o.lot>g.maxLot)return{error:"حداکثر لات این دارایی در Gate برابر "+g.maxLot+" است."};
+  if(!(o.leverage>=1)||Math.round(o.leverage)!==o.leverage)
+    return{error:"اهرم باید عدد کامل و حداقل 1x باشد."};
+  if(o.leverage>g.maxLeverage)
+    return{error:"حداکثر اهرم این دارایی در Gate برابر "+g.maxLeverage+"x است."};
+  var entry=demoFillPrice(a,o.direction,o.livePrice,true);
+  var buy=o.direction==="buy";
+  if(o.tpPrice!=null&&!(buy?o.tpPrice>entry:o.tpPrice<entry))
+    return{error:"حد سود TP در "+(buy?"خرید باید بالاتر از قیمت ورود":"فروش باید پایین‌تر از قیمت ورود")+
+      " ("+entry.toFixed(a.decimals)+") باشد."};
+  if(o.slPrice!=null&&!(buy?o.slPrice<entry:o.slPrice>entry))
+    return{error:"حد ضرر SL در "+(buy?"خرید باید پایین‌تر از قیمت ورود":"فروش باید بالاتر از قیمت ورود")+
+      " ("+entry.toFixed(a.decimals)+") باشد."};
+  var margin=demoMargin(a,o.lot,entry,o.leverage);
+  if(margin>o.freeMargin)
+    return{error:"مارجین لازم این معامله $"+margin.toFixed(2)+" است ولی مارجین آزاد دمو فقط $"+
+      Math.max(o.freeMargin,0).toFixed(2)+" است؛ لات را کم کن، اهرم را بالا ببر یا پوزیشنی را ببند."};
+  return{entryPrice:entry,margin:margin,openFee:demoFee(a,o.lot),closeFee:demoFee(a,o.lot)};
+}
+/* DEMO-CORE-END */
+
+var DEMO_KEY="gh-trade-demo-v1";
+function demoFresh(){return{balance:DEMO_START_BALANCE,positions:[],history:[],
+  startedAt:new Date().toISOString()};}
+var demo=load(DEMO_KEY,null);
+if(!demo||typeof demo.balance!=="number"||!Array.isArray(demo.positions)||!Array.isArray(demo.history))
+  demo=demoFresh();
+var demoUi={direction:"buy"};
+var DEMO_REASONS={manual:"بستن دستی",tp:"حد سود TP",sl:"حد ضرر SL",liq:"لیکوید (استاپ‌اوت ۵۰٪)"};
+function saveDemo(){store(DEMO_KEY,demo);}
+function demoNotice(msg,tone){
+  var el=$("demo-notice");
+  if(el){el.textContent=msg;el.className="demo-notice "+(tone||"");}
+}
+function demoStat(lab,val,tone){
+  return '<div class="demo-stat"><div class="lab">'+lab+'</div><div class="val num '+(tone||"")+'">'+val+'</div></div>';
+}
+function renderDemoAccount(){
+  var acct=demoAccountState(demo,state.quotes);
+  var resTone=acct.result>0?"green":acct.result<0?"red":"";
+  var html='<div class="card"><p style="margin:0;font-weight:900">حساب دمو <span class="dim" style="font-weight:700">(پول مجازی)</span>'+
+    (demo.startedAt?' <span class="small dim">· شروع: '+kabulDateTime(demo.startedAt)+' کابل</span>':"")+'</p>'+
+    '<div class="demo-stats">'+
+    demoStat("موجودی دمو",fmtUsd(acct.balance))+
+    demoStat("اکوییتی (با سود/زیان شناور)",fmtUsd(acct.equity),resTone)+
+    demoStat("سود/زیان شناور",fmtSignedUsd(acct.floating),acct.floating>0?"green":acct.floating<0?"red":"")+
+    demoStat("نتیجه از شروع $1,000",fmtSignedUsd(acct.result)+" ("+(acct.result>=0?"+":"−")+fmt(Math.abs(acct.resultPct),1)+"%)",resTone)+
+    demoStat("مارجین قفل‌شده",fmtUsd(acct.lockedMargin))+
+    demoStat("مارجین آزاد",fmtUsd(acct.freeMargin),acct.freeMargin<0?"red":"green")+
+    demoStat("سطح مارجین",acct.lockedMargin>0?fmt(acct.marginLevel,0)+"%":"—",
+      acct.lockedMargin>0&&acct.marginLevel<=100?"red":acct.lockedMargin>0&&acct.marginLevel<=200?"gold":"")+
+    demoStat("پوزیشن باز",faNum(demo.positions.length))+
+    '</div>';
+  if(demo.balance<=0&&!demo.positions.length)
+    html+='<div class="warn">موجودی دمو تمام شده است. از بخش «شروع دوباره با $1,000» پایین صفحه، دوباره با پول مجازی شروع کن و این بار لات کوچک‌تر و حد ضرر بگذار.</div>';
+  else if(acct.lockedMargin>0&&acct.marginLevel<=100)
+    html+='<div class="warn">سطح مارجین پایین است؛ اگر اکوییتی به ۵۰٪ مارجین قفل‌شده برسد، پوزیشن‌ها لیکوید می‌شوند. پوزیشنی را ببند یا حجم را کم کن.</div>';
+  html+='</div>';
+  $("demo-account").innerHTML=html;
+}
+function demoTicket(){
+  var sel=$("demo-asset");
+  var symbol=sel&&sel.value?sel.value:state.symbol;
+  var tpRaw=$("demo-tp").value.trim(),slRaw=$("demo-sl").value.trim();
+  var tp=parseNum(tpRaw),sl=parseNum(slRaw);
+  return{symbol:symbol,asset:assetOf(symbol),quote:state.quotes[symbol],
+    lot:parseNum($("demo-lot").value),leverage:parseNum($("demo-lev").value),
+    tp:tp>0?tp:null,sl:sl>0?sl:null,
+    tpInvalid:tpRaw!==""&&!(tp>0),slInvalid:slRaw!==""&&!(sl>0)};
+}
+function demoPriceWarnings(a,q){
+  var w="";
+  if(q&&q.stale)
+    w+='<p class="small gold" style="font-weight:800;line-height:1.9;margin:.6rem 0 0">قیمت این دارایی الان لایو نیست و قیمت ذخیره‌شده است'+
+      (q.marketTime?" ("+kabulDateTime(q.marketTime)+" کابل)":"")+
+      '؛ معاملهٔ دمو با همین قیمت باز می‌شود و حد سود، حد ضرر و لیکوید فقط وقتی قیمت لایو برگردد خودکار اجرا می‌شوند.</p>';
+  if(!demoSpreadKnown(a))
+    w+='<p class="small dim" style="line-height:1.9;margin:.4rem 0 0">اسپرد این دارایی در داده‌های Gate ما نیست، پس در دمو صفر حساب شد؛ در معاملهٔ واقعی هزینهٔ اسپرد هم از نتیجه کم می‌شود.</p>';
+  return w;
+}
+function renderDemoPreview(){
+  var sel=$("demo-asset");
+  if(!sel||!sel.options.length)return;
+  var t=demoTicket(),a=t.asset,q=t.quote,buy=demoUi.direction==="buy";
+  $("demo-pricehead").innerHTML=iconSVG(a.symbol,48)+
+    '<div><p style="margin:0;font-size:1.1rem;font-weight:900">'+esc(a.nameFa)+'</p>'+
+    '<p dir="ltr" class="num dim" style="margin:0;text-align:right;font-weight:800;font-size:.85rem">'+a.symbol+'</p></div>'+
+    (q&&q.price!=null
+      ?'<div style="margin-inline-start:auto;text-align:left"><p dir="ltr" class="num gold" style="margin:0;font-size:1.5rem;font-weight:900">'+fmtPrice(q.price,a.decimals)+'</p>'+
+       '<p style="margin:0;font-size:.78rem;font-weight:800" class="'+(q.stale?"gold":"green")+'">'+(q.stale?"قیمت ذخیره‌شده":"قیمت لایو")+'</p></div>'
+      :"");
+  $("demo-lotchips").innerHTML=LOTS.filter(function(n){return n<=a.gateSpec.maxLot;}).map(function(n){
+    return '<button type="button" data-demo-lot="'+n+'" aria-label="لات سریع دمو '+n+'" aria-pressed="'+
+      (Math.abs(t.lot-n)<1e-9)+'" class="num '+(Math.abs(t.lot-n)<1e-9?"on":"")+'">'+n+'</button>';}).join("");
+  var levs=LEVERAGES.concat(a.gateSpec.maxLeverage>500?[a.gateSpec.maxLeverage]:[])
+    .filter(function(n){return n<=a.gateSpec.maxLeverage;});
+  $("demo-levchips").innerHTML=levs.map(function(n){
+    return '<button type="button" data-demo-lev="'+n+'" aria-label="اهرم سریع دمو '+n+'x" aria-pressed="'+
+      (t.leverage===n)+'" class="num '+(t.leverage===n?"on":"")+'">'+n+'x</button>';}).join("");
+  $("demo-dir-buy").className=buy?"buy-on":"";
+  $("demo-dir-sell").className=buy?"":"sell-on";
+  $("demo-dir-buy").setAttribute("aria-pressed",buy);
+  $("demo-dir-sell").setAttribute("aria-pressed",!buy);
+  var openBtn=$("demo-open");
+  openBtn.textContent=buy?"باز کردن معاملهٔ خرید (بای)":"باز کردن معاملهٔ فروش (سل)";
+  openBtn.className="primary demo-openbtn "+(buy?"buy":"sell");
+  var acct=demoAccountState(demo,state.quotes);
+  if(t.tpInvalid||t.slInvalid){
+    $("demo-preview").innerHTML='<div class="warn">قیمت حد سود و حد ضرر را درست وارد کن یا خالی بگذار.</div>';
+    openBtn.disabled=true;return;
+  }
+  var v=demoValidateOpen({asset:a,direction:demoUi.direction,lot:t.lot,leverage:t.leverage,
+    livePrice:q?q.price:NaN,tpPrice:t.tp,slPrice:t.sl,freeMargin:acct.freeMargin});
+  if(v.error){
+    $("demo-preview").innerHTML='<div class="warn">'+esc(v.error)+'</div>'+demoPriceWarnings(a,q);
+    openBtn.disabled=true;return;
+  }
+  openBtn.disabled=false;
+  var exitNow=demoFillPrice(a,demoUi.direction,q.price,false);
+  var posLike={direction:demoUi.direction,entryPrice:v.entryPrice,lot:t.lot};
+  var grossNow=demoGrossPnl(a,posLike,exitNow);
+  var liq=demoLiquidationPrice(a,posLike,demo.balance,acct.floating,
+    acct.lockedMargin+v.margin,grossNow);
+  var spreadCost=demoSpread(a)*demoUnits(a,t.lot)/(a.quoteJpy?q.price:1);
+  var pipValue=demoUnits(a,t.lot)*a.pipSize/(a.quoteJpy?q.price:1);
+  var rows=
+    rowHtml("قیمت ورود دمو (با اسپرد)",fmtPrice(v.entryPrice,a.decimals),"",true)+
+    rowHtml("مارجین لازم (قفل می‌شود)",fmtUsd(v.margin),"",true)+
+    rowHtml("مارجین آزاد بعد از باز کردن",fmtUsd(acct.freeMargin-v.margin),"green")+
+    rowHtml("کارمزد باز کردن (الان از موجودی کم می‌شود)",fmtUsd(v.openFee))+
+    rowHtml("کارمزد بستن (هنگام بستن کم می‌شود)",fmtUsd(v.closeFee))+
+    rowHtml("هزینهٔ اسپرد تقریبی",fmtUsd(spreadCost))+
+    rowHtml("ارزش هر پیپ",fmtUsd(pipValue));
+  if(t.tp!=null)
+    rows+=rowHtml("سود خالص در حد سود TP",
+      fmtSignedUsd(demoGrossPnl(a,posLike,t.tp)-v.openFee-v.closeFee),"green",true);
+  if(t.sl!=null)
+    rows+=rowHtml("زیان خالص در حد ضرر SL",
+      fmtSignedUsd(demoGrossPnl(a,posLike,t.sl)-v.openFee-v.closeFee),"red",true);
+  var liqHtml;
+  if(liq.state==="ok"){
+    var rem={dist:liq.distFromEntry,pips:liq.distFromEntry/a.pipSize,
+      pct:liq.distFromEntry/v.entryPrice*100};
+    liqHtml=rowHtml("قیمت لیکوید تخمینی",fmtPrice(liq.price,a.decimals),"red",true)+
+      rowHtml("فاصله از ورود تا لیکوید",liqDistText(rem,a.decimals));
+    if(t.sl!=null&&(buy?v.entryPrice-t.sl:t.sl-v.entryPrice)>liq.distFromEntry)
+      liqHtml+='<p class="red" style="font-weight:800;line-height:1.9;margin:.4rem 0 0">هشدار: حد ضرر آن‌طرف قیمت لیکوید است؛ لیکوید زودتر از حد ضرر اتفاق می‌افتد. حد ضرر را نزدیک‌تر بگذار یا لات را کم کن.</p>';
+  }else if(liq.state==="never")
+    liqHtml=rowHtml("قیمت لیکوید","با این موجودی و لات عملاً لیکوید نمی‌شوی","green");
+  else
+    liqHtml='<p class="red" style="font-weight:800;line-height:1.9;margin:.4rem 0 0">حساب دمو همین حالا در محدودهٔ لیکوید است؛ اول پوزیشن‌های باز را ببند.</p>';
+  $("demo-preview").innerHTML=
+    '<div class="rows" style="background:var(--surface2);border-radius:10px;padding:0 .75rem;margin-top:.85rem">'+
+    rows+liqHtml+'</div>'+demoPriceWarnings(a,q);
+}
+function openDemoTrade(){
+  var t=demoTicket(),a=t.asset,q=t.quote;
+  if(t.tpInvalid||t.slInvalid){demoNotice("قیمت حد سود و حد ضرر را درست وارد کن یا خالی بگذار.","red");return;}
+  var acct=demoAccountState(demo,state.quotes);
+  var v=demoValidateOpen({asset:a,direction:demoUi.direction,lot:t.lot,leverage:t.leverage,
+    livePrice:q?q.price:NaN,tpPrice:t.tp,slPrice:t.sl,freeMargin:acct.freeMargin});
+  if(v.error){demoNotice(v.error,"red");renderDemoPreview();return;}
+  demo.balance-=v.openFee;
+  demo.positions.unshift({id:Date.now()+Math.floor(Math.random()*1000),symbol:t.symbol,
+    direction:demoUi.direction,lot:t.lot,leverage:t.leverage,entryPrice:v.entryPrice,
+    liveAtOpen:q.price,margin:v.margin,openFee:v.openFee,tpPrice:t.tp,slPrice:t.sl,
+    spread:demoSpread(a),openedAt:new Date().toISOString()});
+  saveDemo();
+  demoNotice("معاملهٔ دمو باز شد: "+(demoUi.direction==="buy"?"خرید":"فروش")+" "+a.nameFa+
+    " با لات "+t.lot+" و اهرم "+t.leverage+"x در قیمت "+fmtPrice(v.entryPrice,a.decimals)+
+    "؛ مارجین قفل‌شده "+fmtUsd(v.margin)+". سود و زیانش پایین زنده دیده می‌شود.","green");
+  renderDemo();
+}
+function closeDemoPosition(id,reason){
+  var idx=-1;
+  for(var i=0;i<demo.positions.length;i++)if(demo.positions[i].id===id)idx=i;
+  if(idx<0)return null;
+  var p=demo.positions[idx],a=assetOf(p.symbol),q=state.quotes[p.symbol];
+  if(!q||!(q.price>0))return null;
+  var exit=demoFillPrice(a,p.direction,q.price,false);
+  var gross=demoGrossPnl(a,p,exit),closeFee=demoFee(a,p.lot);
+  var net=gross-p.openFee-closeFee;
+  demo.balance+=gross-closeFee;
+  demo.positions.splice(idx,1);
+  var rec=Object.assign({},p,{exitPrice:exit,exitLive:q.price,grossPnl:gross,
+    closeFee:closeFee,netPnl:net,reason:reason,closedAt:new Date().toISOString(),
+    balanceAfter:demo.balance});
+  demo.history.unshift(rec);
+  saveDemo();
+  return rec;
+}
+function demoCloseText(rec){
+  return "معاملهٔ دمو بسته شد ("+DEMO_REASONS[rec.reason]+"): "+
+    (rec.direction==="buy"?"خرید ":"فروش ")+assetOf(rec.symbol).nameFa+
+    " · نتیجهٔ خالص "+fmtSignedUsd(rec.netPnl)+
+    " · موجودی دمو حالا "+fmtUsd(demo.balance);
+}
+/* runs on every live price update, whichever tab is open */
+function demoOnPrices(){
+  if(!demo.positions.length){
+    if(state.tab==="demo")renderDemo();
+    return;
+  }
+  var closed=[];
+  demo.positions.slice().forEach(function(p){
+    var q=state.quotes[p.symbol];
+    if(!q||q.stale||!(q.price>0))return;
+    var a=assetOf(p.symbol);
+    var trig=demoTrigger(p,demoFillPrice(a,p.direction,q.price,false));
+    if(trig){
+      var rec=closeDemoPosition(p.id,trig);
+      if(rec)closed.push(rec);
+    }
+  });
+  if(demo.positions.length){
+    var acct=demoAccountState(demo,state.quotes);
+    var allLive=demo.positions.every(function(p){
+      var q=state.quotes[p.symbol];return q&&!q.stale&&q.price>0;});
+    if(allLive&&demoIsLiquidated(acct)){
+      demo.positions.slice().forEach(function(p){
+        var rec=closeDemoPosition(p.id,"liq");
+        if(rec)closed.push(rec);
+      });
+    }
+  }
+  if(closed.length)
+    demoNotice(closed.map(demoCloseText).join(" · "),
+      closed[closed.length-1].netPnl>=0?"green":"red");
+  if(state.tab==="demo")renderDemo();
+}
+function renderDemoPositions(){
+  var box=$("demo-positions");
+  if(!demo.positions.length){
+    box.innerHTML='<div class="card small dim" style="line-height:1.9">پوزیشن بازی نیست. از بالا یک معاملهٔ دمو باز کن تا سود و زیان زنده‌اش اینجا دیده شود.</div>';
+    return;
+  }
+  var acct=demoAccountState(demo,state.quotes);
+  box.innerHTML=demo.positions.map(function(p){
+    var a=assetOf(p.symbol),q=state.quotes[p.symbol],buy=p.direction==="buy";
+    var live=q?q.price:null;
+    var exitNow=live!=null?demoFillPrice(a,p.direction,live,false):null;
+    var grossNow=exitNow!=null?demoGrossPnl(a,p,exitNow):NaN;
+    var floating=live!=null?demoFloatingPnl(a,p,live):NaN;
+    var pips=exitNow!=null?(buy?1:-1)*(exitNow-p.entryPrice)/a.pipSize:NaN;
+    var liq=live!=null?demoLiquidationPrice(a,p,demo.balance,acct.floating,acct.lockedMargin,grossNow):null;
+    var liqHtml="";
+    if(liq&&liq.state==="ok"){
+      var dist=(buy?1:-1)*(live-liq.price);
+      var rem={dist:dist,pips:dist/a.pipSize,pct:dist/live*100};
+      liqHtml='<div class="tpsl liq '+liqTone(rem)+'">قیمت لیکوید تخمینی <span dir="ltr" class="num">'+
+        fmtPrice(liq.price,a.decimals)+'</span> · تا لیکوید <b>'+liqDistText(rem,a.decimals)+
+        '</b> مانده است.</div>';
+    }else if(liq&&liq.state==="never")
+      liqHtml='<div class="tpsl liq">با موجودی فعلی دمو، این پوزیشن عملاً لیکوید نمی‌شود.</div>';
+    else if(liq)
+      liqHtml='<div class="tpsl liq close"><b class="red">حساب در محدودهٔ لیکوید است.</b></div>';
+    function tpslLine(kind,price){
+      if(price==null)
+        return '<div class="tpsl none">'+(kind==="tp"?"حد سود TP":"حد ضرر SL")+' ندارد.</div>';
+      var net=demoGrossPnl(a,p,price)-p.openFee-demoFee(a,p.lot);
+      return '<div class="tpsl '+kind+'">'+(kind==="tp"?'<span class="green">حد سود TP</span>':'<span class="red">حد ضرر SL</span>')+
+        ' <span dir="ltr" class="num">'+fmtPrice(price,a.decimals)+'</span> · نتیجهٔ خالص در آن قیمت '+
+        '<span dir="ltr" class="num '+(net>=0?"green":"red")+'">'+fmtSignedUsd(net)+'</span></div>';
+    }
+    return '<div class="card trade"><div class="head">'+
+      '<span style="display:flex;align-items:center;gap:.6rem">'+iconSVG(a.symbol,38)+
+      '<span><b>'+esc(a.nameFa)+'</b> <span dir="ltr" class="num dim" style="font-size:.82rem">'+a.symbol+'</span><br>'+
+      '<span class="small dim">لات <span dir="ltr" class="num">'+p.lot+'</span> · اهرم <span dir="ltr" class="num">'+p.leverage+'x</span> · باز شده '+kabulDateTime(p.openedAt)+' کابل</span></span></span>'+
+      '<span class="dirbadge" style="background:'+(buy?"var(--green)":"var(--red)")+'">'+(buy?"خرید بای":"فروش سل")+'</span></div>'+
+      '<p class="pnl-big num '+(floating>0?"green":floating<0?"red":"")+'">'+fmtSignedUsd(floating)+'</p>'+
+      '<p style="text-align:center;margin:.15rem 0 0" class="small dim">سود/زیان زنده (بعد از کارمزد بستن)'+
+      (isFinite(pips)?' · <span dir="ltr" class="num">'+fmtSignedPips(pips)+'</span>':"")+
+      (p.margin>0&&isFinite(floating)?' · <span dir="ltr" class="num">'+(floating>=0?"+":"−")+fmt(Math.abs(floating/p.margin*100),1)+'%</span> مارجین':"")+'</p>'+
+      '<div class="rows" style="margin-top:.4rem">'+
+      rowHtml("قیمت ورود",fmtPrice(p.entryPrice,a.decimals))+
+      rowHtml("قیمت "+(q&&q.stale?"ذخیره‌شده":"زنده"),fmtPrice(live,a.decimals),"",true)+
+      rowHtml("مارجین قفل‌شده",fmtUsd(p.margin))+
+      '</div>'+tpslLine("tp",p.tpPrice)+tpslLine("sl",p.slPrice)+liqHtml+
+      '<div class="btnrow"><button type="button" class="ghost gold-b" data-demo-close="'+p.id+
+      '" aria-label="بستن معاملهٔ دمو '+esc(a.nameFa)+' با قیمت فعلی">بستن با قیمت فعلی</button></div></div>';
+  }).join("");
+}
+function demoCurveHtml(){
+  var chron=demo.history.slice().reverse();
+  var pts=[DEMO_START_BALANCE].concat(chron.map(function(h){return h.balanceAfter;}));
+  if(pts.length<2)return"";
+  var realMin=Math.min.apply(null,pts),realMax=Math.max.apply(null,pts);
+  var min=realMin,max=realMax;
+  if(max-min<1){max+=0.5;min-=0.5;}
+  var W=320,H=100,pad=6;
+  function x(i){return pad+i*(W-2*pad)/(pts.length-1);}
+  function y(v){return H-pad-(v-min)*(H-2*pad)/(max-min);}
+  var line=pts.map(function(v,i){return x(i).toFixed(1)+","+y(v).toFixed(1);}).join(" ");
+  var last=pts[pts.length-1];
+  var col=last>=DEMO_START_BALANCE?"var(--green)":"var(--red)";
+  return '<svg class="demo-curve" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" dir="ltr" role="img" aria-label="نمودار موجودی دمو از شروع تا حالا">'+
+    '<line x1="0" x2="'+W+'" y1="'+y(DEMO_START_BALANCE).toFixed(1)+'" y2="'+y(DEMO_START_BALANCE).toFixed(1)+
+    '" stroke="var(--accent)" stroke-width="1" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>'+
+    '<polyline points="'+line+'" fill="none" stroke="'+col+'" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>'+
+    '<p class="small dim" style="margin:.25rem 0 0">خط طلایی = موجودی شروع $1,000 · کمترین موجودی <span dir="ltr" class="num">'+fmtUsd(realMin)+
+    '</span> · بیشترین <span dir="ltr" class="num">'+fmtUsd(realMax)+'</span></p>';
+}
+function renderDemoHistory(){
+  var box=$("demo-history");
+  var acct=demoAccountState(demo,state.quotes);
+  if(!demo.history.length){
+    box.innerHTML='<div class="card small dim" style="line-height:1.9">هنوز معاملهٔ بسته‌شده‌ای در دمو نیست. نتیجهٔ نهایی و تاریخچه بعد از بستن اولین معامله اینجا دیده می‌شود.'+
+      (demo.positions.length?' نتیجهٔ فعلی با پوزیشن باز: <b dir="ltr" class="num '+(acct.result>=0?"green":"red")+'">'+fmtSignedUsd(acct.result)+'</b>':"")+'</div>';
+    return;
+  }
+  var wins=demo.history.filter(function(h){return h.netPnl>0;});
+  var losses=demo.history.filter(function(h){return h.netPnl<0;});
+  var total=demo.history.reduce(function(s,h){return s+h.netPnl;},0);
+  var best=Math.max.apply(null,demo.history.map(function(h){return h.netPnl;}));
+  var worst=Math.min.apply(null,demo.history.map(function(h){return h.netPnl;}));
+  var winRate=wins.length/demo.history.length*100;
+  var html='<div class="card"><p style="margin:0;font-weight:900">نتیجهٔ دمو تا حالا</p>'+
+    '<div class="demo-stats">'+
+    demoStat("مجموع سود/زیان خالص",fmtSignedUsd(total),total>0?"green":total<0?"red":"")+
+    demoStat("معاملهٔ بسته‌شده",faNum(demo.history.length))+
+    demoStat("برد / باخت",faNum(wins.length)+" / "+faNum(losses.length))+
+    demoStat("نرخ برد",fmt(winRate,0)+"%",winRate>=50?"green":"gold")+
+    demoStat("بهترین معامله",fmtSignedUsd(best),best>0?"green":best<0?"red":"")+
+    demoStat("بدترین معامله",fmtSignedUsd(worst),worst<0?"red":worst>0?"green":"")+
+    demoStat("موجودی فعلی دمو",fmtUsd(demo.balance))+
+    demoStat("نتیجه با پوزیشن‌های باز",fmtSignedUsd(acct.result)+" ("+(acct.result>=0?"+":"−")+fmt(Math.abs(acct.resultPct),1)+"%)",
+      acct.result>0?"green":acct.result<0?"red":"")+
+    '</div>'+demoCurveHtml()+'</div>';
+  html+='<div class="card" style="margin-top:.75rem"><p style="margin:0 0 .25rem;font-weight:900">تاریخچهٔ معامله‌های بسته‌شده</p>'+
+    demo.history.slice(0,30).map(function(h){
+      var a=assetOf(h.symbol),buy=h.direction==="buy";
+      return '<div class="demo-hist"><span style="display:flex;align-items:center;gap:.55rem;min-width:0">'+
+        iconSVG(h.symbol,34)+'<span><b>'+esc(a.nameFa)+'</b> '+
+        '<span class="'+(buy?"green":"red")+'" style="font-weight:900">'+(buy?"خرید":"فروش")+'</span>'+
+        ' <span class="small dim">لات <span dir="ltr" class="num">'+h.lot+'</span> · اهرم <span dir="ltr" class="num">'+h.leverage+'x</span></span><br>'+
+        '<span class="small dim"><span dir="ltr" class="num">'+fmtPrice(h.entryPrice,a.decimals)+' ← '+fmtPrice(h.exitPrice,a.decimals)+'</span> · '+
+        DEMO_REASONS[h.reason]+' · '+kabulDateTime(h.closedAt)+' کابل · موجودی بعدش <span dir="ltr" class="num">'+fmtUsd(h.balanceAfter)+'</span></span></span></span>'+
+        '<b dir="ltr" class="num '+(h.netPnl>0?"green":h.netPnl<0?"red":"")+'" style="font-size:1.1rem">'+fmtSignedUsd(h.netPnl)+'</b></div>';
+    }).join("")+
+    (demo.history.length>30?'<p class="small dim" style="margin:.5rem 0 0">'+faNum(demo.history.length-30)+' معاملهٔ قدیمی‌تر در آمار بالا حساب شده‌اند.</p>':"")+
+    '</div>';
+  box.innerHTML=html;
+}
+function renderDemo(){
+  if(!$("demo-account"))return;
+  renderDemoAccount();
+  renderDemoPreview();
+  renderDemoPositions();
+  renderDemoHistory();
+}
+function bindDemo(){
+  var sel=$("demo-asset");
+  if(!sel)return;
+  sel.innerHTML=ASSETS.map(function(a){
+    return '<option value="'+a.symbol+'">'+a.symbol+' — '+esc(a.nameFa)+'</option>';}).join("");
+  sel.value=state.symbol;
+  sel.addEventListener("change",renderDemoPreview);
+  ["demo-lot","demo-lev","demo-tp","demo-sl"].forEach(function(id){
+    $(id).addEventListener("input",renderDemoPreview);});
+  $("demo-dir-buy").addEventListener("click",function(){demoUi.direction="buy";renderDemoPreview();});
+  $("demo-dir-sell").addEventListener("click",function(){demoUi.direction="sell";renderDemoPreview();});
+  $("demo-lotchips").addEventListener("click",function(e){
+    var b=e.target.closest("[data-demo-lot]");
+    if(b){$("demo-lot").value=b.getAttribute("data-demo-lot");renderDemoPreview();}});
+  $("demo-levchips").addEventListener("click",function(e){
+    var b=e.target.closest("[data-demo-lev]");
+    if(b){$("demo-lev").value=b.getAttribute("data-demo-lev");renderDemoPreview();}});
+  $("demo-open").addEventListener("click",openDemoTrade);
+  $("demo-positions").addEventListener("click",function(e){
+    var b=e.target.closest("[data-demo-close]");
+    if(!b)return;
+    var rec=closeDemoPosition(Number(b.getAttribute("data-demo-close")),"manual");
+    if(rec)demoNotice(demoCloseText(rec),rec.netPnl>=0?"green":"red");
+    renderDemo();
+  });
+  $("demo-reset").addEventListener("click",function(){
+    $("demo-reset-confirm").hidden=false;
+    $("demo-reset").hidden=true;
+  });
+  $("demo-reset-no").addEventListener("click",function(){
+    $("demo-reset-confirm").hidden=true;
+    $("demo-reset").hidden=false;
+  });
+  $("demo-reset-yes").addEventListener("click",function(){
+    demo=demoFresh();
+    saveDemo();
+    $("demo-reset-confirm").hidden=true;
+    $("demo-reset").hidden=false;
+    demoNotice("حساب دمو از اول شروع شد؛ موجودی مجازی دوباره $1,000 است.","green");
+    renderDemo();
+  });
 }
 
 /* ================= journal (localStorage) ================= */
@@ -5430,6 +6000,8 @@ function bindPlanChecker(){
     }
   },1000);
   bindCalc();
+  bindDemo();
+  renderDemo();
   bindChart();
   initAccordions();
   bindPlanChecker();

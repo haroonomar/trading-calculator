@@ -134,34 +134,48 @@ table.mini td{padding:.5rem 0;border-top:1px solid var(--border)}
 .chartwrap canvas{display:block;width:100%;height:480px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:none}
 .chartwrap canvas:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
 .chartwrap.fs canvas{height:100dvh}
-@media(max-width:640px){.chartwrap canvas{height:420px}.chartwrap.fs canvas{height:100dvh}
-  /* the six control-centre buttons wrap to two rows on phones, so the
-     timeframe/fullscreen row sits under them instead of behind them */
-  .chart-top{top:5.55rem}
-  .chartwrap.fs .chart-top{top:calc(5.55rem + env(safe-area-inset-top,0px))}
-  .ohlc{top:8.4rem}}
+@media(max-width:640px){.chartwrap canvas{height:420px}.chartwrap.fs canvas{height:100dvh}}
 /* drawing toolbar physically left (TradingView-style) so the price axis on the
    right stays free to drag for vertical scaling */
 .toolbar{position:absolute;top:.5rem;left:.5rem;z-index:5;display:flex;flex-direction:column;gap:.3rem;max-height:calc(100% - 1rem);overflow-y:auto;scrollbar-width:none}
 .toolbar::-webkit-scrollbar{display:none}
 .toolbar button{width:44px;height:44px;min-height:44px;border-radius:10px;border:1px solid var(--border);background:rgba(18,22,31,.92);display:flex;align-items:center;justify-content:center;color:var(--dim);padding:0;flex-shrink:0}
 .toolbar button.on{border-color:var(--accent);color:var(--accent);background:var(--surface2)}
-.chart-top{position:absolute;top:.5rem;left:3.6rem;z-index:5;display:flex;gap:.35rem;align-items:center}
+/* one layout row/column for every top-of-chart control (timeframe,
+   fullscreen, the six dropdowns, OHLC readout) so they can never overlap:
+   side by side when wide, dropdowns stacked above timeframe/fullscreen
+   when narrow, in portrait, landscape and fullscreen alike */
+.chart-head{position:absolute;top:.5rem;left:3.6rem;right:.5rem;z-index:8;display:flex;flex-wrap:wrap;align-items:flex-start;gap:.35rem;direction:ltr;pointer-events:none}
+.chart-head>*{pointer-events:auto}
+.chartwrap.fs .chart-head{top:calc(.5rem + env(safe-area-inset-top,0px));left:calc(3.6rem + env(safe-area-inset-left,0px));right:calc(.5rem + env(safe-area-inset-right,0px))}
+.chart-top{position:relative;z-index:1;display:flex;gap:.35rem;align-items:center;flex-shrink:0}
 .chart-top .tfselect{background:rgba(18,22,31,.92);border:1px solid var(--border);border-radius:10px;padding:.35rem .6rem;font-weight:800;min-height:40px;direction:ltr}
-.chart-top button{width:40px;height:40px;min-height:40px;border-radius:10px;border:1px solid var(--border);background:rgba(18,22,31,.92);color:var(--text);display:flex;align-items:center;justify-content:center;padding:0}
-.ohlc{position:absolute;top:3.4rem;left:3.6rem;z-index:4;background:rgba(18,22,31,.85);border:1px solid var(--border);border-radius:10px;padding:.3rem .6rem;font-size:.75rem;direction:ltr;pointer-events:none;max-width:calc(100% - 8.5rem)}
+.chart-top button{width:44px;height:44px;min-height:44px;border-radius:10px;border:1px solid var(--border);background:rgba(18,22,31,.92);color:var(--text);display:flex;align-items:center;justify-content:center;padding:0}
+.chart-head .ohlc{position:absolute;top:calc(100% + .35rem);left:0;z-index:0;background:rgba(18,22,31,.85);border:1px solid var(--border);border-radius:10px;padding:.3rem .6rem;font-size:.75rem;direction:ltr;pointer-events:none;max-width:100%}
 /* sessions + positions dropdowns inside the chart, top corner opposite the
    drawing toolbar; inside .chartwrap so they stay visible in fullscreen */
-.chart-menus{position:absolute;top:.5rem;right:.5rem;z-index:8;max-width:calc(100% - 4.2rem)}
-.chartwrap.fs .chart-menus{top:calc(.5rem + env(safe-area-inset-top,0px));right:calc(.5rem + env(safe-area-inset-right,0px))}
-.chart-menus-bar{display:flex;gap:.3rem;flex-wrap:wrap;justify-content:flex-end}
+.chart-menus{position:relative;z-index:2;margin-left:auto;max-width:100%;direction:rtl}
+.chart-menus-bar{display:flex;gap:.3rem;flex-wrap:wrap;justify-content:flex-start}
+@media(max-width:900px){
+  .chart-head{flex-direction:column;flex-wrap:nowrap;align-items:flex-start}
+  .chart-menus{order:1;margin-left:0;align-self:flex-end}
+  .chart-top{order:2}
+  .chart-head .ohlc{order:3;position:static}
+}
+/* short landscape phones are wide enough for one row again */
+@media(orientation:landscape) and (min-width:700px) and (max-width:900px) and (max-height:600px){
+  .chart-head{flex-direction:row;flex-wrap:wrap}
+  .chart-top{order:1}
+  .chart-menus{order:2;margin-left:auto;align-self:auto}
+  .chart-head .ohlc{position:absolute;top:calc(100% + .35rem);left:0}
+}
 .chart-menus-bar button{min-height:38px;border-radius:10px;border:1px solid var(--border);background:rgba(18,22,31,.94);color:var(--text);font-weight:900;font-size:.8rem;padding:.3rem .5rem;white-space:nowrap;display:inline-flex;align-items:center;gap:.25rem}
 .chart-menus-bar button.on{border-color:var(--accent);color:var(--accent)}
 .chart-menus-bar .chev{font-size:.68rem;color:var(--dim)}
 .chart-menus-bar button.on .chev{color:var(--accent)}
 #menu-pos-count{background:var(--accent);color:var(--on-accent);border-radius:999px;min-width:1.25rem;padding:0 .3rem;font-size:.75rem;font-weight:900;text-align:center}
 #menu-pos-count:empty{display:none}
-.chart-menu{position:absolute;top:calc(100% + .4rem);right:0;width:min(360px,calc(100vw - 2.5rem));max-height:min(350px,72dvh);overflow-y:auto;overscroll-behavior:contain;background:rgba(18,22,31,.98);border:1px solid var(--border);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.55);padding:.7rem;scrollbar-width:thin}
+.chart-menu{position:absolute;z-index:20;top:calc(100% + .4rem);right:0;width:min(360px,calc(100vw - 2.5rem));max-height:min(350px,72dvh);overflow-y:auto;overscroll-behavior:contain;background:rgba(18,22,31,.98);border:1px solid var(--border);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.55);padding:.7rem;scrollbar-width:thin}
 .chart-menu[hidden]{display:none}
 .chartwrap.fs .chart-menu{width:min(360px,calc(100vw - 1.5rem));max-height:calc(100dvh - 4.6rem)}
 @media(orientation:landscape) and (max-height:600px){.chart-menu{max-height:calc(85dvh - 4.2rem)}.chartwrap.fs .chart-menu{max-height:calc(100dvh - 4.6rem)}}
@@ -317,7 +331,6 @@ table.mini td{padding:.5rem 0;border-top:1px solid var(--border)}
 main{padding-left:max(1rem,env(safe-area-inset-left,0px));padding-right:max(1rem,env(safe-area-inset-right,0px))}
 .botnav{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 .chartwrap.fs .toolbar{left:calc(.5rem + env(safe-area-inset-left,0px));top:calc(.5rem + env(safe-area-inset-top,0px))}
-.chartwrap.fs .chart-top{left:calc(3.6rem + env(safe-area-inset-left,0px));top:calc(.5rem + env(safe-area-inset-top,0px))}
 @media(orientation:landscape) and (max-height:600px){
   main{padding-top:.5rem}
   h2.sec{margin-top:1rem}
@@ -573,6 +586,7 @@ footer a{color:var(--accent);font-weight:800}
     <div class="chartwrap" id="chartwrap">
       <canvas id="chartcv" tabindex="0" aria-label="چارت کندلی رسم‌پذیر؛ با یک انگشت در هر جهت بکش، دو انگشت افقی برای زوم زمان و عمودی برای زوم قیمت"></canvas>
       <div class="toolbar" id="toolbar" role="group" aria-label="ابزارهای رسم"></div>
+      <div class="chart-head">
       <div class="chart-top">
         <select class="tfselect" id="tfselect" aria-label="تایم‌فریم چارت"></select>
         <button type="button" id="fsbtn" aria-label="تمام‌صفحه چارت"></button>
@@ -593,8 +607,9 @@ footer a{color:var(--accent);font-weight:800}
         <div class="chart-menu" id="menu-levels" hidden aria-label="سطوح مهم قیمت و روشن و خاموش کردن هر کدام"></div>
         <div class="chart-menu" id="menu-learn" hidden aria-label="توضیح هر بخش چارت و مبنای نمایش آن"></div>
       </div>
-      <div class="chart-info" id="chart-info" hidden role="dialog" aria-label="توضیح بخش انتخاب‌شدهٔ چارت"></div>
       <div class="ohlc num" id="ohlc" hidden></div>
+      </div>
+      <div class="chart-info" id="chart-info" hidden role="dialog" aria-label="توضیح بخش انتخاب‌شدهٔ چارت"></div>
       <button type="button" class="go-latest" id="go-latest" aria-label="رفتن به آخرین کندل" hidden>آخرین کندل ←</button>
       <div class="zoombar" role="group" aria-label="زوم و بازنشانی نمای چارت">
         <button type="button" id="zoom-out" aria-label="کوچک‌نمایی چارت" title="کوچک‌نمایی">−</button>

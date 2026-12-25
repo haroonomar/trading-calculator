@@ -452,6 +452,8 @@ footer a{color:var(--accent);font-weight:800}
 .demo-openbtn.buy{background:var(--green);color:#fff;box-shadow:0 8px 22px rgba(22,199,132,.25)}
 .demo-openbtn.sell{background:var(--red);color:#fff;box-shadow:0 8px 22px rgba(234,57,67,.25)}
 .demo-notice{font-weight:800;line-height:1.95;margin:.65rem 0 0}
+.demo-closeallbtn{width:100%;background:var(--red);color:#fff;border:0;border-radius:var(--radius);padding:.95rem;font-size:1.08rem;font-weight:900;box-shadow:0 8px 22px rgba(234,57,67,.25);cursor:pointer}
+.demo-closeallbtn:active{transform:scale(.99)}
 .demo-notice:empty{margin:0}
 .demo-curve{width:100%;height:110px;display:block;margin-top:.5rem}
 .demo-hist{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding:.65rem 0;border-top:1px solid var(--border)}
@@ -1526,8 +1528,8 @@ function demoFresh(){return{balance:DEMO_START_BALANCE,positions:[],history:[],
 var demo=load(DEMO_KEY,null);
 if(!demo||typeof demo.balance!=="number"||!Array.isArray(demo.positions)||!Array.isArray(demo.history))
   demo=demoFresh();
-var demoUi={direction:"buy"};
-var DEMO_REASONS={manual:"بستن دستی",tp:"حد سود TP",sl:"حد ضرر SL",liq:"لیکوید (استاپ‌اوت ۵۰٪)"};
+var demoUi={direction:"buy",closeAllConfirm:false};
+var DEMO_REASONS={manual:"بستن دستی",closeall:"بستن همهٔ معاملات باز",tp:"حد سود TP",sl:"حد ضرر SL",liq:"لیکوید (استاپ‌اوت ۵۰٪)"};
 function saveDemo(){store(DEMO_KEY,demo);}
 function demoNotice(msg,tone){
   var el=$("demo-notice");
@@ -1696,6 +1698,23 @@ function demoCloseText(rec){
     " · نتیجهٔ خالص "+fmtSignedUsd(rec.netPnl)+
     " · موجودی دمو حالا "+fmtUsd(demo.balance);
 }
+function closeAllDemoPositions(){
+  var closed=[],failed=0;
+  demo.positions.slice().forEach(function(p){
+    var rec=closeDemoPosition(p.id,"closeall");
+    if(rec)closed.push(rec);else failed++;
+  });
+  demoUi.closeAllConfirm=false;
+  if(closed.length){
+    var totalNet=closed.reduce(function(sum,r){return sum+r.netPnl;},0);
+    demoNotice(faNum(closed.length)+" معاملهٔ باز دمو با قیمت فعلی بسته شد · نتیجهٔ خالص مجموع "+
+      fmtSignedUsd(totalNet)+" · موجودی دمو حالا "+fmtUsd(demo.balance)+
+      (failed?" · "+faNum(failed)+" معامله به‌خاطر نبودن قیمت بسته نشد و باز ماند.":""),
+      totalNet>=0?"green":"red");
+  }else if(failed)
+    demoNotice("قیمت فعلی برای بستن معامله‌ها در دسترس نیست؛ کمی صبر کن تا قیمت زنده بیاید.","red");
+  renderDemo();
+}
 /* runs on every live price update, whichever tab is open */
 function demoOnPrices(){
   if(!demo.positions.length){
@@ -1732,11 +1751,28 @@ function demoOnPrices(){
 function renderDemoPositions(){
   var box=$("demo-positions");
   if(!demo.positions.length){
+    demoUi.closeAllConfirm=false;
     box.innerHTML='<div class="card small dim" style="line-height:1.9">پوزیشن بازی نیست. از بالا یک معاملهٔ دمو باز کن تا سود و زیان زنده‌اش اینجا دیده شود.</div>';
     return;
   }
   var acct=demoAccountState(demo,state.quotes);
-  box.innerHTML=demo.positions.map(function(p){
+  var closeAllHtml='<div class="card" style="margin-bottom:.75rem">'+
+    '<p style="margin:0 0 .6rem;font-weight:900">'+faNum(demo.positions.length)+
+    ' پوزیشن باز · سود/زیان شناور مجموع <span dir="ltr" class="num '+
+    (acct.floating>0?"green":acct.floating<0?"red":"")+'">'+fmtSignedUsd(acct.floating)+'</span></p>'+
+    (demoUi.closeAllConfirm
+      ? '<p class="red" style="font-weight:900;line-height:1.95;margin:0">مطمئنی؟ هر '+faNum(demo.positions.length)+
+        ' معاملهٔ باز با قیمت فعلی بسته می‌شود (اسپرد و کارمزد بستن مثل بستن تکی حساب می‌شود) و به تاریخچه می‌رود. سود/زیان شناور مجموع حالا '+
+        '<span dir="ltr" class="num">'+fmtSignedUsd(acct.floating)+'</span> است.</p>'+
+        '<div class="btnrow"><button type="button" class="ghost red-b" data-demo-closeall-yes="1" '+
+        'aria-label="تأیید بستن همهٔ معاملات باز دمو">بله، همه را ببند</button>'+
+        '<button type="button" class="ghost" data-demo-closeall-no="1" '+
+        'aria-label="لغو بستن همهٔ معاملات باز دمو">لغو</button></div>'
+      : '<button type="button" class="demo-closeallbtn" data-demo-closeall="1" '+
+        'aria-label="بستن همهٔ معاملات باز دمو با قیمت فعلی">بستن همهٔ معاملات باز ('+
+        faNum(demo.positions.length)+')</button>')+
+    '</div>';
+  box.innerHTML=closeAllHtml+demo.positions.map(function(p){
     var a=assetOf(p.symbol),q=state.quotes[p.symbol],buy=p.direction==="buy";
     var live=q?q.price:null;
     var exitNow=live!=null?demoFillPrice(a,p.direction,live,false):null;
@@ -1868,6 +1904,11 @@ function bindDemo(){
     if(b){$("demo-lev").value=b.getAttribute("data-demo-lev");renderDemoPreview();}});
   $("demo-open").addEventListener("click",openDemoTrade);
   $("demo-positions").addEventListener("click",function(e){
+    if(e.target.closest("[data-demo-closeall]")){
+      demoUi.closeAllConfirm=true;renderDemoPositions();return;}
+    if(e.target.closest("[data-demo-closeall-no]")){
+      demoUi.closeAllConfirm=false;renderDemoPositions();return;}
+    if(e.target.closest("[data-demo-closeall-yes]")){closeAllDemoPositions();return;}
     var b=e.target.closest("[data-demo-close]");
     if(!b)return;
     var rec=closeDemoPosition(Number(b.getAttribute("data-demo-close")),"manual");

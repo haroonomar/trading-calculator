@@ -320,6 +320,62 @@ table.mini td{padding:.5rem 0;border-top:1px solid var(--border)}
 .draw-gear[hidden]{display:none}
 .gear-ico{display:inline-flex;align-items:center;justify-content:center}
 .draw-gear[hidden]{display:none}
+
+/* TradingView-style drawing settings dialog (gear opens it): dark sheet,
+   header with name + Style dropdown + X, label/control rows with
+   segmented controls, fib LEVELS grid, Cancel/OK footer. LTR geometry
+   like the reference; Persian labels inside. */
+.draw-panel{position:fixed;left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);width:min(560px,calc(100vw - 1rem));max-height:min(92dvh,780px);z-index:120;padding:0;overflow:hidden;display:flex;flex-direction:column;background:#131722;border:1px solid #2a2e39;border-radius:12px;box-shadow:0 24px 70px rgba(0,0,0,.65),0 0 0 100vmax rgba(0,0,0,.45);direction:ltr;text-align:left;color:#d1d4dc}
+@media(min-width:768px){.draw-panel{left:50%;width:min(560px,calc(100vw - 2rem))}}
+@media(max-width:640px){.draw-panel{width:calc(100vw - .5rem);max-height:94dvh}}
+.tvdlg-head{display:flex;align-items:center;gap:.6rem;padding:.75rem 1rem;border-bottom:1px solid #2a2e39;flex-shrink:0}
+.tvdlg-title{flex:1;min-width:0;font-size:1.05rem;font-weight:900;color:#f0f3fa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tvdlg-tabsel{background:#1e222d;border:1px solid #363c4e;border-radius:8px;padding:.45rem .55rem;font-weight:800;font-size:1rem;min-height:2.6rem;color:#d1d4dc;flex-shrink:0}
+.tvdlg-x{width:44px;height:44px;min-height:44px;flex-shrink:0;border:0;background:transparent;border-radius:8px;color:#d1d4dc;font-size:1.15rem;font-weight:900;padding:0}
+.tvdlg-x:active{background:#2a2e39}
+.tvdlg-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:.35rem 1rem 1rem;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.tvdlg-foot{display:flex;align-items:center;gap:.6rem;padding:.7rem 1rem calc(.7rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-top:1px solid #2a2e39;background:#131722;flex-shrink:0}
+.tvdlg-foot .spacer{flex:1}
+.tvdlg-del{background:transparent;border:0;color:#f87171;font-weight:900;padding:.55rem .4rem;min-height:2.6rem}
+.tvdlg-cancel{background:transparent;border:1px solid #363c4e;border-radius:8px;padding:.55rem 1.15rem;font-weight:800;min-height:2.6rem;color:#d1d4dc}
+.tvdlg-ok{background:#f0f3fa;color:#131722;border:0;border-radius:8px;padding:.55rem 1.5rem;font-weight:900;min-height:2.6rem}
+.tvrow{display:flex;align-items:center;gap:.8rem;padding:.5rem 0;min-height:3.1rem}
+.tvrow .tvlab{width:7.4rem;flex-shrink:0;color:#d1d4dc;font-weight:700;font-size:.94rem;line-height:1.5}
+.tvseg{display:inline-flex;background:#1e222d;border:1px solid #2a2e39;border-radius:8px;overflow:hidden;flex-wrap:wrap}
+.tvseg button{background:transparent;border:0;border-inline-end:1px solid #2a2e39;min-width:3.1rem;min-height:2.6rem;padding:.35rem .65rem;color:#d1d4dc;font-weight:800;display:flex;align-items:center;justify-content:center}
+.tvseg button:last-child{border-inline-end:0}
+.tvseg button.on{background:#363c4e;color:#fff}
+.tvline{display:block;width:1.5rem;border-top:2px solid currentColor;border-radius:2px}
+.tvswatches{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+.tvsw{width:36px;height:36px;min-height:36px;border-radius:8px;border:2px solid rgba(255,255,255,.14);padding:0}
+.tvsw.on{border-color:#fff;box-shadow:0 0 0 2px #131722,0 0 0 3.5px #d1d4dc}
+.tvcolorinput{width:44px;height:40px;border:1px solid #363c4e;border-radius:8px;background:#1e222d;padding:3px;cursor:pointer}
+.tvcheck{width:26px;height:26px;flex-shrink:0;accent-color:#d1d4dc;cursor:pointer;margin:0}
+.tvlevels-head{letter-spacing:.09em;color:#787b86;font-weight:800;font-size:.78rem;margin:1.05rem 0 .55rem}
+.tvfib-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid #2a2e39;border-radius:8px;overflow:hidden;margin-bottom:.75rem}
+.tvfib-tabs button{background:transparent;border:0;border-inline-end:1px solid #2a2e39;padding:.65rem .3rem;min-height:2.7rem;font-weight:800;color:#787b86}
+.tvfib-tabs button:last-child{border-inline-end:0}
+.tvfib-tabs button.on{background:#2a2e39;color:#f0f3fa}
+.tvfib-grid{display:grid;grid-template-columns:1fr 1fr;gap:.55rem .9rem}
+.tvfib-row{display:flex;align-items:center;gap:.5rem;min-width:0}
+.tvfib-row input[type=text]{flex:1;min-width:0;background:#1e222d;border:1px solid #363c4e;border-radius:8px;padding:.5rem .6rem;min-height:2.65rem;font-weight:700;font-size:1rem;text-align:left;color:#f0f3fa;outline:none}
+.tvfib-row input[type=text]:focus{border-color:#d6b15e}
+.tvfib-row input[type=color]{width:44px;height:44px;flex-shrink:0;border:1px solid #363c4e;border-radius:8px;background:#1e222d;padding:3px;cursor:pointer}
+.tvfib-row.off input[type=text]{color:#787b86}
+.tvfields{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin:.45rem 0}
+.tvfields label{display:block;font-size:.82rem;font-weight:800;color:#9aa3b5}
+.tvfields input{width:100%;margin-top:.3rem;background:#1e222d;border:1px solid #363c4e;border-radius:8px;padding:.55rem .65rem;min-height:2.65rem;font-weight:800;font-size:1rem;text-align:left;color:#f0f3fa;outline:none}
+.tvfields input:focus{border-color:#d6b15e}
+.tvdlg .posreadout{background:#1e222d;border:1px solid #2a2e39;border-radius:10px;padding:.65rem .8rem;margin:.55rem 0}
+.tvdlg input[type=range]{flex:1;min-width:7rem;accent-color:#d6b15e;min-height:2.6rem}
+.tvopacity-val{font-weight:900;min-width:3.2rem;text-align:left}
+.tvlabel-input{flex:1;min-width:0;background:#1e222d;border:1px solid #363c4e;border-radius:8px;padding:.55rem .65rem;min-height:2.65rem;font-size:1rem;color:#f0f3fa;outline:none}
+.tvlabel-input:focus{border-color:#d6b15e}
+.tvact{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem;padding-top:.85rem;border-top:1px solid #2a2e39}
+.tvact button{border:1px solid #363c4e;background:#1e222d;border-radius:8px;padding:.5rem .95rem;font-weight:800;min-height:2.6rem;color:#d1d4dc}
+.tvact button.on{border-color:#d6b15e;color:#d6b15e}
+.tvdlg-note{font-size:.82rem;color:#9aa3b5;line-height:1.85;margin:.45rem 0}
+@media(max-width:380px){.tvrow .tvlab{width:6.1rem}.tvseg button{min-width:2.65rem;padding:.35rem .45rem}.tvfib-grid{gap:.5rem .55rem}}
 .poslabelset{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;margin:.45rem 0 .1rem}
 .poslabelset .pl-lab{font-size:.8rem;font-weight:900}
 .poslabelset button{border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:.25rem .65rem;font-weight:800;font-size:.78rem;min-height:2.1rem;color:var(--dim)}
@@ -995,7 +1051,7 @@ table.mini th,table.mini td{padding:.55rem .2rem}
     <div class="smcbar" id="smcbar" aria-label="تحلیل خودکار SMC"></div>
     <div id="drawlist"></div>
     <p class="small dim" id="chart-hint-move"><b style="color:var(--text)">حرکت در چارت:</b> با ابزار «دست» (اولین ابزار سمت چپ) چارت را با یک انگشت در هر جهت بکش؛ با همان زوم به هر جای چارت می‌روی و مقیاس عوض نمی‌شود. دو انگشت را <b style="color:var(--text)">افقی</b> باز و بسته کن برای بزرگ و کوچک کردن کندل‌ها (زوم زمان) و <b style="color:var(--text)">عمودی</b> برای زوم قیمت. عددهای محور قیمت در سمت راست را بالا و پایین بکش تا مقیاس عمودی عوض شود و محور زمان در پایین را چپ و راست بکش برای مقیاس افقی. دکمه‌های + و − و بازنشانی پایین چارت‌اند و دوبار زدن روی چارت بزرگ‌نمایی و بازگشت است. وقتی از آخرین کندل دور شوی، دکمهٔ «آخرین کندل» می‌آید و قیمت لایو نمای تو را جابه‌جا نمی‌کند.</p>
-    <p class="small dim" id="chart-hint-drawings">رسم‌ها و پوزیشن‌های لانگ/شورت برای هر دارایی در مرورگر همین گوشی/کامپیوتر ذخیره می‌شوند و با بستن و باز کردن صفحه می‌مانند. روی هر رسم یا پوزیشن بزن تا انتخاب شود و دکمهٔ دندانه‌دار «تنظیمات» روی چارت بیاید؛ با زدن روی آن منوی تنظیمات همان رسم باز می‌شود (رنگ، ضخامت، خط‌چین، برچسب، قفل، پنهان، کپی و حذف؛ برای پوزیشن قیمت‌های دقیق و همهٔ اطلاعات) و روی جای خالی چارت بزنی انتخاب و دکمه بسته می‌شود. روی چارت از پوزیشن فقط پیپ TP و SL با متن کوچک سمت راست خط‌ها دیده می‌شود و نوع و اندازهٔ برچسب از پنل تنظیمات پوزیشن یا لیست «پوزیشن‌ها» عوض می‌شود. رسم‌ها به زمان و قیمت چسبیده‌اند و هنگام جابه‌جایی، زوم و عوض کردن تایم‌فریم سر جایشان می‌مانند. سود و زیان پوزیشن با لات خودش و اندازهٔ قرارداد ماشین‌حساب حساب می‌شود و بدون اسپرد و کارمزد است. خط بنفش خط‌چین <b style="color:#c084fc">LIQ</b> قیمت لیکوید تخمینی پوزیشن است و از موجودی سرمایه و لوریج ماشین‌حساب و نقطهٔ ورود و لات پوزیشن حساب می‌شود؛ اگر بیرون از محدودهٔ چارت باشد، برچسب کوچکش با فلش در لبهٔ چارت دیده می‌شود و جزئیاتش در پنل تنظیمات پوزیشن است.</p>
+    <p class="small dim" id="chart-hint-drawings">رسم‌ها و پوزیشن‌های لانگ/شورت برای هر دارایی در مرورگر همین گوشی/کامپیوتر ذخیره می‌شوند و با بستن و باز کردن صفحه می‌مانند. روی هر رسم یا پوزیشن بزن تا انتخاب شود و دکمهٔ دندانه‌دار «تنظیمات» روی چارت بیاید؛ با زدن روی آن پنجرهٔ تنظیمات همان رسم مثل تریدینگ‌ویو باز می‌شود (رنگ، ضخامت و سبک خط، امتداد، برچسب قیمت و برچسب؛ برای فیبوناچی سطح‌های Classic و Extension و OTE با تیک و مقدار و رنگ هر سطح؛ برای پوزیشن قیمت‌های دقیق و همهٔ اطلاعات؛ قفل، پنهان، کپی و حذف هم آنجاست) و تغییرها با «تأیید» ثبت و با «لغو» برگردانده می‌شوند و روی جای خالی چارت بزنی انتخاب و دکمه بسته می‌شود. روی چارت از پوزیشن فقط پیپ TP و SL با متن کوچک سمت راست خط‌ها دیده می‌شود و نوع و اندازهٔ برچسب از پنل تنظیمات پوزیشن یا لیست «پوزیشن‌ها» عوض می‌شود. رسم‌ها به زمان و قیمت چسبیده‌اند و هنگام جابه‌جایی، زوم و عوض کردن تایم‌فریم سر جایشان می‌مانند. سود و زیان پوزیشن با لات خودش و اندازهٔ قرارداد ماشین‌حساب حساب می‌شود و بدون اسپرد و کارمزد است. خط بنفش خط‌چین <b style="color:#c084fc">LIQ</b> قیمت لیکوید تخمینی پوزیشن است و از موجودی سرمایه و لوریج ماشین‌حساب و نقطهٔ ورود و لات پوزیشن حساب می‌شود؛ اگر بیرون از محدودهٔ چارت باشد، برچسب کوچکش با فلش در لبهٔ چارت دیده می‌شود و جزئیاتش در پنل تنظیمات پوزیشن است.</p>
   </div>
 
   <div id="tvchart" hidden>
@@ -4889,9 +4945,10 @@ function drawPosition(ctx,d,r,selected){
   var dec=a.decimals;
   ctx.save();
   /* TP zone (green) and SL zone (red) between entry and each target */
-  ctx.fillStyle=selected?"rgba(22,199,132,.30)":"rgba(22,199,132,.19)";
+  var zoneAlpha=d.fillOpacity!=null?Math.min(.6,d.fillOpacity+(selected?.08:0)):(selected?.30:.19);
+  ctx.fillStyle="rgba(22,199,132,"+zoneAlpha+")";
   ctx.fillRect(g.x1,Math.min(g.yE,g.yT),g.x2-g.x1,Math.max(1,Math.abs(g.yT-g.yE)));
-  ctx.fillStyle=selected?"rgba(234,57,67,.30)":"rgba(234,57,67,.19)";
+  ctx.fillStyle="rgba(234,57,67,"+zoneAlpha+")";
   ctx.fillRect(g.x1,Math.min(g.yE,g.yS),g.x2-g.x1,Math.max(1,Math.abs(g.yS-g.yE)));
   /* side edges */
   ctx.strokeStyle="rgba(245,240,230,.35)";ctx.lineWidth=1;
@@ -4904,10 +4961,13 @@ function drawPosition(ctx,d,r,selected){
     ctx.setLineDash([]);
   }
   /* the three price lines */
-  [[g.yT,"#16c784",2],[g.yS,"#ea3943",2],[g.yE,"#d6b15e",2.5]].forEach(function(L){
+  var posW=d.width||2;
+  ctx.lineCap="round";ctx.setLineDash(lineDashOf(d));
+  [[g.yT,"#16c784",posW],[g.yS,"#ea3943",posW],[g.yE,"#d6b15e",posW+.5]].forEach(function(L){
     ctx.strokeStyle=L[1];ctx.lineWidth=L[2];
     ctx.beginPath();ctx.moveTo(g.x1,L[0]);ctx.lineTo(g.x2,L[0]);ctx.stroke();
   });
+  ctx.setLineDash([]);
   /* labels: by default ONLY the pips, small, in a compact pill at the
      right side of each line so the trade area stays clear; the full
      info lives in the settings panel shown when the position is
@@ -4965,49 +5025,122 @@ function drawPosition(ctx,d,r,selected){
   });
   ctx.restore();
 }
+/* ---- TradingView-style drawing styles: line style, extend, fib levels.
+   Stored on the drawing object (all optional, old drawings keep their
+   look): lineStyle solid/dashed/dotted (dashed bool kept in sync),
+   extend none/left/right/both, priceLabels bool, fillOpacity 0..0.5,
+   textSize px, fibLevels [{v,on,color}] + fibPreset. ---- */
+var FIB_LEVEL_DEFS=[[0,"#787b86"],[0.236,"#f23645"],[0.382,"#ff9800"],[0.5,"#089981"],
+[0.618,"#009688"],[0.705,"#f7a600"],[0.786,"#2962ff"],[0.886,"#ab47bc"],[1,"#787b86"],
+[1.272,"#2962ff"],[1.414,"#009688"],[1.618,"#e91e63"],[2,"#787b86"],[2.272,"#ab47bc"],
+[2.414,"#e91e63"],[2.618,"#ff9800"],[3,"#787b86"],[3.272,"#f23645"]];
+var FIB_PRESETS={
+  classic:[0,0.236,0.382,0.5,0.618,0.786,1],
+  extension:[0,1,1.272,1.414,1.618,2,2.272,2.414,2.618,3,3.272],
+  ote:[0,0.618,0.705,0.786,1]};
+function defaultFibLevels(preset){
+  var on=FIB_PRESETS[preset]||FIB_PRESETS.classic;
+  return FIB_LEVEL_DEFS.map(function(def){
+    return{v:def[0],on:on.indexOf(def[0])>=0,color:def[1]};
+  });
+}
+function fibLevelsOf(d){
+  var stored=Array.isArray(d.fibLevels)?d.fibLevels:null;
+  return FIB_LEVEL_DEFS.map(function(def,i){
+    var s=stored&&stored[i]?stored[i]:null;
+    return{v:s&&isFinite(Number(s.v))?Number(s.v):def[0],
+      on:s?!!s.on:FIB_PRESETS.classic.indexOf(def[0])>=0,
+      color:(s&&s.color)||def[1]};
+  });
+}
+function fibPresetOf(d){
+  if(d.fibPreset&&FIB_PRESETS[d.fibPreset])return d.fibPreset;
+  var levels=fibLevelsOf(d),names=Object.keys(FIB_PRESETS);
+  for(var i=0;i<names.length;i++){
+    var on=FIB_PRESETS[names[i]],match=true;
+    levels.forEach(function(L,j){
+      if(L.on!==(on.indexOf(FIB_LEVEL_DEFS[j][0])>=0))match=false;
+    });
+    if(match)return names[i];
+  }
+  return "custom";
+}
+function lineStyleOf(d){
+  return d.lineStyle==="dashed"||d.lineStyle==="dotted"||d.lineStyle==="solid"
+    ?d.lineStyle:(d.dashed?"dashed":"solid");
+}
+function lineDashOf(d){
+  var s=lineStyleOf(d);
+  return s==="dashed"?[7,5]:s==="dotted"?[0.1,4.5]:[];
+}
+/* extend a segment past its first (left) and/or second (right) point
+   until it leaves the plot, TradingView "Extend" style */
+function extendSegment(p1,p2,extend,pw,ph){
+  var dx=p2.x-p1.x,dy=p2.y-p1.y,t0=0,t1=1;
+  if(extend==="left"||extend==="both"){
+    var tl=Math.abs(dx)>=Math.abs(dy)
+      ?(Math.abs(dx)>0.01?((dx>0?0:pw)-p1.x)/dx:null)
+      :(Math.abs(dy)>0.01?((dy>0?0:ph)-p1.y)/dy:null);
+    if(tl!=null&&tl<t0)t0=tl;
+  }
+  if(extend==="right"||extend==="both"){
+    var tr=Math.abs(dx)>=Math.abs(dy)
+      ?(Math.abs(dx)>0.01?((dx>0?pw:0)-p1.x)/dx:null)
+      :(Math.abs(dy)>0.01?((dy>0?ph:0)-p1.y)/dy:null);
+    if(tr!=null&&tr>t1)t1=tr;
+  }
+  return[{x:p1.x+dx*t0,y:p1.y+dy*t0},{x:p1.x+dx*t1,y:p1.y+dy*t1}];
+}
+function fibPct(v){
+  var p=Math.round(v*1000)/10;
+  return (p%1===0?String(Math.round(p)):String(p))+"%";
+}
 function drawOne(ctx,d,r,selected){
   if(isPos(d)){drawPosition(ctx,d,r,selected);return;}
-  var a=assetOf(chart.symbol),pw=plot.w-plot.axisW;
+  var a=assetOf(chart.symbol),pw=plot.w-plot.axisW,ph=mainPlotH();
   ctx.save();
   ctx.strokeStyle=d.color||"#d6b15e";ctx.fillStyle=d.color||"#d6b15e";
-  ctx.lineWidth=d.width||2;ctx.setLineDash(d.dashed?[7,5]:[]);
+  ctx.lineWidth=d.width||2;ctx.lineCap="round";ctx.setLineDash(lineDashOf(d));
   var p1=pointXY(d.p1,r),p2=d.p2?pointXY(d.p2,r):p1;
-  if(d.type==="trend"||d.type==="measure"){
-    ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();
-  }else if(d.type==="ray"){
-    var dx=p2.x-p1.x,dy=p2.y-p1.y;
-    var ex=p2.x,ey=p2.y;
-    if(Math.abs(dx)>0.01){var tt=((dx>0?pw:0)-p1.x)/dx;ex=p1.x+dx*tt;ey=p1.y+dy*tt;}
-    ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(ex,ey);ctx.stroke();
+  if(d.type==="trend"||d.type==="measure"||d.type==="ray"){
+    var ext=d.extend||(d.type==="ray"?"right":"none");
+    var seg=extendSegment(p1,p2,ext,pw,ph);
+    ctx.beginPath();ctx.moveTo(seg[0].x,seg[0].y);ctx.lineTo(seg[1].x,seg[1].y);ctx.stroke();
   }else if(d.type==="fib"){
     var fx1=Math.min(p1.x,p2.x),fx2=Math.max(p1.x,p2.x,p1.x+70);
-    var levels=[[0,"0"],["0.236","23.6"],["0.382","38.2"],[0.5,"50"],["0.618","61.8"],["0.705","70.5"],["0.786","78.6"],[1,"100"]];
+    if(d.extend==="left"||d.extend==="both")fx1=0;
+    if(d.extend==="right"||d.extend==="both")fx2=pw;
     ctx.font="800 10.5px Vazirmatn, Tahoma, sans-serif";ctx.textAlign="left";
-    levels.forEach(function(L){
-      var pr=d.p1.price+(d.p2.price-d.p1.price)*Number(L[0]),fy=yOfPrice(pr);
-      ctx.strokeStyle=L[0]===0.5||L[0]==="0.618"?"#d6b15e":(d.color||"#3b82f6");
-      ctx.lineWidth=L[0]===0.5||L[0]==="0.618"?1.8:1.1;
-      ctx.setLineDash(d.dashed||L[0]==="0.236"||L[0]==="0.705"?[5,4]:[]);
+    fibLevelsOf(d).forEach(function(L){
+      if(!L.on)return;
+      var pr=d.p1.price+(d.p2.price-d.p1.price)*L.v,fy=yOfPrice(pr);
+      ctx.strokeStyle=L.color;
+      ctx.lineWidth=Math.max(1,(d.width||2)*0.75);
+      ctx.setLineDash(lineDashOf(d));
       ctx.beginPath();ctx.moveTo(fx1,fy);ctx.lineTo(fx2,fy);ctx.stroke();ctx.setLineDash([]);
-      ctx.fillStyle=ctx.strokeStyle;
-      ctx.fillText(L[1]+"%  "+fmt(pr,a.decimals),fx1+4,fy-3);
+      ctx.fillStyle=L.color;
+      ctx.fillText(fibPct(L.v)+(d.priceLabels===false?"":"  "+fmt(pr,a.decimals)),fx1+4,fy-3);
     });
-    ctx.strokeStyle=d.color||"#d6b15e";ctx.lineWidth=1;ctx.setLineDash([3,4]);
+    ctx.strokeStyle="#787b86";ctx.lineWidth=1;ctx.setLineDash([3,4]);
     ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();ctx.setLineDash([]);
   }else if(d.type==="channel"){
-    var p3=d.p3?pointXY(d.p3,r):{x:p1.x,y:p1.y+(p2.y-p1.y)*0+40};
+    var p3=d.p3?pointXY(d.p3,r):{x:p1.x,y:p1.y+40};
     var ox=p3.x-p1.x,oy=p3.y-p1.y;
-    ctx.globalAlpha=0.10;ctx.beginPath();
-    ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.lineTo(p2.x+ox,p2.y+oy);ctx.lineTo(p1.x+ox,p1.y+oy);
+    var cseg=extendSegment(p1,p2,d.extend||"none",pw,ph);
+    var ca=cseg[0],cb=cseg[1];
+    ctx.globalAlpha=d.fillOpacity!=null?d.fillOpacity:0.10;ctx.beginPath();
+    ctx.moveTo(ca.x,ca.y);ctx.lineTo(cb.x,cb.y);
+    ctx.lineTo(cb.x+ox,cb.y+oy);ctx.lineTo(ca.x+ox,ca.y+oy);
     ctx.closePath();ctx.fill();ctx.globalAlpha=1;
-    ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();
-    ctx.beginPath();ctx.moveTo(p1.x+ox,p1.y+oy);ctx.lineTo(p2.x+ox,p2.y+oy);ctx.stroke();
-    ctx.setLineDash([5,4]);ctx.lineWidth=1;
-    ctx.beginPath();ctx.moveTo(p1.x+ox/2,p1.y+oy/2);ctx.lineTo(p2.x+ox/2,p2.y+oy/2);ctx.stroke();ctx.setLineDash([]);
+    ctx.beginPath();ctx.moveTo(ca.x,ca.y);ctx.lineTo(cb.x,cb.y);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(ca.x+ox,ca.y+oy);ctx.lineTo(cb.x+ox,cb.y+oy);ctx.stroke();
+    ctx.setLineDash([0.1,4.5]);ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(ca.x+ox/2,ca.y+oy/2);ctx.lineTo(cb.x+ox/2,cb.y+oy/2);ctx.stroke();ctx.setLineDash([]);
   }else if(d.type==="hline"){
     ctx.beginPath();ctx.moveTo(0,p1.y);ctx.lineTo(pw,p1.y);ctx.stroke();
   }else if(d.type==="rect"){
-    ctx.globalAlpha=0.14;ctx.fillRect(p1.x,p1.y,p2.x-p1.x,p2.y-p1.y);ctx.globalAlpha=1;
+    ctx.globalAlpha=d.fillOpacity!=null?d.fillOpacity:0.14;
+    ctx.fillRect(p1.x,p1.y,p2.x-p1.x,p2.y-p1.y);ctx.globalAlpha=1;
     ctx.strokeRect(p1.x,p1.y,p2.x-p1.x,p2.y-p1.y);
   }
   ctx.setLineDash([]);
@@ -5022,15 +5155,26 @@ function drawOne(ctx,d,r,selected){
     var hgt=Math.abs(d.p2.price-d.p1.price);
     label=fmt(hgt,a.decimals)+" · "+fmt(hgt/a.pipSize,0)+" پیپ";
   }
+  if(d.priceLabels===false&&d.type!=="text"&&d.type!=="fib"){
+    /* price labels off: keep only a custom label (measure/hline price
+       readouts are price labels, so they hide too) */
+    label=(d.label&&d.type!=="measure")?d.label:"";
+  }
   if(label){
-    ctx.font="800 12px Vazirmatn, Tahoma, sans-serif";
+    var labelPx=d.textSize||12;
+    ctx.font="800 "+labelPx+"px Vazirmatn, Tahoma, sans-serif";
     var tw=ctx.measureText(label).width;
     var lx=d.type==="hline"?8:Math.max(4,Math.min(pw-tw-12,(p1.x+p2.x)/2-tw/2));
     var ly=d.type==="text"?p1.y-8:Math.min(p1.y,p2.y)-10;
     if(d.type==="rect")ly=(p1.y+p2.y)/2+4;
     ctx.globalAlpha=0.88;ctx.fillStyle="#12161f";
-    ctx.fillRect(lx-5,ly-14,tw+10,20);ctx.globalAlpha=1;
+    ctx.fillRect(lx-5,ly-labelPx-2,tw+10,labelPx+8);ctx.globalAlpha=1;
     ctx.fillStyle=d.color||"#d6b15e";ctx.textAlign="left";ctx.fillText(label,lx,ly+1);
+  }
+  /* endpoint price labels for trend/ray/channel when switched on */
+  if(d.priceLabels===true&&(d.type==="trend"||d.type==="ray"||d.type==="channel")){
+    posPill(ctx,fmt(d.p1.price,a.decimals),p1.x+7,p1.y-11,d.color||"#d6b15e",pw,10);
+    posPill(ctx,fmt(d.p2.price,a.decimals),p2.x+7,p2.y-11,d.color||"#d6b15e",pw,10);
   }
   if(selected&&d.type!=="text"){
     var handles=[p1,p2];
@@ -5048,7 +5192,7 @@ function drawOne(ctx,d,r,selected){
 
 /* ---- drawing edit bar + list ---- */
 var DRAW_COLORS=["#d6b15e","#16c784","#ea3943","#3b82f6","#a855f7","#f5f0e6"];
-var TYPE_FA={trend:"خط روند",ray:"پرتو",hline:"خط افقی",rect:"ناحیه",fib:"فیبوناچی",channel:"کانال موازی",measure:"اندازه‌گیری",text:"متن",long:"پوزیشن لانگ (خرید)",short:"پوزیشن شورت (فروش)"};
+var TYPE_FA={trend:"خط روند",ray:"پرتو",hline:"خط افقی",rect:"ناحیه (مستطیل)",fib:"فیبوناچی اصلاحی",channel:"کانال موازی",measure:"اندازه‌گیری",text:"متن",long:"پوزیشن لانگ (خرید)",short:"پوزیشن شورت (فروش)"};
 function selectedDrawing(){return drawingsOf().filter(function(d){return d.id===chart.selectedId;})[0]||null;}
 function posReadoutHtml(d){
   var m=posMetrics(d),dec=m.a.decimals;
@@ -5081,30 +5225,92 @@ function syncPosEditInputs(d){
   });
   var ro=$("pos-readout");if(ro)ro.innerHTML=posReadoutHtml(d);
 }
-function bindEditCommon(d){
-  $("d-lock").addEventListener("click",function(){d.locked=!d.locked;saveDrawings();renderEditBar();});
-  $("d-hide").addEventListener("click",function(){pushUndo();d.hidden=true;chart.selectedId=null;saveDrawings();drawChart();renderEditBar();renderDrawList();});
-  $("d-dup").addEventListener("click",function(){
-    pushUndo();
-    var copy=JSON.parse(JSON.stringify(d));copy.id=Date.now()+Math.floor(Math.random()*1000);
+/* ---- TradingView-style settings dialog state: opening the gear takes
+   a snapshot; edits preview live on the chart; OK commits (one undo
+   step back to the snapshot), Cancel/X/Escape revert everything,
+   including the position label mode/size. Hide/duplicate/delete are
+   immediate actions that commit and close. ---- */
+var dialogState=null;
+function beginDrawDialog(d){
+  if(!d)return;
+  if(dialogState&&dialogState.id===d.id&&dialogState.symbol===chart.symbol)return;
+  if(dialogState)revertDrawDialog();
+  dialogState={id:d.id,symbol:chart.symbol,tab:"style",
+    orig:JSON.stringify(d),origDrawings:JSON.stringify(drawingsOf()),
+    settings:{posLabel:chart.settings.posLabel,posLabelSize:chart.settings.posLabelSize}};
+}
+function revertDrawDialog(){
+  if(!dialogState)return;
+  var list=chart.drawings[dialogState.symbol]||[];
+  var cur=list.filter(function(x){return x.id===dialogState.id;})[0];
+  if(cur){
+    var orig=JSON.parse(dialogState.orig);
+    Object.keys(cur).forEach(function(k){delete cur[k];});
+    Object.keys(orig).forEach(function(k){cur[k]=orig[k];});
+  }
+  if(dialogState.settings){
+    chart.settings.posLabel=dialogState.settings.posLabel;
+    chart.settings.posLabelSize=dialogState.settings.posLabelSize;
+  }
+  dialogState=null;
+}
+function commitDrawDialog(){
+  if(dialogState){
+    chart.undoStack.push(dialogState.origDrawings);
+    if(chart.undoStack.length>50)chart.undoStack.shift();
+    dialogState=null;
+  }
+  saveDrawings();saveSettings();
+}
+function closeDrawDialog(commit){
+  if(commit)commitDrawDialog();else revertDrawDialog();
+  panelState.open=false;
+  drawChart();renderDrawList();paintDrawPanel();
+}
+function dialogAction(kind,d){
+  var origDrawings=dialogState?dialogState.origDrawings:JSON.stringify(drawingsOf());
+  chart.undoStack.push(origDrawings);
+  if(chart.undoStack.length>50)chart.undoStack.shift();
+  dialogState=null;panelState.open=false;
+  if(kind==="hide"){d.hidden=true;chart.selectedId=null;}
+  else if(kind==="delete"){
+    chart.drawings[chart.symbol]=drawingsOf().filter(function(x){return x.id!==d.id;});
+    chart.selectedId=null;
+  }else if(kind==="dup"){
+    var copy=JSON.parse(JSON.stringify(d));
+    copy.id=Date.now()+Math.floor(Math.random()*1000);
     var dt=tfMs(chart.tf)*3,dp=(plot.max-plot.min)*0.03;
     copy.p1={t:copy.p1.t+dt,price:copy.p1.price+dp};
     if(copy.p2)copy.p2={t:copy.p2.t+dt,price:copy.p2.price+dp};
     if(copy.p3)copy.p3={t:copy.p3.t+dt,price:copy.p3.price+dp};
     if(copy.slPrice!=null)copy.slPrice+=dp;
-    drawingsOf().push(copy);chart.selectedId=copy.id;saveDrawings();drawChart();renderEditBar();renderDrawList();
+    drawingsOf().push(copy);chart.selectedId=copy.id;panelState.id=copy.id;
+  }
+  saveDrawings();drawChart();renderEditBar();renderDrawList();renderChartNote();
+}
+function rerenderDialog(d,box){
+  var body=box.querySelector(".tvdlg-body"),st=body?body.scrollTop:0;
+  renderDrawDialog(d,box);
+  var nb=box.querySelector(".tvdlg-body");if(nb)nb.scrollTop=st;
+}
+function bindEditCommon(d,box){
+  var lock=$("d-lock");
+  if(lock)lock.addEventListener("click",function(){
+    d.locked=!d.locked;drawChart();rerenderDialog(d,box);
   });
-  $("d-del").addEventListener("click",function(){
-    pushUndo();chart.drawings[chart.symbol]=drawingsOf().filter(function(x){return x.id!==d.id;});
-    chart.selectedId=null;saveDrawings();drawChart();renderEditBar();renderDrawList();renderChartNote();
-  });
+  var hide=$("d-hide");
+  if(hide)hide.addEventListener("click",function(){dialogAction("hide",d);});
+  var dup=$("d-dup");
+  if(dup)dup.addEventListener("click",function(){dialogAction("dup",d);});
+  var del=$("d-del");
+  if(del)del.addEventListener("click",function(){dialogAction("delete",d);});
 }
 function editBtnsHtml(d,extra){
-  return '<button type="button" class="small-b'+(d.locked?" on":"")+'" id="d-lock" aria-label="قفل">'+(d.locked?"قفل است":"قفل")+'</button>'+
-    '<button type="button" class="small-b" id="d-hide" aria-label="پنهان کردن">پنهان</button>'+
-    '<button type="button" class="small-b" id="d-dup" aria-label="کپی">کپی</button>'+
-    (extra||"")+
-    '<button type="button" class="small-b" id="d-del" aria-label="حذف" style="color:var(--red);border-color:var(--red)">حذف</button>';
+  return '<div class="tvact">'+
+    '<button type="button" class="'+(d.locked?"on":"")+'" id="d-lock" aria-label="قفل رسم">'+(d.locked?"قفل است":"قفل")+'</button>'+
+    '<button type="button" id="d-hide" aria-label="پنهان کردن رسم">پنهان</button>'+
+    '<button type="button" id="d-dup" aria-label="کپی رسم">کپی</button>'+
+    (extra||"")+'</div>';
 }
 /* position label display settings (persisted): mode + text size */
 function posLabelSettingsHtml(){
@@ -5137,77 +5343,307 @@ function bindPosLabelSettings(container,after){
     });
   });
 }
-function renderPosEditBar(d,box){
-  ensurePos(d);
-  var m=posMetrics(d),dec=m.a.decimals,plain=function(v){return fmt(v,dec).replace(/,/g,"");};
-  box.innerHTML='<div class="editbar posedit">'+
-    '<div class="panel-head"><b style="font-size:.95rem" class="'+(d.type==="long"?"green":"red")+'">تنظیمات '+TYPE_FA[d.type]+'</b>'+
-    '<button type="button" class="panel-close" id="d-panel-close" aria-label="بستن پنل تنظیمات">بستن ✕</button></div>'+
-    '<span class="small dim">دستهٔ TP، ورود یا SL را روی چارت جدا بکش، یا قیمت دقیق را اینجا بنویس.</span>'+
-    posLabelSettingsHtml()+
-    '<div class="posfields">'+
+/* TradingView-style settings dialog for the selected drawing/position:
+   header (Persian name + Style dropdown + X), label/control rows with
+   segmented controls, fib LEVELS with Classic/Extension/OTE presets,
+   Cancel/OK footer. Edits preview live; OK commits, Cancel reverts. */
+function renderDrawDialog(d,box){
+  var dec=assetOf(chart.symbol).decimals;
+  var tab=dialogState&&dialogState.id===d.id?dialogState.tab:"style";
+  if(d.type==="fib"&&!Array.isArray(d.fibLevels))d.fibLevels=fibLevelsOf(d);
+  function seg(group,opts,cur){
+    return '<div class="tvseg" role="group">'+opts.map(function(o){
+      var on=String(cur)===String(o[0]);
+      return '<button type="button" data-seg="'+group+'" data-val="'+o[0]+
+        '" aria-label="'+esc(o[2]||o[0])+'" aria-pressed="'+on+'" class="'+(on?"on":"")+'">'+o[1]+'</button>';
+    }).join("")+'</div>';
+  }
+  function row(label,control){
+    return '<div class="tvrow"><span class="tvlab">'+label+'</span>'+control+'</div>';
+  }
+  function linePreview(w,style){
+    return '<span class="tvline" style="border-top-width:'+w+'px;border-top-style:'+style+'"></span>';
+  }
+  function extendIcon(kind){
+    var inner="";
+    if(kind==="none")inner='<path d="M7 6h14"/><circle cx="7" cy="6" r="1.9" fill="currentColor" stroke="none"/><circle cx="21" cy="6" r="1.9" fill="currentColor" stroke="none"/>';
+    else if(kind==="left")inner='<path d="M3 6h18M7 2 3 6l4 4"/><circle cx="21" cy="6" r="1.9" fill="currentColor" stroke="none"/>';
+    else if(kind==="right")inner='<path d="M7 6h18M21 2l4 4-4 4"/><circle cx="7" cy="6" r="1.9" fill="currentColor" stroke="none"/>';
+    else inner='<path d="M3 6h22M7 2 3 6l4 4M21 2l4 4-4 4"/>';
+    return '<svg width="28" height="12" viewBox="0 0 28 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+inner+'</svg>';
+  }
+  var widthSeg=seg("width",[1,2,3,4].map(function(w){
+    return[w,linePreview(w,"solid"),"ضخامت خط "+w];
+  }),d.width||2);
+  var styleSeg=seg("linestyle",[
+    ["solid",linePreview(2,"solid"),"خط پیوسته"],
+    ["dashed",linePreview(2,"dashed"),"خط‌چین"],
+    ["dotted",linePreview(2,"dotted"),"نقطه‌چین"]],lineStyleOf(d));
+  var extendSeg=seg("extend",[
+    ["none",extendIcon("none"),"بدون امتداد"],
+    ["left",extendIcon("left"),"امتداد به چپ"],
+    ["right",extendIcon("right"),"امتداد به راست"],
+    ["both",extendIcon("both"),"امتداد به هر دو طرف"]],
+    d.extend||(d.type==="ray"?"right":"none"));
+  var palette=["#d6b15e","#f23645","#ff9800","#089981","#2962ff","#ab47bc","#f5f0e6","#787b86"];
+  var curColor=String(d.color||"#d6b15e").toLowerCase();
+  var colorCtl='<div class="tvswatches">'+palette.map(function(c){
+      return '<button type="button" class="tvsw'+(curColor===c?" on":"")+'" data-dcolor="'+c+
+        '" aria-label="رنگ رسم '+c+'" style="background:'+c+'"></button>';
+    }).join("")+
+    '<input type="color" id="d-color-custom" class="tvcolorinput" value="'+
+    (/^#[0-9a-f]{6}$/.test(curColor)?curColor:"#d6b15e")+'" aria-label="رنگ دلخواه رسم"></div>';
+  var priceLabelsOn=(d.type==="trend"||d.type==="ray"||d.type==="channel")
+    ?d.priceLabels===true:d.priceLabels!==false;
+  var priceLabelsCtl='<input type="checkbox" class="tvcheck" id="d-price-labels"'+
+    (priceLabelsOn?" checked":"")+' aria-label="نمایش برچسب قیمت روی چارت">';
+  var opacityPct=Math.round((d.fillOpacity!=null?d.fillOpacity:
+    d.type==="rect"?0.14:d.type==="channel"?0.10:0.19)*100);
+  var opacityCtl='<input type="range" id="d-opacity" min="0" max="50" step="1" value="'+opacityPct+
+    '" aria-label="شفافیت پرشدگی ناحیه"><span class="tvopacity-val num" dir="ltr" id="d-opacity-val">'+opacityPct+'%</span>';
+  function posFieldsHtml(){
+    var m=posMetrics(d),plain=function(v){return fmt(v,dec).replace(/,/g,"");};
+    return '<div class="tvfields">'+
       '<label>قیمت ورود<input type="text" id="pos-entry" class="num" inputmode="decimal" dir="ltr" aria-label="قیمت ورود پوزیشن" value="'+plain(m.entry)+'"></label>'+
       '<label>حد سود TP<input type="text" id="pos-tp" class="num" inputmode="decimal" dir="ltr" aria-label="قیمت حد سود" value="'+plain(m.tp)+'"></label>'+
       '<label>حد ضرر SL<input type="text" id="pos-sl" class="num" inputmode="decimal" dir="ltr" aria-label="قیمت حد ضرر" value="'+plain(m.sl)+'"></label>'+
       '<label>حجم لات<input type="text" id="pos-lot" class="num" inputmode="decimal" dir="ltr" aria-label="حجم لات پوزیشن" value="'+m.lot+'"></label>'+
-    '</div>'+
-    '<div class="posreadout" id="pos-readout">'+posReadoutHtml(d)+'</div>'+
-    '<div class="posbtns">'+editBtnsHtml(d,
-      '<button type="button" class="small-b" id="pos-flip" aria-label="تبدیل لانگ به شورت یا برعکس">'+(d.type==="long"?"تبدیل به شورت":"تبدیل به لانگ")+'</button>')+
-    '</div></div>';
-  var undoArmed=false;
-  [["pos-entry","entry"],["pos-tp","tp"],["pos-sl","sl"]].forEach(function(pair){
-    var el=$(pair[0]);
-    el.addEventListener("focus",function(){undoArmed=false;});
-    el.addEventListener("input",function(){
-      var v=parseNum(el.value);
-      if(!(v>0))return;
-      /* apply live only while ordering stays valid, so typing a new
-         price digit by digit is never fought by clamping */
-      var trial=JSON.parse(JSON.stringify(d));
-      posSetPrice(trial,pair[1],v,assetOf(chart.symbol).pipSize);
-      var got=pair[1]==="tp"?trial.p2.price:pair[1]==="sl"?trial.slPrice:trial.p1.price;
-      if(Math.abs(got-v)>1e-12)return;
-      if(!undoArmed){pushUndo();undoArmed=true;}
-      posSetPrice(d,pair[1],v,assetOf(chart.symbol).pipSize);
-      saveDrawings();drawChart();
-      var ro=$("pos-readout");if(ro)ro.innerHTML=posReadoutHtml(d);
+      '</div><div class="posreadout" id="pos-readout">'+posReadoutHtml(d)+'</div>';
+  }
+  var body="";
+  if(tab==="coords"){
+    if(isPos(d)){
+      body='<p class="tvdlg-note">قیمت‌های دقیق پوزیشن؛ دسته‌های TP، ورود و SL روی چارت هم جدا کشیده می‌شوند.</p>'+posFieldsHtml();
+    }else{
+      var coordLabels=d.type==="hline"?[["p1","قیمت خط"]]
+        :d.type==="text"?[["p1","قیمت متن"]]
+        :d.type==="fib"?[["p1","قیمت شروع موج"],["p2","قیمت پایان موج"]]
+        :d.type==="channel"?[["p1","قیمت نقطهٔ ۱"],["p2","قیمت نقطهٔ ۲"],["p3","قیمت نقطهٔ ۳ (عرض کانال)"]]
+        :[["p1","قیمت نقطهٔ ۱"],["p2","قیمت نقطهٔ ۲"]];
+      body='<p class="tvdlg-note">قیمت دقیق هر نقطه؛ زمان هر نقطه با کشیدن دسته‌اش روی چارت عوض می‌شود.</p>'+
+        '<div class="tvfields">'+coordLabels.map(function(cl){
+          var pt=d[cl[0]];
+          return '<label>'+cl[1]+'<input type="text" class="num" inputmode="decimal" dir="ltr" data-coord="'+cl[0]+
+            '" aria-label="'+cl[1]+'" value="'+(pt?fmt(pt.price,dec).replace(/,/g,""):"")+'"></label>';
+        }).join("")+'</div>';
+    }
+  }else if(isPos(d)){
+    ensurePos(d);
+    body=row("ضخامت خط",widthSeg)+row("سبک خط",styleSeg)+row("شفافیت ناحیه",opacityCtl)+
+      row("برچسب روی چارت",seg("poslabelmode",[
+        ["pips","فقط پیپ","برچسب فقط پیپ"],
+        ["price","پیپ + قیمت","برچسب پیپ و قیمت"],
+        ["full","کامل","برچسب کامل"]],posLabelMode()))+
+      row("اندازهٔ متن",seg("poslabelsize",[
+        ["small","کوچک","متن برچسب کوچک"],
+        ["medium","متوسط","متن برچسب متوسط"]],
+        chart.settings.posLabelSize==="medium"?"medium":"small"))+
+      posFieldsHtml()+
+      '<p class="tvdlg-note">دستهٔ TP، ورود یا SL را روی چارت جدا بکش، یا قیمت دقیق را اینجا بنویس.</p>';
+  }else if(d.type==="text"){
+    body=row("رنگ",colorCtl)+
+      row("اندازهٔ متن",seg("textsize",[12,14,18,24].map(function(n){
+        return[n,'<span class="num" dir="ltr">'+n+'</span>',"اندازهٔ متن "+n];
+      }),d.textSize||12))+
+      row("متن",'<input type="text" class="tvlabel-input" id="d-label" placeholder="متن روی چارت…" aria-label="متن رسم" value="'+esc(d.label||"")+'">');
+  }else{
+    if(d.type!=="fib")body+=row("رنگ",colorCtl);
+    body+=row("ضخامت خط",widthSeg)+row("سبک خط",styleSeg);
+    if(["trend","ray","fib","channel"].indexOf(d.type)>=0)body+=row("امتداد",extendSeg);
+    body+=row("برچسب قیمت",priceLabelsCtl);
+    if(d.type==="rect"||d.type==="channel")body+=row("شفافیت پرشدگی",opacityCtl);
+    if(d.type==="fib"){
+      var preset=fibPresetOf(d);
+      body+='<div class="tvlevels-head">LEVELS · سطح‌ها</div>'+
+        '<div class="tvfib-tabs" role="group" aria-label="مجموعهٔ سطح‌های فیبوناچی">'+
+        [["classic","Classic","سطح‌های کلاسیک"],["extension","Extension","سطح‌های امتدادی"],["ote","OTE","ناحیهٔ OTE"]].map(function(t){
+          return '<button type="button" data-fibpreset="'+t[0]+'" aria-label="'+t[2]+
+            '" aria-pressed="'+(preset===t[0])+'" class="'+(preset===t[0]?"on":"")+'">'+t[1]+'</button>';
+        }).join("")+'</div>'+
+        '<div class="tvfib-grid" dir="ltr">'+d.fibLevels.map(function(L,i){
+          return '<div class="tvfib-row'+(L.on?"":" off")+'" data-fibrow="'+i+'">'+
+            '<input type="checkbox" class="tvcheck" data-fibon="'+i+'"'+(L.on?" checked":"")+
+              ' aria-label="نمایش سطح '+L.v+'">'+
+            '<input type="text" class="num" inputmode="decimal" dir="ltr" data-fibval="'+i+
+              '" value="'+L.v+'" aria-label="مقدار سطح فیبوناچی">'+
+            '<input type="color" data-fibcolor="'+i+'" value="'+L.color+
+              '" aria-label="رنگ سطح '+L.v+'"></div>';
+        }).join("")+'</div>';
+    }
+    body+=row("برچسب",'<input type="text" class="tvlabel-input" id="d-label" placeholder="برچسب…" aria-label="برچسب رسم" value="'+esc(d.label||"")+'">');
+  }
+  body+=editBtnsHtml(d,isPos(d)
+    ?'<button type="button" id="pos-flip" aria-label="تبدیل لانگ به شورت یا برعکس">'+
+      (d.type==="long"?"تبدیل به شورت":"تبدیل به لانگ")+'</button>':"");
+  box.innerHTML=
+    '<div class="tvdlg-head"><span class="tvdlg-title">'+esc(TYPE_FA[d.type]||d.type)+'</span>'+
+    '<select class="tvdlg-tabsel" id="d-tab" aria-label="بخش تنظیمات رسم">'+
+      '<option value="style"'+(tab==="style"?" selected":"")+'>Style</option>'+
+      '<option value="coords"'+(tab==="coords"?" selected":"")+'>مختصات</option></select>'+
+    '<button type="button" class="tvdlg-x" id="d-panel-close" aria-label="بستن و لغو تغییرات">✕</button></div>'+
+    '<div class="tvdlg-body">'+body+'</div>'+
+    '<div class="tvdlg-foot"><button type="button" class="tvdlg-del" id="d-del" aria-label="حذف رسم">حذف</button>'+
+    '<span class="spacer"></span>'+
+    '<button type="button" class="tvdlg-cancel" id="d-cancel">لغو</button>'+
+    '<button type="button" class="tvdlg-ok" id="d-ok">تأیید</button></div>';
+  /* ---- bindings: every edit previews live on the chart ---- */
+  $("d-tab").addEventListener("change",function(){
+    if(dialogState)dialogState.tab=$("d-tab").value;
+    rerenderDialog(d,box);
+  });
+  $("d-panel-close").addEventListener("click",function(){closeDrawDialog(false);});
+  $("d-cancel").addEventListener("click",function(){closeDrawDialog(false);});
+  $("d-ok").addEventListener("click",function(){closeDrawDialog(true);});
+  box.onkeydown=function(e){
+    if(e.key==="Escape"){e.preventDefault();closeDrawDialog(false);}
+  };
+  box.querySelectorAll("[data-seg]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var group=b.getAttribute("data-seg"),val=b.getAttribute("data-val");
+      if(group==="width")d.width=Number(val);
+      else if(group==="linestyle"){d.lineStyle=val;d.dashed=val!=="solid";}
+      else if(group==="extend")d.extend=val;
+      else if(group==="textsize")d.textSize=Number(val);
+      else if(group==="poslabelmode")chart.settings.posLabel=val;
+      else if(group==="poslabelsize")chart.settings.posLabelSize=val;
+      box.querySelectorAll('[data-seg="'+group+'"]').forEach(function(x){
+        var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on));
+      });
+      drawChart();
     });
-    el.addEventListener("change",function(){
-      var v=parseNum(el.value);
-      if(v>0){
-        if(!undoArmed)pushUndo();
+  });
+  box.querySelectorAll("[data-dcolor]").forEach(function(b){
+    b.addEventListener("click",function(){
+      d.color=b.getAttribute("data-dcolor");
+      box.querySelectorAll("[data-dcolor]").forEach(function(x){
+        x.classList.toggle("on",x===b);
+      });
+      var cc=$("d-color-custom");if(cc)cc.value=d.color;
+      drawChart();
+    });
+  });
+  var customColor=$("d-color-custom");
+  if(customColor)customColor.addEventListener("input",function(){
+    d.color=customColor.value;
+    box.querySelectorAll("[data-dcolor]").forEach(function(x){x.classList.remove("on");});
+    drawChart();
+  });
+  var priceLabelsEl=$("d-price-labels");
+  if(priceLabelsEl)priceLabelsEl.addEventListener("change",function(){
+    d.priceLabels=priceLabelsEl.checked;drawChart();
+  });
+  var opacityEl=$("d-opacity");
+  if(opacityEl)opacityEl.addEventListener("input",function(){
+    d.fillOpacity=Number(opacityEl.value)/100;
+    var v=$("d-opacity-val");if(v)v.textContent=opacityEl.value+"%";
+    drawChart();
+  });
+  var labelEl=$("d-label");
+  if(labelEl)labelEl.addEventListener("input",function(){
+    d.label=labelEl.value;drawChart();
+  });
+  box.querySelectorAll("[data-fibpreset]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var name=b.getAttribute("data-fibpreset"),on=FIB_PRESETS[name];
+      d.fibLevels.forEach(function(L,i){L.on=on.indexOf(FIB_LEVEL_DEFS[i][0])>=0;});
+      d.fibPreset=name;
+      drawChart();rerenderDialog(d,box);
+    });
+  });
+  box.querySelectorAll("[data-fibon]").forEach(function(cb){
+    cb.addEventListener("change",function(){
+      var i=Number(cb.getAttribute("data-fibon"));
+      d.fibLevels[i].on=cb.checked;d.fibPreset="custom";
+      var r=box.querySelector('[data-fibrow="'+i+'"]');
+      if(r)r.classList.toggle("off",!cb.checked);
+      box.querySelectorAll("[data-fibpreset]").forEach(function(x){
+        x.classList.remove("on");x.setAttribute("aria-pressed","false");
+      });
+      drawChart();
+    });
+  });
+  box.querySelectorAll("[data-fibval]").forEach(function(inp){
+    inp.addEventListener("input",function(){
+      var i=Number(inp.getAttribute("data-fibval"));
+      var v=parseNum(String(inp.value).replace(/−/g,"-"));
+      if(isFinite(v)){d.fibLevels[i].v=v;drawChart();}
+    });
+    inp.addEventListener("change",function(){
+      var i=Number(inp.getAttribute("data-fibval"));
+      inp.value=String(d.fibLevels[i].v);
+    });
+  });
+  box.querySelectorAll("[data-fibcolor]").forEach(function(inp){
+    inp.addEventListener("input",function(){
+      var i=Number(inp.getAttribute("data-fibcolor"));
+      d.fibLevels[i].color=inp.value;drawChart();
+    });
+  });
+  box.querySelectorAll("[data-coord]").forEach(function(inp){
+    inp.addEventListener("input",function(){
+      var part=inp.getAttribute("data-coord"),v=parseNum(inp.value);
+      if(!(v>0)||!d[part])return;
+      d[part].price=v;
+      if(d.type==="hline"&&d.p2)d.p2.price=v;
+      drawChart();
+    });
+    inp.addEventListener("change",function(){
+      var part=inp.getAttribute("data-coord");
+      if(d[part])inp.value=fmt(d[part].price,dec).replace(/,/g,"");
+    });
+  });
+  if(isPos(d)){
+    [["pos-entry","entry"],["pos-tp","tp"],["pos-sl","sl"]].forEach(function(pair){
+      var el=$(pair[0]);if(!el)return;
+      el.addEventListener("input",function(){
+        var v=parseNum(el.value);
+        if(!(v>0))return;
+        /* apply live only while ordering stays valid, so typing a new
+           price digit by digit is never fought by clamping */
+        var trial=JSON.parse(JSON.stringify(d));
+        posSetPrice(trial,pair[1],v,assetOf(chart.symbol).pipSize);
+        var got=pair[1]==="tp"?trial.p2.price:pair[1]==="sl"?trial.slPrice:trial.p1.price;
+        if(Math.abs(got-v)>1e-12)return;
         posSetPrice(d,pair[1],v,assetOf(chart.symbol).pipSize);
-        saveDrawings();drawChart();
-      }
-      renderEditBar();
+        drawChart();
+        var ro=$("pos-readout");if(ro)ro.innerHTML=posReadoutHtml(d);
+      });
+      el.addEventListener("change",function(){
+        var v=parseNum(el.value);
+        if(v>0){
+          posSetPrice(d,pair[1],v,assetOf(chart.symbol).pipSize);
+          drawChart();
+        }
+        var m=posMetrics(d);
+        el.value=fmt(pair[1]==="tp"?m.tp:pair[1]==="sl"?m.sl:m.entry,dec).replace(/,/g,"");
+        var ro=$("pos-readout");if(ro)ro.innerHTML=posReadoutHtml(d);
+      });
     });
-  });
-  var lotEl=$("pos-lot");
-  lotEl.addEventListener("focus",function(){undoArmed=false;});
-  lotEl.addEventListener("input",function(){
-    var v=parseNum(lotEl.value);
-    if(!(v>0))return;
-    if(!undoArmed){pushUndo();undoArmed=true;}
-    d.lot=v;saveDrawings();drawChart();
-    var ro=$("pos-readout");if(ro)ro.innerHTML=posReadoutHtml(d);
-  });
-  lotEl.addEventListener("change",function(){renderEditBar();});
-  $("pos-flip").addEventListener("click",function(){
-    pushUndo();
-    var mm=posMetrics(d),newSign=-mm.sign;
-    d.type=d.type==="long"?"short":"long";
-    d.p2.price=mm.entry+newSign*mm.tpDist;
-    d.slPrice=mm.entry-newSign*mm.slDist;
-    d.color=d.type==="long"?"#16c784":"#ea3943";
-    saveDrawings();drawChart();renderEditBar();renderDrawList();
-  });
-  bindPosLabelSettings(box,function(){renderEditBar();});
-  bindEditCommon(d);
+    var lotEl=$("pos-lot");
+    if(lotEl){
+      lotEl.addEventListener("input",function(){
+        var v=parseNum(lotEl.value);
+        if(!(v>0))return;
+        d.lot=v;drawChart();
+        var ro=$("pos-readout");if(ro)ro.innerHTML=posReadoutHtml(d);
+      });
+      lotEl.addEventListener("change",function(){lotEl.value=String(d.lot);});
+    }
+    var flip=$("pos-flip");
+    if(flip)flip.addEventListener("click",function(){
+      var mm=posMetrics(d),newSign=-mm.sign;
+      d.type=d.type==="long"?"short":"long";
+      d.p2.price=mm.entry+newSign*mm.tpDist;
+      d.slPrice=mm.entry-newSign*mm.slDist;
+      d.color=d.type==="long"?"#16c784":"#ea3943";
+      drawChart();rerenderDialog(d,box);
+    });
+  }
+  bindEditCommon(d,box);
 }
 /* floating settings for the selected drawing/position: selecting shows
-   a gear button on the chart; tapping it opens the settings panel;
-   closing the panel brings the gear back; deselecting hides both */
+   a gear button on the chart; tapping it opens the settings dialog;
+   closing the dialog brings the gear back; deselecting hides both */
 var panelState={id:null,open:false,dragging:false};
 function paintDrawPanel(){
   var panel=$("draw-panel"),gear=$("draw-gear");
@@ -5218,38 +5654,18 @@ function paintDrawPanel(){
 function renderEditBar(){
   var d=selectedDrawing(),box=$("draw-panel"),below=$("editbar");
   if(below)below.innerHTML="";
-  if(!d||!box){panelState.id=null;panelState.open=false;if(box)box.innerHTML="";paintDrawPanel();return;}
-  if(panelState.id!==d.id){panelState.id=d.id;panelState.open=false;}
-  if(isPos(d))renderPosEditBar(d,box);
-  else renderDrawEditBar(d,box);
-  var closeBtn=$("d-panel-close");
-  if(closeBtn)closeBtn.addEventListener("click",function(){
-    panelState.open=false;paintDrawPanel();
-  });
+  if(!d||!box){
+    if(dialogState){revertDrawDialog();drawChart();}
+    panelState.id=null;panelState.open=false;
+    if(box)box.innerHTML="";
+    paintDrawPanel();return;
+  }
+  if(panelState.id!==d.id){
+    if(dialogState&&dialogState.id!==d.id){revertDrawDialog();drawChart();}
+    panelState.id=d.id;panelState.open=false;
+  }
+  renderDrawDialog(d,box);
   paintDrawPanel();
-}
-function renderDrawEditBar(d,box){
-  var dec=assetOf(chart.symbol).decimals;
-  box.innerHTML='<div class="editbar">'+
-    '<div class="panel-head" style="flex-basis:100%"><b style="font-size:.95rem">تنظیمات '+TYPE_FA[d.type]+'</b>'+
-    '<button type="button" class="panel-close" id="d-panel-close" aria-label="بستن پنل تنظیمات">بستن ✕</button></div>'+
-    DRAW_COLORS.map(function(c){return '<button type="button" class="sw'+(d.color===c?" on":"")+'" data-dcolor="'+c+'" aria-label="رنگ رسم '+c+'" style="background:'+c+'"></button>';}).join("")+
-    [1,2,3,4].map(function(w){return '<button type="button" class="small-b num'+((d.width||2)===w?" on":"")+'" data-dwidth="'+w+'" aria-label="ضخامت '+w+'">'+w+'</button>';}).join("")+
-    '<button type="button" class="small-b'+(d.dashed?" on":"")+'" id="d-dashed" aria-label="خط‌چین">خط‌چین</button>'+
-    (d.type==="hline"?'<label class="small" style="font-weight:800">قیمت خط <input type="text" id="d-price" class="num" inputmode="decimal" dir="ltr" aria-label="قیمت دقیق خط افقی" style="width:7rem;flex:none" value="'+fmt(d.p1.price,dec).replace(/,/g,"")+'"></label>':"")+
-    '<input type="text" id="d-label" placeholder="برچسب…" aria-label="برچسب رسم" value="'+esc(d.label||"")+'">'+
-    editBtnsHtml(d)+'</div>';
-  box.querySelectorAll("[data-dcolor]").forEach(function(b){b.addEventListener("click",function(){pushUndo();d.color=b.getAttribute("data-dcolor");saveDrawings();drawChart();renderEditBar();});});
-  box.querySelectorAll("[data-dwidth]").forEach(function(b){b.addEventListener("click",function(){pushUndo();d.width=Number(b.getAttribute("data-dwidth"));saveDrawings();drawChart();renderEditBar();});});
-  $("d-dashed").addEventListener("click",function(){pushUndo();d.dashed=!d.dashed;saveDrawings();drawChart();renderEditBar();});
-  $("d-label").addEventListener("input",function(){d.label=$("d-label").value;saveDrawings();drawChart();});
-  var priceEl=$("d-price");
-  if(priceEl)priceEl.addEventListener("change",function(){
-    var v=parseNum(priceEl.value);
-    if(v>0){pushUndo();d.p1.price=v;if(d.p2)d.p2.price=v;saveDrawings();drawChart();}
-    renderEditBar();
-  });
-  bindEditCommon(d);
 }
 function renderDrawList(){
   var box=$("drawlist");
@@ -5719,7 +6135,7 @@ function selectPositionOnChart(d,edit){
   saveDrawings();renderToolbar();renderDrawHint();renderEditBar();renderDrawList();
   /* "edit" from the positions list opens the settings panel straight
      away; plain select just shows the gear button on the chart */
-  if(edit){panelState.id=d.id;panelState.open=true;paintDrawPanel();}
+  if(edit){beginDrawDialog(d);panelState.id=d.id;panelState.open=true;renderEditBar();paintDrawPanel();}
   centerChartOn((d.p1.t+d.p2.t)/2,[d.p1.price,d.p2.price,d.slPrice],
     Math.abs(indexOfTime(d.p2.t)-indexOfTime(d.p1.t)));
   closeChartMenus();
@@ -6313,10 +6729,17 @@ function syncChartTypeUi(){
 }
 function bindChart(){
   var cv=$("chartcv");
+  /* the settings dialog is position:fixed; move it to <body> so the tab
+     page's fade-in transform can never become its containing block and
+     trap it inside the section (it must centre on the whole screen,
+     above the fullscreen chart too) */
+  var dlg=$("draw-panel");
+  if(dlg&&dlg.parentNode!==document.body)document.body.appendChild(dlg);
   /* gear button: opens the selected drawing/position settings menu */
   var gearBtn=$("draw-gear");
   if(gearBtn)gearBtn.addEventListener("click",function(){
-    panelState.open=true;paintDrawPanel();
+    var d=selectedDrawing();if(!d)return;
+    beginDrawDialog(d);panelState.open=true;renderEditBar();paintDrawPanel();
   });
   function pos(e){var rect=cv.getBoundingClientRect();return{x:e.clientX-rect.left,y:e.clientY-rect.top};}
   function plotW(){return plot.w-plot.axisW;}

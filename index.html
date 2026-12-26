@@ -702,6 +702,52 @@ table.mini th,table.mini td{padding:.55rem .2rem}
   #assetpick-icon{display:none}
 }
 .assetpick{overflow:hidden}.assetpick .ap-sym{white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis}
+
+/* ===== chart top bar never clips + dropdowns collapse upward =====
+   The top row is a grid whose first column may shrink to zero, so the
+   timeframe, chart-type and fullscreen controls always stay fully
+   inside the chart on phones (portrait, landscape and fullscreen). */
+.chart-head{min-width:0;max-width:100%}
+.chart-top{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;width:100%;min-width:0}
+.chart-top>*{min-width:0}
+.chart-top .assetpick{width:100%;overflow:hidden}
+.assetpick .ap-text,.assetpick .ap-price{min-width:0}
+.assetpick .ap-name,.assetpick .ap-sym,.assetpick .ap-live,.assetpick .ap-chg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chart-top .tfselect,.chart-top .charttype{min-width:0}
+.chart-top button.fsbtn{position:relative;z-index:2;flex:none}
+.chart-menus{min-width:0}
+.chart-menus-bar{grid-template-columns:repeat(4,minmax(0,1fr))}
+.chart-menus-bar button{min-width:0;overflow:hidden}
+.chart-menus-bar .chev{display:inline-block;transition:transform .25s ease}
+.chart-menus-bar button.on .chev{transform:rotate(180deg)}
+.chart-menu{transform-origin:top center}
+.tvhead{width:100%;min-width:0}
+.tvhead .tfbar{flex:1;min-width:0}
+@media(max-width:640px){
+  .chart-top{gap:.3rem}
+  .chart-top .assetpick{gap:.35rem;padding:.3rem .45rem}
+  #assetpick-icon,.assetpick .ap-search{display:none}
+  .chart-top .tfselect{width:3.55rem;padding:.3rem .2rem}
+  .chart-top .charttype{width:3.7rem;padding:.3rem .15rem;font-size:.78rem}
+  .chart-top button.fsbtn{width:2.9rem}
+}
+@media(max-width:380px){
+  .chart-menus-bar button{font-size:.7rem;gap:.12rem;padding:.25rem .05rem}
+  .chart-menus-bar button svg{width:12px;height:12px}
+  .assetpick .ap-live{font-size:.88rem}
+  .assetpick .ap-chg{font-size:.62rem}
+}
+@media(orientation:landscape) and (max-height:600px){
+  .chart-head{flex-direction:row;align-items:stretch}
+  .chart-top{flex:1 1 23rem;min-width:0}
+  .chart-menus{flex:1.25 1 0;min-width:0;display:flex;align-items:stretch}
+  .chart-menus-bar{flex:1;grid-template-columns:repeat(7,minmax(0,1fr))}
+  .chart-menus-bar button{font-size:.72rem;gap:.15rem;padding:.25rem .05rem}
+  .chart-menus-bar button svg{width:13px;height:13px}
+}
+@media(min-width:768px){
+  .chart-menus-bar{grid-template-columns:repeat(7,minmax(0,1fr))}
+}
 </style>
 
 </head>
@@ -870,7 +916,7 @@ table.mini th,table.mini td{padding:.55rem .2rem}
             <option value="candles">کندلی</option><option value="line">خطی</option>
             <option value="area">ناحیه‌ای</option><option value="heikin">هیکن‌آشی</option>
           </select>
-          <button type="button" class="fsbtn" id="fsbtn" aria-label="تمام‌صفحه چارت"></button>
+          <button type="button" class="fsbtn" id="fsbtn" aria-label="تمام‌صفحه چارت" aria-pressed="false" title="تمام‌صفحه"></button>
         </div>
         <div class="chart-menus" id="chart-menus">
           <div class="chart-menus-bar" role="group" aria-label="مرکز کنترل چارت: سشن‌ها، پوزیشن‌ها، اندیکاتورها، الگوریتم‌ها، سطوح مهم و آموزش">
@@ -5211,15 +5257,45 @@ function fitChartMenu(panel){
     panel.style.width=Math.max(240,Math.min(360,wr.width-16))+"px";
   }
 }
+var chartMenuPrev=null;
+function animateChartMenuPanel(panel,name,opening){
+  if(!panel)return;
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(panel.getAnimations)panel.getAnimations().forEach(function(a){a.cancel();});
+  panel.style.pointerEvents=opening?"":"none";
+  if(reduced||!panel.animate){panel.hidden=!opening;if(opening)fitChartMenu(panel);return;}
+  if(opening){
+    panel.hidden=false;fitChartMenu(panel);
+    var h=panel.offsetHeight;
+    panel.animate([
+      {opacity:"0",transform:"translateY(-8px) scaleY(.96)",maxHeight:"0px"},
+      {opacity:"1",transform:"none",maxHeight:h+"px"}
+    ],{duration:240,easing:"ease-out"});
+  }else{
+    if(panel.hidden)return;
+    var h2=panel.offsetHeight;
+    var anim=panel.animate([
+      {opacity:"1",transform:"none",maxHeight:h2+"px"},
+      {opacity:"0",transform:"translateY(-8px) scaleY(.96)",maxHeight:"0px"}
+    ],{duration:220,easing:"ease-in"});
+    anim.onfinish=function(){if(chartMenuOpen!==name)panel.hidden=true;};
+  }
+}
 function paintChartMenus(){
+  var prev=chartMenuPrev;
   [["sessions","menu-sessions-btn","menu-sessions"],["positions","menu-positions-btn","menu-positions"],
    ["indicators","menu-indicators-btn","menu-indicators"],["algo","menu-algo-btn","menu-algo"],
    ["levels","menu-levels-btn","menu-levels"],["learn","menu-learn-btn","menu-learn"],
    ["settings","menu-settings-btn","menu-settings"]].forEach(function(p){
     var on=chartMenuOpen===p[0],btn=$(p[1]),panel=$(p[2]);
     if(btn){btn.classList.toggle("on",on);btn.setAttribute("aria-expanded",String(on));}
-    if(panel){panel.hidden=!on;if(on)fitChartMenu(panel);}
+    if(!panel)return;
+    if(on&&prev!==p[0])animateChartMenuPanel(panel,p[0],true);
+    else if(!on&&prev===p[0])animateChartMenuPanel(panel,p[0],false);
+    else if(on){panel.hidden=false;panel.style.pointerEvents="";fitChartMenu(panel);}
+    else if(!panel.getAnimations||!panel.getAnimations().length)panel.hidden=true;
   });
+  chartMenuPrev=chartMenuOpen;
 }
 function openChartMenu(name){
   if(chartMenuOpen===name){closeChartMenus();return;}
@@ -5728,18 +5804,31 @@ function accSaved(){var s=load(ACC_KEY,{});return s&&typeof s==="object"?s:{};}
 function setAccOpen(wrap,open,persist){
   if(!wrap)return;
   var body=wrap.querySelector(".acc-body"),head=wrap.querySelector(".acc-head");
+  var token=(wrap._accToken||0)+1;wrap._accToken=token;
   wrap.classList.toggle("open",open);
   if(head)head.setAttribute("aria-expanded",String(open));
   if(body){
     if(open){
       body.hidden=false;
       body.style.maxHeight="0px";
-      requestAnimationFrame(function(){body.style.maxHeight=body.scrollHeight+"px";});
-      setTimeout(function(){if(wrap.classList.contains("open"))body.style.maxHeight="none";},380);
+      void body.offsetHeight;
+      requestAnimationFrame(function(){
+        if(wrap._accToken===token&&wrap.classList.contains("open"))
+          body.style.maxHeight=body.scrollHeight+"px";
+      });
+      setTimeout(function(){
+        if(wrap._accToken===token&&wrap.classList.contains("open"))body.style.maxHeight="none";
+      },380);
     }else{
       body.style.maxHeight=body.scrollHeight+"px";
-      requestAnimationFrame(function(){body.style.maxHeight="0px";});
-      setTimeout(function(){if(!wrap.classList.contains("open"))body.hidden=true;},380);
+      void body.offsetHeight;
+      requestAnimationFrame(function(){
+        if(wrap._accToken===token&&!wrap.classList.contains("open"))
+          body.style.maxHeight="0px";
+      });
+      setTimeout(function(){
+        if(wrap._accToken===token&&!wrap.classList.contains("open"))body.hidden=true;
+      },380);
     }
   }
   if(persist){var s=accSaved();s[wrap.getAttribute("data-acc")]=open;store(ACC_KEY,s);}
@@ -5757,10 +5846,11 @@ function makeAccordion(els,key,title){
   var head=document.createElement("button");
   head.type="button";head.className="acc-head";
   head.setAttribute("aria-expanded","false");
+  head.setAttribute("aria-controls","acc-body-"+key);
   head.setAttribute("aria-label",title+" — باز و بسته کردن بخش");
   head.innerHTML="<span>"+esc(title)+'</span><span class="acc-chev" aria-hidden="true">▾</span>';
   var body=document.createElement("div");
-  body.className="acc-body";
+  body.className="acc-body";body.id="acc-body-"+key;
   els[0].parentNode.insertBefore(wrap,els[0]);
   wrap.appendChild(head);wrap.appendChild(body);
   els.forEach(function(el){body.appendChild(el);});
@@ -5807,6 +5897,16 @@ function initAccordions(){
     });
   }
   syncPosbarAccordion();
+  /* every native <details> dropdown (chart settings, glossary, panels)
+     toggles on its summary tap; keep aria-expanded in sync */
+  function syncDetailsAria(d){
+    var s=d&&d.querySelector(":scope > summary");
+    if(s)s.setAttribute("aria-expanded",String(!!d.open));
+  }
+  document.querySelectorAll("details").forEach(syncDetailsAria);
+  document.addEventListener("toggle",function(e){
+    if(e.target&&e.target.tagName==="DETAILS")syncDetailsAria(e.target);
+  },true);
 }
 var SMC_ITEMS=[["bos","BOS شکست ساختار","bos"],["choch","CHoCH تغییر ساختار","choch"],
  ["ob","اوردر بلاک OB","ob"],["fvg","FVG شکاف ارزش","fvg"],
@@ -6578,11 +6678,17 @@ function bindChart(){
     var wrap=$("chartwrap"),on=wrap.classList.toggle("fs");
     document.body.style.overflow=on?"hidden":"";
     $("fsbtn").setAttribute("aria-label",on?"خروج از تمام‌صفحه":"تمام‌صفحه چارت");
+    $("fsbtn").setAttribute("aria-pressed",String(on));
+    $("fsbtn").title=on?"خروج از تمام‌صفحه":"تمام‌صفحه";
     setTimeout(resizeChart,60);
   });
   document.addEventListener("keydown",function(e){
     if(e.key==="Escape"&&$("chartwrap").classList.contains("fs")){
-      $("chartwrap").classList.remove("fs");document.body.style.overflow="";setTimeout(resizeChart,60);
+      $("chartwrap").classList.remove("fs");document.body.style.overflow="";
+      $("fsbtn").setAttribute("aria-label","تمام‌صفحه چارت");
+      $("fsbtn").setAttribute("aria-pressed","false");
+      $("fsbtn").title="تمام‌صفحه";
+      setTimeout(resizeChart,60);
     }
   });
   window.addEventListener("resize",function(){if(state.tab==="chart"&&chart.mode==="own")resizeChart();});

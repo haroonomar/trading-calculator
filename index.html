@@ -18,6 +18,12 @@
 :root{color-scheme:dark;--bg:#0b0e14;--surface:#12161f;--surface2:#1a1f2b;--text:#f5f0e6;--dim:#9aa3b5;--border:#232a3a;--accent:#d6b15e;--on-accent:#1a1405;--green:#16c784;--red:#ea3943;--blue:#3b82f6;--radius:14px}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden;overflow-x:clip}
+img,svg,table{max-width:100%}
+.card,.acc-body,.chart-info,.draw-panel{overflow-wrap:anywhere}
+.rows .lab{min-width:0}
+.rows .val{overflow-wrap:anywhere;min-width:0}
+table.mini td,table.mini th{overflow-wrap:anywhere}
 body{margin:0;background:var(--bg);color:var(--text);font-family:"Vazirmatn",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button,input,select,summary{font:inherit;color:inherit}
 button{cursor:pointer;min-height:2.75rem;transition:transform .12s,background-color .15s,border-color .15s}
@@ -175,12 +181,15 @@ table.mini td{padding:.5rem 0;border-top:1px solid var(--border)}
 .chart-menus-bar button.on .chev{color:var(--accent)}
 #menu-pos-count{background:var(--accent);color:var(--on-accent);border-radius:999px;min-width:1.25rem;padding:0 .3rem;font-size:.75rem;font-weight:900;text-align:center}
 #menu-pos-count:empty{display:none}
-.chart-menu{position:absolute;z-index:20;top:calc(100% + .4rem);right:0;width:min(360px,calc(100vw - 2.5rem));max-height:min(350px,72dvh);overflow-y:auto;overscroll-behavior:contain;background:rgba(18,22,31,.98);border:1px solid var(--border);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.55);padding:.7rem;scrollbar-width:thin}
+/* dropdown panels: height is fitted in JS to the space left inside the
+   chart (and viewport) so text is never clipped by the chart edge;
+   the vh/dvh caps here are fallbacks for before that runs */
+.chart-menu{position:absolute;z-index:20;top:calc(100% + .4rem);right:0;width:min(360px,calc(100vw - 1.5rem));max-height:340px;max-height:min(340px,70vh);max-height:min(340px,70dvh);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:rgba(18,22,31,.98);border:1px solid var(--border);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.55);padding:0 .7rem .7rem;scrollbar-width:thin;overflow-wrap:anywhere}
 .chart-menu[hidden]{display:none}
-.chartwrap.fs .chart-menu{width:min(360px,calc(100vw - 1.5rem));max-height:calc(100dvh - 4.6rem)}
-@media(orientation:landscape) and (max-height:600px){.chart-menu{max-height:calc(85dvh - 4.2rem)}.chartwrap.fs .chart-menu{max-height:calc(100dvh - 4.6rem)}}
-.cm-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-bottom:.5rem}
+.chartwrap.fs .chart-menu{width:min(360px,calc(100vw - 1.5rem))}
+.cm-head{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;background:rgba(18,22,31,.98);padding:.65rem 0 .5rem;margin-bottom:.5rem;border-bottom:1px solid var(--border)}
 .cm-head b{font-size:.95rem}
+.cm-close{flex-shrink:0;border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:.25rem .8rem;font-weight:900;font-size:.8rem;min-height:2.2rem;color:var(--text)}
 .cm-master{border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:.3rem .75rem;font-weight:800;font-size:.8rem;min-height:2.25rem;color:var(--dim)}
 .cm-master.on{border-color:var(--accent);color:var(--accent)}
 .cm-seg{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;margin:.45rem 0 .6rem}
@@ -280,8 +289,25 @@ table.mini td{padding:.5rem 0;border-top:1px solid var(--border)}
 .posfields input:focus{border-color:var(--accent);outline:none}
 .posreadout{line-height:1.9;font-size:.92rem}
 .posbtns{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
-/* selected-position editor stays reachable in own-chart fullscreen */
-#ownchart .chartwrap.fs~#editbar{position:fixed;z-index:95;left:max(.5rem,env(safe-area-inset-left,0px));right:max(.5rem,env(safe-area-inset-right,0px));bottom:calc(.5rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:42dvh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,.55)}
+/* floating settings panel for the selected drawing/position: appears
+   inside the chart on tap (also fullscreen), hides on deselect; the
+   gear button reopens it after it is closed */
+.draw-panel{position:absolute;left:.5rem;right:.5rem;bottom:calc(2rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:15;max-height:min(54%,370px);overflow-y:auto;overscroll-behavior:contain;background:rgba(15,19,28,.97);border:1px solid var(--accent);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.6);padding:.55rem .7rem;scrollbar-width:thin}
+.draw-panel[hidden]{display:none}
+@media(min-width:768px){.draw-panel{left:auto;width:min(480px,calc(100% - 1rem))}}
+.draw-panel .editbar{margin:0;border:0;background:transparent;padding:.1rem 0}
+.panel-head{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.draw-panel .panel-head{position:sticky;top:-.55rem;z-index:2;background:rgba(15,19,28,.97);padding:.4rem 0 .35rem}
+.chart-info .ci-head{position:sticky;top:-.65rem;z-index:2;background:rgba(15,19,28,.97);padding:.4rem 0 .3rem}
+.panel-close{margin-inline-start:auto;flex-shrink:0;border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:.25rem .8rem;font-weight:900;font-size:.8rem;min-height:2.2rem;color:var(--text)}
+.draw-gear{position:absolute;right:.5rem;bottom:calc(2.1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:15;display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--accent);background:rgba(18,22,31,.95);color:var(--accent);border-radius:999px;padding:.45rem .9rem;font-weight:900;font-size:.85rem;min-height:2.5rem;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+.draw-gear[hidden]{display:none}
+.gear-ico{display:inline-flex;align-items:center;justify-content:center}
+.draw-gear[hidden]{display:none}
+.poslabelset{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;margin:.45rem 0 .1rem}
+.poslabelset .pl-lab{font-size:.8rem;font-weight:900}
+.poslabelset button{border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:.25rem .65rem;font-weight:800;font-size:.78rem;min-height:2.1rem;color:var(--dim)}
+.poslabelset button.on{border-color:var(--accent);color:var(--accent);background:rgba(214,177,94,.12)}
 .smcbar{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-top:.5rem}
 .smcbar button{border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:.3rem .7rem;font-weight:800;font-size:.82rem;min-height:2.25rem;color:var(--dim)}
 .smcbar button.on{border-color:var(--blue);color:#93c5fd}
@@ -584,7 +610,7 @@ footer a{color:var(--accent);font-weight:800}
     <div class="posbar" id="posbar" role="group" aria-label="ابزار پوزیشن لانگ و شورت">
       <button type="button" class="pos-long" id="pos-long" aria-label="پوزیشن لانگ، خرید" aria-pressed="false">پوزیشن لانگ (خرید) ▲</button>
       <button type="button" class="pos-short" id="pos-short" aria-label="پوزیشن شورت، فروش" aria-pressed="false">پوزیشن شورت (فروش) ▼</button>
-      <p class="small dim poshint"><b style="color:var(--text)">تنظیم پوزیشن:</b> لانگ یا شورت را انتخاب کن و روی چارت بزن تا گذاشته شود. بعد دستهٔ گرد <b style="color:#4ade80">TP</b>، <b style="color:var(--accent)">ورود</b> یا <b style="color:#f87171">SL</b> را جدا با انگشت بکش تا فقط همان قیمت عوض شود؛ خود خط TP، ورود و SL هم قابل کشیدن است. بدنهٔ پوزیشن را بکشی، کل پوزیشن با هم جابه‌جا می‌شود. قیمت دقیق را هم می‌توانی در کادرهای زیر چارت بنویسی.</p>
+      <p class="small dim poshint"><b style="color:var(--text)">تنظیم پوزیشن:</b> لانگ یا شورت را انتخاب کن و روی چارت بزن تا گذاشته شود. روی چارت فقط پیپ TP و SL با متن کوچک در سمت راست خط‌ها دیده می‌شود تا فضای معامله گرفته نشود. دستهٔ گرد <b style="color:#4ade80">TP</b>، <b style="color:var(--accent)">ورود</b> یا <b style="color:#f87171">SL</b> را جدا با انگشت بکش تا فقط همان قیمت عوض شود؛ خود خط‌ها هم قابل کشیدن‌اند و بدنه را بکشی کل پوزیشن جابه‌جا می‌شود. روی پوزیشن یا هر رسم دیگری بزن تا دکمهٔ دندانه‌دار «تنظیمات» روی چارت بیاید و با زدن روی آن منوی تنظیماتش باز شود؛ آنجا قیمت دقیق، پیپ، درصد، سود و زیان، لیکوید و نمایش برچسب (فقط پیپ/پیپ+قیمت/کامل) تنظیم می‌شود. روی جای خالی چارت بزنی دکمه و منو بسته می‌شوند.</p>
     </div>
 
   <div class="card sesspanel" aria-label="سشن‌های معاملاتی">
@@ -628,6 +654,7 @@ footer a{color:var(--accent);font-weight:800}
           <button type="button" id="menu-algo-btn" aria-haspopup="true" aria-expanded="false" aria-controls="menu-algo" aria-label="لیست کشویی الگوریتم‌های SMC و ICT">الگوریتم‌ها<span class="chev" aria-hidden="true">▾</span></button>
           <button type="button" id="menu-levels-btn" aria-haspopup="true" aria-expanded="false" aria-controls="menu-levels" aria-label="لیست کشویی سطوح مهم قیمت">سطوح مهم<span class="chev" aria-hidden="true">▾</span></button>
           <button type="button" id="menu-learn-btn" aria-haspopup="true" aria-expanded="false" aria-controls="menu-learn" aria-label="آموزش و توضیح مبنای هر بخش چارت">آموزش<span class="chev" aria-hidden="true">▾</span></button>
+          <button type="button" id="menu-settings-btn" aria-haspopup="true" aria-expanded="false" aria-controls="menu-settings" aria-label="تنظیمات چارت" title="تنظیمات چارت"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
         </div>
         <div class="chart-menu" id="menu-sessions" hidden aria-label="سشن‌های معاملاتی و تنظیم نمایش روی چارت"></div>
         <div class="chart-menu" id="menu-positions" hidden aria-label="پوزیشن‌های لانگ و شورت این دارایی"></div>
@@ -635,10 +662,13 @@ footer a{color:var(--accent);font-weight:800}
         <div class="chart-menu" id="menu-algo" hidden aria-label="الگوریتم‌های SMC و ICT و روشن و خاموش کردن هر کدام"></div>
         <div class="chart-menu" id="menu-levels" hidden aria-label="سطوح مهم قیمت و روشن و خاموش کردن هر کدام"></div>
         <div class="chart-menu" id="menu-learn" hidden aria-label="توضیح هر بخش چارت و مبنای نمایش آن"></div>
+        <div class="chart-menu" id="menu-settings" hidden aria-label="تنظیمات چارت"></div>
       </div>
       <div class="ohlc num" id="ohlc" hidden></div>
       </div>
       <div class="chart-info" id="chart-info" hidden role="dialog" aria-label="توضیح بخش انتخاب‌شدهٔ چارت"></div>
+      <button type="button" class="draw-gear" id="draw-gear" hidden aria-label="باز کردن منوی تنظیمات رسم یا پوزیشن انتخاب‌شده"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>تنظیمات</button>
+      <div class="draw-panel" id="draw-panel" hidden role="dialog" aria-label="تنظیمات رسم یا پوزیشن انتخاب‌شده"></div>
       <button type="button" class="go-latest" id="go-latest" aria-label="رفتن به آخرین کندل" hidden>آخرین کندل ←</button>
       <div class="zoombar" role="group" aria-label="زوم و بازنشانی نمای چارت">
         <button type="button" id="zoom-out" aria-label="کوچک‌نمایی چارت" title="کوچک‌نمایی">−</button>
@@ -656,14 +686,14 @@ footer a{color:var(--accent);font-weight:800}
     </div>
     <div id="editbar"></div>
     <details class="card chartsettings" id="chartsettings">
-      <summary>⚙ تنظیمات چارت — سشن‌ها، سطوح مهم، الگوریتم‌ها، اندیکاتورها و رسم</summary>
+      <summary><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-inline-end:.35rem"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>تنظیمات چارت — سشن‌ها، سطوح مهم، الگوریتم‌ها، اندیکاتورها و رسم</span></summary>
       <div id="settingsbody"></div>
       <p class="small dim" style="line-height:1.8">همهٔ این بخش‌ها بالای خود چارت هم هست: سشن‌ها، پوزیشن‌ها، اندیکاتورها، الگوریتم‌ها، سطوح مهم و آموزش؛ هر کدام جدا روشن/خاموش می‌شود و انتخابت در مرورگر همین گوشی/کامپیوتر ذخیره می‌شود. روی هر خط، ناحیه، برچسب یا نقطهٔ روی چارت (مثل نقدینگی، PDH یا BOS) بزن تا توضیح و مبنای محاسبه‌اش داخل خود چارت باز شود. تحلیل خودکار برآورد از روی کندل‌هاست و سیگنال خرید/فروش نیست.</p>
     </details>
     <div class="smcbar" id="smcbar" aria-label="تحلیل خودکار SMC"></div>
     <div id="drawlist"></div>
     <p class="small dim" id="chart-hint-move"><b style="color:var(--text)">حرکت در چارت:</b> با ابزار «دست» (اولین ابزار سمت چپ) چارت را با یک انگشت در هر جهت بکش؛ با همان زوم به هر جای چارت می‌روی و مقیاس عوض نمی‌شود. دو انگشت را <b style="color:var(--text)">افقی</b> باز و بسته کن برای بزرگ و کوچک کردن کندل‌ها (زوم زمان) و <b style="color:var(--text)">عمودی</b> برای زوم قیمت. عددهای محور قیمت در سمت راست را بالا و پایین بکش تا مقیاس عمودی عوض شود و محور زمان در پایین را چپ و راست بکش برای مقیاس افقی. دکمه‌های + و − و بازنشانی پایین چارت‌اند و دوبار زدن روی چارت بزرگ‌نمایی و بازگشت است. وقتی از آخرین کندل دور شوی، دکمهٔ «آخرین کندل» می‌آید و قیمت لایو نمای تو را جابه‌جا نمی‌کند.</p>
-    <p class="small dim" id="chart-hint-drawings">رسم‌ها و پوزیشن‌های لانگ/شورت برای هر دارایی در مرورگر همین گوشی/کامپیوتر ذخیره می‌شوند و با بستن و باز کردن صفحه می‌مانند. روی رسم یا پوزیشن بزن تا انتخاب شود؛ می‌توانی جابه‌جایش کنی، سرها و دسته‌هایش را بکشی، قفل یا پنهانش کنی. رسم‌ها به زمان و قیمت چسبیده‌اند و هنگام جابه‌جایی، زوم و عوض کردن تایم‌فریم سر جایشان می‌مانند. سود و زیان پوزیشن با لات خودش و اندازهٔ قرارداد ماشین‌حساب حساب می‌شود و بدون اسپرد و کارمزد است. خط بنفش خط‌چین <b style="color:#c084fc">LIQ</b> قیمت لیکوید تخمینی پوزیشن است و از موجودی سرمایه و لوریج ماشین‌حساب و نقطهٔ ورود و لات پوزیشن حساب می‌شود؛ اگر بیرون از محدودهٔ چارت باشد، برچسبش با فلش در لبهٔ چارت دیده می‌شود و فاصله‌اش زیر چارت نوشته شده است.</p>
+    <p class="small dim" id="chart-hint-drawings">رسم‌ها و پوزیشن‌های لانگ/شورت برای هر دارایی در مرورگر همین گوشی/کامپیوتر ذخیره می‌شوند و با بستن و باز کردن صفحه می‌مانند. روی هر رسم یا پوزیشن بزن تا انتخاب شود و دکمهٔ دندانه‌دار «تنظیمات» روی چارت بیاید؛ با زدن روی آن منوی تنظیمات همان رسم باز می‌شود (رنگ، ضخامت، خط‌چین، برچسب، قفل، پنهان، کپی و حذف؛ برای پوزیشن قیمت‌های دقیق و همهٔ اطلاعات) و روی جای خالی چارت بزنی انتخاب و دکمه بسته می‌شود. روی چارت از پوزیشن فقط پیپ TP و SL با متن کوچک سمت راست خط‌ها دیده می‌شود و نوع و اندازهٔ برچسب از پنل تنظیمات پوزیشن یا لیست «پوزیشن‌ها» عوض می‌شود. رسم‌ها به زمان و قیمت چسبیده‌اند و هنگام جابه‌جایی، زوم و عوض کردن تایم‌فریم سر جایشان می‌مانند. سود و زیان پوزیشن با لات خودش و اندازهٔ قرارداد ماشین‌حساب حساب می‌شود و بدون اسپرد و کارمزد است. خط بنفش خط‌چین <b style="color:#c084fc">LIQ</b> قیمت لیکوید تخمینی پوزیشن است و از موجودی سرمایه و لوریج ماشین‌حساب و نقطهٔ ورود و لات پوزیشن حساب می‌شود؛ اگر بیرون از محدودهٔ چارت باشد، برچسب کوچکش با فلش در لبهٔ چارت دیده می‌شود و جزئیاتش در پنل تنظیمات پوزیشن است.</p>
   </div>
 
   <div id="tvchart" hidden>
@@ -2697,11 +2727,14 @@ function defaultSettings(){return{
   smc:{bos:true,choch:true,ob:true,fvg:true,liq:true,premium:false,killzone:false,sweep:true,breaker:false,mitigation:false},
   indicators:{ema20:false,ema50:false,ema200:false,sma:false,bb:false,vwap:false,rsi:false,macd:false,stoch:false,atr:false,volume:false},
   indParams:{sma:20,bb:20,bbMult:2,rsi:14,macdFast:12,macdSlow:26,macdSignal:9,stochK:14,stochD:3,atr:14},
-  sensitivity:3,magnet:true};}
+  sensitivity:3,magnet:true,
+  /* position labels on the chart: pips only (default, small, right side),
+     pips+price, or the full text; small/medium text size */
+  posLabel:"pips",posLabelSize:"small"};}
 function loadSettings(){
   var d=defaultSettings(),saved=load(SETTINGS_KEY,null);
   if(saved&&typeof saved==="object"){
-    ["sessionsOn","sessionDays","sessionOpacity","sessionLabels","sensitivity","magnet"].forEach(function(k){if(saved[k]!=null)d[k]=saved[k];});
+    ["sessionsOn","sessionDays","sessionOpacity","sessionLabels","sensitivity","magnet","posLabel","posLabelSize"].forEach(function(k){if(saved[k]!=null)d[k]=saved[k];});
     ["session","levels","smc","indicators"].forEach(function(g){if(saved[g])Object.keys(d[g]).forEach(function(k){if(saved[g][k]!=null)d[g][k]=!!saved[g][k];});});
     /* migrate the older grouped toggles to the per-item ones */
     if(saved.levels){
@@ -2721,6 +2754,8 @@ function loadSettings(){
   }
   if([0,1,2,3].indexOf(d.sessionDays)<0)d.sessionDays=1;
   if([2,3,5].indexOf(d.sensitivity)<0)d.sensitivity=3;
+  if(["pips","price","full"].indexOf(d.posLabel)<0)d.posLabel="pips";
+  if(["small","medium"].indexOf(d.posLabelSize)<0)d.posLabelSize="small";
   d.sessionOpacity=clampNum(Number(d.sessionOpacity)||1,0.3,1.8);
   return d;
 }
@@ -4046,13 +4081,34 @@ function posGeom(d,r){
   var x2=Math.max(p2.x,p1.x+96);
   return{x1:p1.x,x2:x2,yE:p1.y,yT:p2.y,yS:yOfPrice(d.slPrice)};
 }
-function posPill(ctx,text,x,y,color,pw){
-  ctx.font="800 11px Vazirmatn, Tahoma, sans-serif";
+function posLabelMode(){
+  var v=chart.settings&&chart.settings.posLabel;
+  return["pips","price","full"].indexOf(v)>=0?v:"pips";
+}
+function posLabelPx(){return chart.settings&&chart.settings.posLabelSize==="medium"?12:10;}
+function posPill(ctx,text,x,y,color,pw,fs){
+  fs=fs||11;
+  ctx.font="800 "+fs+"px Vazirmatn, Tahoma, sans-serif";
   var tw=ctx.measureText(text).width;
   var lx=clampNum(x,4,Math.max(4,pw-tw-12));
   ctx.globalAlpha=0.9;ctx.fillStyle="#12161f";
-  ctx.fillRect(lx-5,y-11,tw+10,19);ctx.globalAlpha=1;
-  ctx.fillStyle=color;ctx.textAlign="left";ctx.fillText(text,lx,y+3);
+  ctx.fillRect(lx-5,y-fs/2-5,tw+10,fs+8);ctx.globalAlpha=1;
+  ctx.fillStyle=color;ctx.textAlign="left";ctx.fillText(text,lx,y+fs/2-2);
+}
+/* compact pill whose right edge sits at xEnd (the right side of the
+   position, just left of its handle), centred on its line */
+function posPillRight(ctx,text,xEnd,y,color,pw,fs){
+  fs=fs||10;
+  ctx.font="800 "+fs+"px Vazirmatn, Tahoma, sans-serif";
+  var tw=ctx.measureText(text).width,w=tw+12,h=fs+8;
+  var x=clampNum(xEnd-w,4,Math.max(4,pw-w-4));
+  var cy=clampNum(y,h/2+2,Math.max(h/2+2,mainPlotH()-h/2-2));
+  ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(x,cy-h/2,w,h,h/2);else ctx.rect(x,cy-h/2,w,h);
+  ctx.globalAlpha=0.88;ctx.fillStyle="#12161f";ctx.fill();
+  ctx.globalAlpha=0.55;ctx.strokeStyle=color;ctx.lineWidth=1;ctx.stroke();
+  ctx.globalAlpha=1;ctx.fillStyle=color;ctx.textAlign="center";
+  ctx.fillText(text,x+w/2,cy+fs/2-2);
 }
 function drawPosition(ctx,d,r,selected){
   var m=posMetrics(d),a=m.a,pw=plot.w-plot.axisW,g=posGeom(d,r);
@@ -4078,32 +4134,53 @@ function drawPosition(ctx,d,r,selected){
     ctx.strokeStyle=L[1];ctx.lineWidth=L[2];
     ctx.beginPath();ctx.moveTo(g.x1,L[0]);ctx.lineTo(g.x2,L[0]);ctx.stroke();
   });
+  /* labels: by default ONLY the pips, small, in a compact pill at the
+     right side of each line so the trade area stays clear; the full
+     info lives in the settings panel shown when the position is
+     tapped. Label mode/size are user settings (persisted). */
+  var mode=posLabelMode(),fs=posLabelPx();
+  var xEnd=Math.min(g.x2-16,pw-4);
+  function lineY(y){ /* pill centred on its line, nudged out if the zone is thin */
+    return Math.abs(y-g.yE)>=26?y:y+(y<g.yE?-13:13);
+  }
   /* estimated liquidation line (purple dashed), from calculator
      capital + leverage and this position's entry/lot */
-  var liqTxt="";
   if(m.liq&&m.liq.state==="ok"){
     var yL=yOfPrice(m.liq.price),ph=mainPlotH();
     var liqPips=m.liq.distFromEntry/a.pipSize;
+    var liqTxt=mode==="pips"?"LIQ −"+fmt(liqPips,0)+" pip"
+      :"LIQ "+fmt(m.liq.price,dec)+" · "+fmt(liqPips,0)+"p";
     if(yL>=0&&yL<=ph){
       ctx.strokeStyle="#a855f7";ctx.lineWidth=2;ctx.setLineDash([6,4]);
       ctx.beginPath();ctx.moveTo(g.x1,yL);ctx.lineTo(g.x2,yL);ctx.stroke();
       ctx.setLineDash([]);
-      liqTxt="LIQ "+fmt(m.liq.price,dec)+"  "+fmt(liqPips,0)+" pip";
-      posPill(ctx,liqTxt,g.x1+7,m.sign>0?Math.min(ph-13,yL+15):Math.max(13,yL-15),"#c084fc",pw);
+      var ly=yL;
+      if(Math.abs(ly-g.yS)<20)ly=g.yS+(g.yS>g.yE?15:-15);
+      if(mode==="full")posPill(ctx,liqTxt,g.x1+7,m.sign>0?Math.min(ph-13,yL+15):Math.max(13,yL-15),"#c084fc",pw,fs);
+      else posPillRight(ctx,liqTxt,xEnd,ly,"#c084fc",pw,fs);
     }else{
-      /* off-chart: edge label with an arrow toward the liquidation price */
-      liqTxt="LIQ "+fmt(m.liq.price,dec)+"  "+fmt(liqPips,0)+" pip "+(yL>ph?"▼":"▲");
-      posPill(ctx,liqTxt,g.x1+7,yL>ph?ph-13:13,"#c084fc",pw);
+      /* off-chart: small edge label with an arrow toward the price */
+      liqTxt+=" "+(yL>ph?"▼":"▲");
+      if(mode==="full")posPill(ctx,liqTxt,g.x1+7,yL>ph?ph-13:13,"#c084fc",pw,fs);
+      else posPillRight(ctx,liqTxt,xEnd,yL>ph?ph-12:12,"#c084fc",pw,fs);
     }
   }
-  /* labels: price, pips, % move, USD result, R:R */
-  var tpTxt="TP "+fmt(m.tp,dec)+"  +"+fmt(m.tpPips,0)+" pip  +"+fmt(m.tpPct,2)+"%  "+fmtSignedUsd(m.profit);
-  var slTxt="SL "+fmt(m.sl,dec)+"  −"+fmt(m.slPips,0)+" pip  −"+fmt(m.slPct,2)+"%  "+fmtSignedUsd(m.loss);
-  var enTxt=(d.type==="long"?"Long":"Short")+"  Entry "+fmt(m.entry,dec)+"  Lot "+m.lot+"  R:R 1:"+fmt(m.rr,2);
-  var tpIn=Math.abs(g.yT-g.yE)>=26,slIn=Math.abs(g.yS-g.yE)>=26;
-  posPill(ctx,tpTxt,g.x1+7,g.yT+(g.yE>g.yT?(tpIn?15:-13):(tpIn?-15:13)),"#4ade80",pw);
-  posPill(ctx,slTxt,g.x1+7,g.yS+(g.yE>g.yS?(slIn?15:-13):(slIn?-15:13)),"#f87171",pw);
-  posPill(ctx,enTxt,g.x1+7,g.yE,"#d6b15e",pw);
+  if(mode==="full"){
+    var tpTxt="TP "+fmt(m.tp,dec)+"  +"+fmt(m.tpPips,0)+" pip  +"+fmt(m.tpPct,2)+"%  "+fmtSignedUsd(m.profit);
+    var slTxt="SL "+fmt(m.sl,dec)+"  −"+fmt(m.slPips,0)+" pip  −"+fmt(m.slPct,2)+"%  "+fmtSignedUsd(m.loss);
+    var enTxt=(d.type==="long"?"Long":"Short")+"  Entry "+fmt(m.entry,dec)+"  Lot "+m.lot+"  R:R 1:"+fmt(m.rr,2);
+    var tpIn=Math.abs(g.yT-g.yE)>=26,slIn=Math.abs(g.yS-g.yE)>=26;
+    posPill(ctx,tpTxt,g.x1+7,g.yT+(g.yE>g.yT?(tpIn?15:-13):(tpIn?-15:13)),"#4ade80",pw,fs);
+    posPill(ctx,slTxt,g.x1+7,g.yS+(g.yE>g.yS?(slIn?15:-13):(slIn?-15:13)),"#f87171",pw,fs);
+    posPill(ctx,enTxt,g.x1+7,g.yE,"#d6b15e",pw,fs);
+  }else if(mode==="price"){
+    posPillRight(ctx,"TP "+fmt(m.tp,dec)+" · +"+fmt(m.tpPips,0)+"p",xEnd,lineY(g.yT),"#4ade80",pw,fs);
+    posPillRight(ctx,"SL "+fmt(m.sl,dec)+" · −"+fmt(m.slPips,0)+"p",xEnd,lineY(g.yS),"#f87171",pw,fs);
+    posPillRight(ctx,fmt(m.entry,dec),xEnd,g.yE,"#d6b15e",pw,fs);
+  }else{
+    posPillRight(ctx,"+"+fmt(m.tpPips,0)+" pip",xEnd,lineY(g.yT),"#4ade80",pw,fs);
+    posPillRight(ctx,"−"+fmt(m.slPips,0)+" pip",xEnd,lineY(g.yS),"#f87171",pw,fs);
+  }
   /* big round handles on the right edge: drag each price separately */
   [[g.yT,"#16c784"],[g.yE,"#d6b15e"],[g.yS,"#ea3943"]].forEach(function(H){
     ctx.beginPath();ctx.arc(g.x2,H[0],selected?12:9,0,Math.PI*2);
@@ -4255,12 +4332,45 @@ function editBtnsHtml(d,extra){
     (extra||"")+
     '<button type="button" class="small-b" id="d-del" aria-label="حذف" style="color:var(--red);border-color:var(--red)">حذف</button>';
 }
+/* position label display settings (persisted): mode + text size */
+function posLabelSettingsHtml(){
+  var mode=posLabelMode(),size=chart.settings.posLabelSize==="medium"?"medium":"small";
+  function btn(attr,val,label,on){
+    return '<button type="button" '+attr+'="'+val+'" aria-pressed="'+on+'" class="'+(on?"on":"")+'">'+label+'</button>';
+  }
+  return '<div class="poslabelset" role="group" aria-label="نمایش برچسب پوزیشن روی چارت">'+
+    '<span class="pl-lab">برچسب روی چارت:</span>'+
+    btn("data-poslabel","pips","فقط پیپ",mode==="pips")+
+    btn("data-poslabel","price","پیپ + قیمت",mode==="price")+
+    btn("data-poslabel","full","کامل",mode==="full")+
+    '<span class="pl-lab">اندازهٔ متن:</span>'+
+    btn("data-poslabelsize","small","کوچک",size==="small")+
+    btn("data-poslabelsize","medium","متوسط",size==="medium")+
+    '</div>';
+}
+function bindPosLabelSettings(container,after){
+  if(!container)return;
+  container.querySelectorAll("[data-poslabel]").forEach(function(b){
+    b.addEventListener("click",function(){
+      chart.settings.posLabel=b.getAttribute("data-poslabel");
+      saveSettings();drawChart();if(after)after();
+    });
+  });
+  container.querySelectorAll("[data-poslabelsize]").forEach(function(b){
+    b.addEventListener("click",function(){
+      chart.settings.posLabelSize=b.getAttribute("data-poslabelsize");
+      saveSettings();drawChart();if(after)after();
+    });
+  });
+}
 function renderPosEditBar(d,box){
   ensurePos(d);
   var m=posMetrics(d),dec=m.a.decimals,plain=function(v){return fmt(v,dec).replace(/,/g,"");};
   box.innerHTML='<div class="editbar posedit">'+
-    '<b style="font-size:.95rem" class="'+(d.type==="long"?"green":"red")+'">'+TYPE_FA[d.type]+'</b>'+
-    '<span class="small dim"> دستهٔ TP، ورود یا SL را روی چارت جدا بکش، یا قیمت دقیق را اینجا بنویس.</span>'+
+    '<div class="panel-head"><b style="font-size:.95rem" class="'+(d.type==="long"?"green":"red")+'">تنظیمات '+TYPE_FA[d.type]+'</b>'+
+    '<button type="button" class="panel-close" id="d-panel-close" aria-label="بستن پنل تنظیمات">بستن ✕</button></div>'+
+    '<span class="small dim">دستهٔ TP، ورود یا SL را روی چارت جدا بکش، یا قیمت دقیق را اینجا بنویس.</span>'+
+    posLabelSettingsHtml()+
     '<div class="posfields">'+
       '<label>قیمت ورود<input type="text" id="pos-entry" class="num" inputmode="decimal" dir="ltr" aria-label="قیمت ورود پوزیشن" value="'+plain(m.entry)+'"></label>'+
       '<label>حد سود TP<input type="text" id="pos-tp" class="num" inputmode="decimal" dir="ltr" aria-label="قیمت حد سود" value="'+plain(m.tp)+'"></label>'+
@@ -4318,22 +4428,53 @@ function renderPosEditBar(d,box){
     d.color=d.type==="long"?"#16c784":"#ea3943";
     saveDrawings();drawChart();renderEditBar();renderDrawList();
   });
+  bindPosLabelSettings(box,function(){renderEditBar();});
   bindEditCommon(d);
 }
+/* floating settings for the selected drawing/position: selecting shows
+   a gear button on the chart; tapping it opens the settings panel;
+   closing the panel brings the gear back; deselecting hides both */
+var panelState={id:null,open:false,dragging:false};
+function paintDrawPanel(){
+  var panel=$("draw-panel"),gear=$("draw-gear");
+  var has=panelState.id!=null;
+  if(panel)panel.hidden=!(has&&panelState.open&&!panelState.dragging);
+  if(gear)gear.hidden=!(has&&!panelState.open&&!panelState.dragging);
+}
 function renderEditBar(){
-  var d=selectedDrawing(),box=$("editbar");
-  if(!d){box.innerHTML="";return;}
-  if(isPos(d)){renderPosEditBar(d,box);return;}
-  box.innerHTML='<div class="editbar"><b style="font-size:.9rem">'+TYPE_FA[d.type]+'</b>'+
+  var d=selectedDrawing(),box=$("draw-panel"),below=$("editbar");
+  if(below)below.innerHTML="";
+  if(!d||!box){panelState.id=null;panelState.open=false;if(box)box.innerHTML="";paintDrawPanel();return;}
+  if(panelState.id!==d.id){panelState.id=d.id;panelState.open=false;}
+  if(isPos(d))renderPosEditBar(d,box);
+  else renderDrawEditBar(d,box);
+  var closeBtn=$("d-panel-close");
+  if(closeBtn)closeBtn.addEventListener("click",function(){
+    panelState.open=false;paintDrawPanel();
+  });
+  paintDrawPanel();
+}
+function renderDrawEditBar(d,box){
+  var dec=assetOf(chart.symbol).decimals;
+  box.innerHTML='<div class="editbar">'+
+    '<div class="panel-head" style="flex-basis:100%"><b style="font-size:.95rem">تنظیمات '+TYPE_FA[d.type]+'</b>'+
+    '<button type="button" class="panel-close" id="d-panel-close" aria-label="بستن پنل تنظیمات">بستن ✕</button></div>'+
     DRAW_COLORS.map(function(c){return '<button type="button" class="sw'+(d.color===c?" on":"")+'" data-dcolor="'+c+'" aria-label="رنگ رسم '+c+'" style="background:'+c+'"></button>';}).join("")+
     [1,2,3,4].map(function(w){return '<button type="button" class="small-b num'+((d.width||2)===w?" on":"")+'" data-dwidth="'+w+'" aria-label="ضخامت '+w+'">'+w+'</button>';}).join("")+
     '<button type="button" class="small-b'+(d.dashed?" on":"")+'" id="d-dashed" aria-label="خط‌چین">خط‌چین</button>'+
+    (d.type==="hline"?'<label class="small" style="font-weight:800">قیمت خط <input type="text" id="d-price" class="num" inputmode="decimal" dir="ltr" aria-label="قیمت دقیق خط افقی" style="width:7rem;flex:none" value="'+fmt(d.p1.price,dec).replace(/,/g,"")+'"></label>':"")+
     '<input type="text" id="d-label" placeholder="برچسب…" aria-label="برچسب رسم" value="'+esc(d.label||"")+'">'+
     editBtnsHtml(d)+'</div>';
-  document.querySelectorAll("[data-dcolor]").forEach(function(b){b.addEventListener("click",function(){pushUndo();d.color=b.getAttribute("data-dcolor");saveDrawings();drawChart();renderEditBar();});});
-  document.querySelectorAll("[data-dwidth]").forEach(function(b){b.addEventListener("click",function(){pushUndo();d.width=Number(b.getAttribute("data-dwidth"));saveDrawings();drawChart();renderEditBar();});});
+  box.querySelectorAll("[data-dcolor]").forEach(function(b){b.addEventListener("click",function(){pushUndo();d.color=b.getAttribute("data-dcolor");saveDrawings();drawChart();renderEditBar();});});
+  box.querySelectorAll("[data-dwidth]").forEach(function(b){b.addEventListener("click",function(){pushUndo();d.width=Number(b.getAttribute("data-dwidth"));saveDrawings();drawChart();renderEditBar();});});
   $("d-dashed").addEventListener("click",function(){pushUndo();d.dashed=!d.dashed;saveDrawings();drawChart();renderEditBar();});
   $("d-label").addEventListener("input",function(){d.label=$("d-label").value;saveDrawings();drawChart();});
+  var priceEl=$("d-price");
+  if(priceEl)priceEl.addEventListener("change",function(){
+    var v=parseNum(priceEl.value);
+    if(v>0){pushUndo();d.p1.price=v;if(d.p2)d.p2.price=v;saveDrawings();drawChart();}
+    renderEditBar();
+  });
   bindEditCommon(d);
 }
 function renderDrawList(){
@@ -4378,13 +4519,26 @@ function refreshPositionsMenu(force){
   updateMenuPosCount();
   if(force||chartMenuOpen==="positions")renderPositionsMenu();
 }
+/* fit an open dropdown inside the chart (and the viewport) so its text
+   is never clipped by the chart's bottom edge; the rest scrolls inside */
+function fitChartMenu(panel){
+  if(!panel||panel.hidden)return;
+  var wrap=$("chartwrap");if(!wrap)return;
+  var wr=wrap.getBoundingClientRect(),pr=panel.getBoundingClientRect();
+  var avail=Math.min(wr.bottom,window.innerHeight)-pr.top-8;
+  panel.style.maxHeight=Math.max(150,Math.min(430,avail))+"px";
+  if(pr.left<wr.left+4){
+    panel.style.width=Math.max(240,Math.min(360,wr.width-16))+"px";
+  }
+}
 function paintChartMenus(){
   [["sessions","menu-sessions-btn","menu-sessions"],["positions","menu-positions-btn","menu-positions"],
    ["indicators","menu-indicators-btn","menu-indicators"],["algo","menu-algo-btn","menu-algo"],
-   ["levels","menu-levels-btn","menu-levels"],["learn","menu-learn-btn","menu-learn"]].forEach(function(p){
+   ["levels","menu-levels-btn","menu-levels"],["learn","menu-learn-btn","menu-learn"],
+   ["settings","menu-settings-btn","menu-settings"]].forEach(function(p){
     var on=chartMenuOpen===p[0],btn=$(p[1]),panel=$(p[2]);
     if(btn){btn.classList.toggle("on",on);btn.setAttribute("aria-expanded",String(on));}
-    if(panel)panel.hidden=!on;
+    if(panel){panel.hidden=!on;if(on)fitChartMenu(panel);}
   });
 }
 function openChartMenu(name){
@@ -4396,6 +4550,7 @@ function openChartMenu(name){
   else if(name==="algo")renderAlgoMenu();
   else if(name==="levels")renderLevelsMenu();
   else if(name==="learn")renderLearnMenu();
+  else if(name==="settings")renderSettingsMenu();
   paintChartMenus();
   /* Android back closes the dropdown instead of leaving the page */
   if(!chartMenuPushed){try{history.pushState({chartMenu:1},"");chartMenuPushed=true;}catch(e){}}
@@ -4429,7 +4584,7 @@ function renderSessionsMenu(){
       '<button type="button" class="cm-toggle'+(en?" on":"")+'" data-cm-sess="'+s.id+'" aria-pressed="'+en+'" aria-label="نمایش محدودهٔ سشن '+s.fa+' روی چارت">'+(en?"روشن":"خاموش")+'</button></div>';
   }).join("");
   box.innerHTML=
-    '<div class="cm-head"><b>سشن‌های معاملاتی</b><span class="small dim">ساعت کابل الآن <span dir="ltr" class="num">'+kabulHM(now)+'</span></span></div>'+
+    '<div class="cm-head"><b>سشن‌های معاملاتی</b><span class="small dim">ساعت کابل الآن <span dir="ltr" class="num">'+kabulHM(now)+'</span></span><button type="button" class="cm-close" data-cm-close aria-label="بستن این پنل">بستن ✕</button></div>'+
     '<button type="button" class="cm-master'+(chart.showSessions?" on":"")+'" id="cm-sess-master" aria-pressed="'+!!chart.showSessions+'" aria-label="نمایش محدودهٔ همهٔ سشن‌ها روی چارت">محدوده روی چارت: '+(chart.showSessions?"روشن":"خاموش")+'</button>'+
     '<div class="cm-seg" role="group" aria-label="محدودهٔ نمایش سشن‌ها روی چارت"><span class="small" style="font-weight:900">نمایش:</span>'+
     [[1,"امروز"],[2,"۲ روز"],[3,"۳ روز"],[0,"همهٔ نما"]].map(function(p){
@@ -4529,15 +4684,17 @@ function renderPositionsMenu(){
   var scroll=box.scrollTop,a=assetOf(chart.symbol);
   var list=positionsOf();
   var open=trades.filter(function(t){return t.status==="open"&&t.symbol===chart.symbol;});
-  var html='<div class="cm-head"><b>پوزیشن‌های '+esc(a.nameFa)+'</b><span class="small dim">'+(list.length?faNum(list.length)+" پوزیشن روی چارت":"")+'</span></div>'+
+  var html='<div class="cm-head"><b>پوزیشن‌های '+esc(a.nameFa)+'</b><span class="small dim">'+(list.length?faNum(list.length)+" پوزیشن روی چارت":"")+'</span><button type="button" class="cm-close" data-cm-close aria-label="بستن این پنل">بستن ✕</button></div>'+
     '<div class="cm-new"><button type="button" class="cm-long" id="cm-new-long" aria-label="پوزیشن لانگ جدید">لانگ جدید ▲</button>'+
     '<button type="button" class="cm-short" id="cm-new-short" aria-label="پوزیشن شورت جدید">شورت جدید ▼</button></div>';
+  html+=posLabelSettingsHtml();
   if(list.length)html+=list.map(posItemHtml).join("");
   else html+='<div class="cm-empty">هنوز پوزیشنی برای '+esc(a.nameFa)+' روی چارت نیست.<br>«لانگ جدید» یا «شورت جدید» را بزن و روی چارت ضربه بزن تا گذاشته شود؛ بعد دسته‌های TP، ورود و SL را جدا تنظیم کن.</div>';
   if(open.length)html+='<p class="cm-subhead">معامله‌های باز دفتر — '+esc(a.nameFa)+'</p>'+open.map(tradeItemHtml).join("");
   html+='<p class="cm-note">روی هر پوزیشن بزن تا روی چارت انتخاب و وسط نمایش داده شود. سود و زیان بدون اسپرد و کارمزد است و قیمت لیکوید از موجودی سرمایه و لوریج ماشین‌حساب حساب می‌شود.</p>';
   box.innerHTML=html;box.scrollTop=scroll;
   updateMenuPosCount();
+  bindPosLabelSettings(box,function(){renderPositionsMenu();});
   $("cm-new-long").addEventListener("click",function(){closeChartMenus();pickTool("long");});
   $("cm-new-short").addEventListener("click",function(){closeChartMenus();pickTool("short");});
   function find(id){return drawingsOf().filter(function(x){return x.id===Number(id);})[0]||null;}
@@ -4659,7 +4816,7 @@ function renderIndicatorsMenu(){
   var box=$("menu-indicators");if(!box||typeof chart==="undefined")return;
   var scroll=box.scrollTop,pr=chart.settings.indParams;
   var data=chart.candles.length?computeIndicators():null;
-  box.innerHTML='<div class="cm-head"><b>اندیکاتورها</b><span class="small dim">هر کدام جدا روشن/خاموش</span></div>'+
+  box.innerHTML='<div class="cm-head"><b>اندیکاتورها</b><span class="small dim">هر کدام جدا روشن/خاموش</span><button type="button" class="cm-close" data-cm-close aria-label="بستن این پنل">بستن ✕</button></div>'+
     IND_ITEMS.map(function(it){
       var params="";
       if(IND_PARAMS[it[0]]&&chart.settings.indicators[it[0]]){
@@ -4689,7 +4846,7 @@ function renderIndicatorsMenu(){
 function renderAlgoMenu(){
   var box=$("menu-algo");if(!box||typeof chart==="undefined")return;
   var scroll=box.scrollTop;
-  box.innerHTML='<div class="cm-head"><b>الگوریتم‌های SMC / ICT</b><span class="small dim">برآورد از کندل‌ها</span></div>'+
+  box.innerHTML='<div class="cm-head"><b>الگوریتم‌های SMC / ICT</b><span class="small dim">برآورد از کندل‌ها</span><button type="button" class="cm-close" data-cm-close aria-label="بستن این پنل">بستن ✕</button></div>'+
     SMC_ITEMS.map(function(p){
       return cmToggleRow("smc",p[0],p[1],p[2]||p[0],ALGO_BASIS[p[0]]||"");
     }).join("")+
@@ -4710,7 +4867,7 @@ function renderAlgoMenu(){
 function renderLevelsMenu(){
   var box=$("menu-levels");if(!box||typeof chart==="undefined")return;
   var scroll=box.scrollTop;
-  box.innerHTML='<div class="cm-head"><b>سطوح مهم قیمت</b><span class="small dim">سقف و کف‌های کلیدی</span></div>'+
+  box.innerHTML='<div class="cm-head"><b>سطوح مهم قیمت</b><span class="small dim">سقف و کف‌های کلیدی</span><button type="button" class="cm-close" data-cm-close aria-label="بستن این پنل">بستن ✕</button></div>'+
     LEVEL_ITEMS.map(function(it){return cmToggleRow("levels",it[0],it[1],it[2],it[3]);}).join("")+
     '<p class="cm-note">هر سطح جدا روشن/خاموش می‌شود. PDH/PDL و PWH/PWL بر اساس روز و هفتهٔ تقویمی کابل از کندل‌ها حساب می‌شوند و بالای/پایین آن‌ها نقدینگی جمع می‌شود. روی هر خط بزن تا مبنایش را ببینی.</p>';
   box.scrollTop=scroll;
@@ -4727,7 +4884,7 @@ function renderLearnMenu(){
         (info&&info.basis?'<p><b>مبنا:</b> '+esc(info.basis)+'</p>':"")+'</div>';
     }).join("");
   }
-  box.innerHTML='<div class="cm-head"><b>آموزش چارت</b><span class="small dim">هر بخش بر چه اساسی است؟</span></div>'+
+  box.innerHTML='<div class="cm-head"><b>آموزش چارت</b><span class="small dim">هر بخش بر چه اساسی است؟</span><button type="button" class="cm-close" data-cm-close aria-label="بستن این پنل">بستن ✕</button></div>'+
     '<p class="cm-note" style="margin-top:0">روی هر برچسب، خط، ناحیه یا نقطهٔ روی چارت بزن تا توضیح همان نشانه با قیمت و زمان خودش داخل چارت باز شود. اینجا مبنای همهٔ بخش‌ها یکجا آمده است:</p>'+
     group("زمان و سشن",[["سشن‌های معاملاتی","session"],["کیل‌زون ICT","killzone"]])+
     group("الگوریتم‌های SMC / ICT",SMC_ITEMS.map(function(p){return[p[1],p[2]||p[0]];}))+
@@ -4756,12 +4913,15 @@ function selectPositionOnChart(d,edit){
   ensurePos(d);d.hidden=false;
   chart.selectedId=d.id;chart.tool="pan";chart.pendingDraw=null;chart.draft=null;
   saveDrawings();renderToolbar();renderDrawHint();renderEditBar();renderDrawList();
+  /* "edit" from the positions list opens the settings panel straight
+     away; plain select just shows the gear button on the chart */
+  if(edit){panelState.id=d.id;panelState.open=true;paintDrawPanel();}
   centerChartOn((d.p1.t+d.p2.t)/2,[d.p1.price,d.p2.price,d.slPrice],
     Math.abs(indexOfTime(d.p2.t)-indexOfTime(d.p1.t)));
   closeChartMenus();
   if(edit&&!$("chartwrap").classList.contains("fs")){
-    var eb=$("editbar");
-    if(eb&&eb.scrollIntoView)setTimeout(function(){eb.scrollIntoView({behavior:"smooth",block:"nearest"});},60);
+    var wrap=$("chartwrap");
+    if(wrap&&wrap.scrollIntoView)setTimeout(function(){wrap.scrollIntoView({behavior:"smooth",block:"nearest"});},60);
   }
 }
 function centerOnTrade(t){
@@ -4779,12 +4939,76 @@ function centerOnTrade(t){
     (t.slPrice!=null?"، حد ضرر "+fmt(t.slPrice,dec):"")+
     ". این معامله در دفتر ثبت شده و روی چارت رسم نشده است؛ برای ویرایشش به «معامله‌های من» برو."});
 }
+/* gear menu: chart settings without leaving the chart */
+function renderSettingsMenu(){
+  var box=$("menu-settings");if(!box||typeof chart==="undefined")return;
+  var scroll=box.scrollTop,st=chart.settings;
+  function toggleRow(key,label,basis,on){
+    return '<div class="cm-row'+(on?"":" off")+'"><div class="cm-info">'+
+      '<div class="cm-name">'+label+'</div>'+
+      '<div class="cm-basis">'+basis+'</div></div>'+
+      '<button type="button" class="cm-toggle'+(on?" on":"")+'" data-set-toggle="'+key+'" aria-pressed="'+!!on+'" aria-label="'+label+'">'+(on?"روشن":"خاموش")+'</button></div>';
+  }
+  box.innerHTML=
+    '<div class="cm-head"><b>تنظیمات چارت</b><button type="button" class="cm-close" data-cm-close aria-label="بستن این پنل">بستن ✕</button></div>'+
+    '<p class="cm-subhead" style="margin-top:0">برچسب پوزیشن روی چارت</p>'+
+    posLabelSettingsHtml()+
+    '<p class="cm-note">پیش‌فرض فقط پیپ TP و SL با متن کوچک در سمت راست خط‌ها دیده می‌شود تا فضای معامله گرفته نشود؛ اطلاعات کامل در منوی تنظیمات خود پوزیشن است (روی پوزیشن بزن، بعد دکمهٔ دندانه‌دار تنظیمات).</p>'+
+    toggleRow("magnet","آهن‌ربا (چسبیدن به کندل)","نقطه‌های رسم و دسته‌های پوزیشن به سقف و کف کندل‌ها می‌چسبند تا دقیق‌تر باشند.",chart.magnet)+
+    toggleRow("sessionLabels","برچسب نام سشن‌ها","نام هر سشن روی محدودهٔ رنگی‌اش روی چارت نوشته می‌شود.",st.sessionLabels)+
+    '<div class="cm-seg" role="group" aria-label="حساسیت سوئینگ"><span class="small" style="font-weight:900">حساسیت سوئینگ:</span>'+
+    [[2,"زیاد"],[3,"معمولی"],[5,"کم"]].map(function(p){
+      var on=st.sensitivity===p[0];
+      return '<button type="button" data-set-sens="'+p[0]+'" aria-pressed="'+on+'" class="'+(on?"on":"")+'">'+p[1]+'</button>';
+    }).join("")+'</div>'+
+    '<div class="cm-actions" style="padding:0">'+
+    '<button type="button" id="cm-settings-full" aria-label="باز کردن همهٔ تنظیمات چارت زیر چارت">همهٔ تنظیمات زیر چارت</button>'+
+    '<button type="button" id="cm-settings-reset" aria-label="بازنشانی تنظیمات چارت">بازنشانی تنظیمات</button></div>'+
+    '<p class="cm-note">سشن‌ها، پوزیشن‌ها، اندیکاتورها، الگوریتم‌ها و سطوح مهم هر کدام منوی جدا در بالای چارت دارند و انتخاب‌هایت در مرورگر همین گوشی/کامپیوتر ذخیره می‌شود.</p>';
+  box.scrollTop=scroll;
+  bindPosLabelSettings(box,function(){renderSettingsMenu();});
+  box.querySelectorAll("[data-set-toggle]").forEach(function(b){b.addEventListener("click",function(){
+    var k=b.getAttribute("data-set-toggle");
+    if(k==="magnet"){chart.magnet=!chart.magnet;chart.settings.magnet=chart.magnet;renderToolbar();}
+    else chart.settings[k]=!chart.settings[k];
+    saveSettings();renderChartSettings();renderSettingsMenu();
+    if(chart.mode==="own")drawChart();
+  });});
+  box.querySelectorAll("[data-set-sens]").forEach(function(b){b.addEventListener("click",function(){
+    chart.settings.sensitivity=Number(b.getAttribute("data-set-sens"));
+    saveSettings();if(typeof syncChartControls==="function")syncChartControls();
+    renderSettingsMenu();
+    if(chart.mode==="own")drawChart();
+  });});
+  $("cm-settings-full").addEventListener("click",function(){
+    closeChartMenus();
+    var cs=$("chartsettings");
+    if(cs){cs.open=true;setTimeout(function(){cs.scrollIntoView({behavior:"smooth",block:"start"});},60);}
+  });
+  $("cm-settings-reset").addEventListener("click",function(){
+    chart.settings=defaultSettings();chart.smc=chart.settings.smc;
+    chart.showSessions=chart.settings.sessionsOn;chart.magnet=chart.settings.magnet;
+    saveSettings();renderChartSettings();renderSmcBar();renderToolbar();renderSessions();
+    if(typeof syncChartControls==="function")syncChartControls();
+    renderSettingsMenu();
+    if(chart.mode==="own")drawChart();
+  });
+}
 function bindChartMenus(){
   [["sessions","menu-sessions-btn"],["positions","menu-positions-btn"],
    ["indicators","menu-indicators-btn"],["algo","menu-algo-btn"],
-   ["levels","menu-levels-btn"],["learn","menu-learn-btn"]].forEach(function(pair){
+   ["levels","menu-levels-btn"],["learn","menu-learn-btn"],
+   ["settings","menu-settings-btn"]].forEach(function(pair){
     var btn=$(pair[1]);
     if(btn)btn.addEventListener("click",function(){openChartMenu(pair[0]);});
+  });
+  /* close button inside every dropdown panel */
+  var menusWrap=$("chart-menus");
+  if(menusWrap)menusWrap.addEventListener("click",function(e){
+    if(e.target.closest&&e.target.closest("[data-cm-close]"))closeChartMenus();
+  });
+  window.addEventListener("resize",function(){
+    if(chartMenuOpen)paintChartMenus();
   });
   /* outside tap closes; the tap itself still reaches the chart */
   document.addEventListener("pointerdown",function(e){
@@ -5236,6 +5460,11 @@ function featureTap(x,y){
 }
 function bindChart(){
   var cv=$("chartcv");
+  /* gear button: opens the selected drawing/position settings menu */
+  var gearBtn=$("draw-gear");
+  if(gearBtn)gearBtn.addEventListener("click",function(){
+    panelState.open=true;paintDrawPanel();
+  });
   function pos(e){var rect=cv.getBoundingClientRect();return{x:e.clientX-rect.left,y:e.clientY-rect.top};}
   function plotW(){return plot.w-plot.axisW;}
   function plotH(){return mainPlotH();}
@@ -5252,6 +5481,7 @@ function bindChart(){
       if(d){d.p1=drag.orig.p1;d.p2=drag.orig.p2;if(drag.orig.p3)d.p3=drag.orig.p3;if(drag.orig.slPrice!=null)d.slPrice=drag.orig.slPrice;}
     }
     if(drag&&drag.kind==="draw")chart.draft=null;
+    panelState.dragging=false;paintDrawPanel();
   }
   function startPinch(){
     revertDrag();
@@ -5325,11 +5555,14 @@ function bindChart(){
       drawChart();return;
     }
     if(chart.tool==="text"){
+      chart.selectedId=null;renderEditBar();
       chart.pendingText=snapPoint(p.x,p.y,r);chart.frozenScale=null;
       $("textrow").hidden=false;$("textlabel").value="";$("textlabel").focus();
       drawChart();return;
     }
     if(chart.tool!=="pan"){
+      /* starting a new drawing deselects the old one (gear/panel hide) */
+      if(chart.selectedId!=null){chart.selectedId=null;renderEditBar();}
       var s=snapPoint(p.x,p.y,r);
       if(chart.tool==="long"||chart.tool==="short"){
         /* tap places the position at that price/time; dragging before
@@ -5352,11 +5585,12 @@ function bindChart(){
     }
     var hit=hitTest(p.x,p.y,r);
     if(hit){
+      /* tap selects and shows the gear button; dragging (past a small
+         dead zone) moves it — undo is only armed once it really moves */
       chart.selectedId=hit.d.id;renderEditBar();
       if(!hit.d.locked){
-        pushUndo();
         chart.drag={kind:hit.part==="body"?"move":"endpoint",part:hit.part,id:hit.d.id,startX:p.x,startY:p.y,
-          orig:JSON.parse(JSON.stringify(hit.d)),r:r,moved:0,downT:performance.now()};
+          orig:JSON.parse(JSON.stringify(hit.d)),r:r,moved:0,downT:performance.now(),undoPushed:false};
       }else{
         chart.drag={kind:"none",startX:p.x,startY:p.y,moved:0,downT:performance.now()};
       }
@@ -5456,6 +5690,14 @@ function bindChart(){
       }
     }else if(drag.kind==="move"||drag.kind==="endpoint"){
       chart.cross=p;updateOhlc(p.x,p.y,r);
+      /* dead zone: a tap (or tiny jitter) selects without moving the
+         drawing; past it, arm undo once and hide gear/panel while
+         dragging so the whole chart is visible */
+      if((drag.moved||0)<6){drawChart();return;}
+      if(!drag.undoPushed){
+        drag.undoPushed=true;pushUndo();
+        panelState.dragging=true;paintDrawPanel();
+      }
       var d=drawingsOf().filter(function(x){return x.id===drag.id;})[0];
       if(d&&isPos(d)){
         ensurePos(d);
@@ -5530,9 +5772,10 @@ function bindChart(){
       }
     }
     if(drag&&(drag.kind==="move"||drag.kind==="endpoint")){
-      saveDrawings();
+      panelState.dragging=false;
+      if(drag.undoPushed)saveDrawings();
       var moved=drawingsOf().filter(function(x){return x.id===drag.id;})[0];
-      if(moved&&isPos(moved)&&!cancelled)renderEditBar();
+      if(moved&&!cancelled)renderEditBar();else paintDrawPanel();
     }
     if(drag&&!cancelled&&(drag.kind==="pan"||drag.kind==="priceAxis"||drag.kind==="timeAxis")){
       var quick=performance.now()-(drag.downT||0)<350;

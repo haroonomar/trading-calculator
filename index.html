@@ -316,10 +316,16 @@ table.mini td{padding:.5rem 0;border-top:1px solid var(--border)}
 .draw-panel .panel-head{position:sticky;top:-.55rem;z-index:2;background:rgba(15,19,28,.97);padding:.4rem 0 .35rem}
 .chart-info .ci-head{position:sticky;top:-.65rem;z-index:2;background:rgba(15,19,28,.97);padding:.4rem 0 .3rem}
 .panel-close{margin-inline-start:auto;flex-shrink:0;border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:.25rem .8rem;font-weight:900;font-size:.8rem;min-height:2.2rem;color:var(--text)}
-.draw-gear{position:absolute;right:.5rem;bottom:calc(2.1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:15;display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--accent);background:rgba(18,22,31,.95);color:var(--accent);border-radius:999px;padding:.45rem .9rem;font-weight:900;font-size:.85rem;min-height:2.5rem;box-shadow:0 4px 18px rgba(0,0,0,.45)}
-.draw-gear[hidden]{display:none}
+/* selected drawing/position actions: floating stack on the LEFT of the
+   chart, beside the drawing toolbar — delete (trash) above, gear
+   settings below it; hidden while nothing is selected or dragging */
+.sel-actions{position:absolute;left:4.6rem;bottom:calc(2.1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:15;display:flex;flex-direction:column;gap:.4rem}
+.sel-actions[hidden]{display:none}
+.sel-actions button{width:3.55rem;height:3.35rem;min-height:3.35rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:.25rem .1rem;border-radius:11px;background:rgba(18,22,31,.95);font-weight:900;font-size:.62rem;line-height:1.25;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+.sel-actions button:active{transform:scale(.96)}
+.draw-gear{border:1px solid var(--accent);color:var(--accent)}
+.draw-del{border:1px solid var(--red);color:var(--red)}
 .gear-ico{display:inline-flex;align-items:center;justify-content:center}
-.draw-gear[hidden]{display:none}
 
 /* TradingView-style drawing settings dialog (gear opens it): dark sheet,
    header with name + Style dropdown + X, label/control rows with
@@ -955,7 +961,7 @@ table.mini th,table.mini td{padding:.55rem .2rem}
     <div class="posbar" id="posbar" role="group" aria-label="ابزار پوزیشن لانگ و شورت">
       <button type="button" class="pos-long" id="pos-long" aria-label="پوزیشن لانگ، خرید" aria-pressed="false">پوزیشن لانگ (خرید) ▲</button>
       <button type="button" class="pos-short" id="pos-short" aria-label="پوزیشن شورت، فروش" aria-pressed="false">پوزیشن شورت (فروش) ▼</button>
-      <p class="small dim poshint"><b style="color:var(--text)">تنظیم پوزیشن:</b> لانگ یا شورت را انتخاب کن و روی چارت بزن تا گذاشته شود. روی چارت فقط پیپ TP و SL با متن کوچک در سمت راست خط‌ها دیده می‌شود تا فضای معامله گرفته نشود. دستهٔ گرد <b style="color:#4ade80">TP</b>، <b style="color:var(--accent)">ورود</b> یا <b style="color:#f87171">SL</b> را جدا با انگشت بکش تا فقط همان قیمت عوض شود؛ خود خط‌ها هم قابل کشیدن‌اند و بدنه را بکشی کل پوزیشن جابه‌جا می‌شود. روی پوزیشن یا هر رسم دیگری بزن تا دکمهٔ دندانه‌دار «تنظیمات» روی چارت بیاید و با زدن روی آن منوی تنظیماتش باز شود؛ آنجا قیمت دقیق، پیپ، درصد، سود و زیان، لیکوید و نمایش برچسب (فقط پیپ/پیپ+قیمت/کامل) تنظیم می‌شود. روی جای خالی چارت بزنی دکمه و منو بسته می‌شوند.</p>
+      <p class="small dim poshint"><b style="color:var(--text)">تنظیم پوزیشن:</b> لانگ یا شورت را انتخاب کن و روی چارت بزن تا گذاشته شود. روی چارت فقط پیپ TP و SL با متن کوچک در سمت راست خط‌ها دیده می‌شود تا فضای معامله گرفته نشود. دستهٔ گرد <b style="color:#4ade80">TP</b>، <b style="color:var(--accent)">ورود</b> یا <b style="color:#f87171">SL</b> را جدا با انگشت بکش تا فقط همان قیمت عوض شود؛ خود خط‌ها هم قابل کشیدن‌اند و بدنه را بکشی کل پوزیشن جابه‌جا می‌شود. روی پوزیشن یا هر رسم دیگری بزن تا سمت چپ چارت دکمهٔ دندانه‌دار «تنظیمات» و بالای آن دکمهٔ «حذف» بیاید؛ با زدن تنظیمات منویش باز می‌شود و با حذف همان رسم پاک می‌شود (برگردان هم هست)؛ آنجا قیمت دقیق، پیپ، درصد، سود و زیان، لیکوید و نمایش برچسب (فقط پیپ/پیپ+قیمت/کامل) تنظیم می‌شود. روی جای خالی چارت بزنی دکمه و منو بسته می‌شوند.</p>
     </div>
 
   <div class="card sesspanel" aria-label="سشن‌های معاملاتی">
@@ -1023,7 +1029,10 @@ table.mini th,table.mini td{padding:.55rem .2rem}
       <div class="toolbar" id="toolbar" role="group" aria-label="ابزارهای رسم"></div>
       <div class="ohlc num" id="ohlc" hidden></div>
       <div class="chart-info" id="chart-info" hidden role="dialog" aria-label="توضیح بخش انتخاب‌شدهٔ چارت"></div>
-      <button type="button" class="draw-gear" id="draw-gear" hidden aria-label="باز کردن منوی تنظیمات رسم یا پوزیشن انتخاب‌شده"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>تنظیمات</button>
+      <div class="sel-actions" id="sel-actions" hidden role="group" aria-label="تنظیمات و حذف رسم یا پوزیشن انتخاب‌شده">
+        <button type="button" class="draw-del" id="draw-del" aria-label="حذف رسم یا پوزیشن انتخاب‌شده" title="حذف رسم انتخاب‌شده"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>حذف</button>
+        <button type="button" class="draw-gear" id="draw-gear" aria-label="باز کردن منوی تنظیمات رسم یا پوزیشن انتخاب‌شده" title="تنظیمات رسم انتخاب‌شده"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>تنظیمات</button>
+      </div>
       <div class="draw-panel" id="draw-panel" hidden role="dialog" aria-label="تنظیمات رسم یا پوزیشن انتخاب‌شده"></div>
       <button type="button" class="go-latest" id="go-latest" aria-label="رفتن به آخرین کندل" hidden>آخرین کندل ←</button>
       <div class="zoombar" role="group" aria-label="زوم و بازنشانی نمای چارت">
@@ -1051,7 +1060,7 @@ table.mini th,table.mini td{padding:.55rem .2rem}
     <div class="smcbar" id="smcbar" aria-label="تحلیل خودکار SMC"></div>
     <div id="drawlist"></div>
     <p class="small dim" id="chart-hint-move"><b style="color:var(--text)">حرکت در چارت:</b> با ابزار «دست» (اولین ابزار سمت چپ) چارت را با یک انگشت در هر جهت بکش؛ با همان زوم به هر جای چارت می‌روی و مقیاس عوض نمی‌شود. دو انگشت را <b style="color:var(--text)">افقی</b> باز و بسته کن برای بزرگ و کوچک کردن کندل‌ها (زوم زمان) و <b style="color:var(--text)">عمودی</b> برای زوم قیمت. عددهای محور قیمت در سمت راست را بالا و پایین بکش تا مقیاس عمودی عوض شود و محور زمان در پایین را چپ و راست بکش برای مقیاس افقی. دکمه‌های + و − و بازنشانی پایین چارت‌اند و دوبار زدن روی چارت بزرگ‌نمایی و بازگشت است. وقتی از آخرین کندل دور شوی، دکمهٔ «آخرین کندل» می‌آید و قیمت لایو نمای تو را جابه‌جا نمی‌کند.</p>
-    <p class="small dim" id="chart-hint-drawings">رسم‌ها و پوزیشن‌های لانگ/شورت برای هر دارایی در مرورگر همین گوشی/کامپیوتر ذخیره می‌شوند و با بستن و باز کردن صفحه می‌مانند. روی هر رسم یا پوزیشن بزن تا انتخاب شود و دکمهٔ دندانه‌دار «تنظیمات» روی چارت بیاید؛ با زدن روی آن پنجرهٔ تنظیمات همان رسم مثل تریدینگ‌ویو باز می‌شود (رنگ، ضخامت و سبک خط، امتداد، برچسب قیمت و برچسب؛ برای فیبوناچی سطح‌های Classic و Extension و OTE با تیک و مقدار و رنگ هر سطح؛ برای پوزیشن قیمت‌های دقیق و همهٔ اطلاعات؛ قفل، پنهان، کپی و حذف هم آنجاست) و تغییرها با «تأیید» ثبت و با «لغو» برگردانده می‌شوند و روی جای خالی چارت بزنی انتخاب و دکمه بسته می‌شود. روی چارت از پوزیشن فقط پیپ TP و SL با متن کوچک سمت راست خط‌ها دیده می‌شود و نوع و اندازهٔ برچسب از پنل تنظیمات پوزیشن یا لیست «پوزیشن‌ها» عوض می‌شود. رسم‌ها به زمان و قیمت چسبیده‌اند و هنگام جابه‌جایی، زوم و عوض کردن تایم‌فریم سر جایشان می‌مانند. سود و زیان پوزیشن با لات خودش و اندازهٔ قرارداد ماشین‌حساب حساب می‌شود و بدون اسپرد و کارمزد است. خط بنفش خط‌چین <b style="color:#c084fc">LIQ</b> قیمت لیکوید تخمینی پوزیشن است و از موجودی سرمایه و لوریج ماشین‌حساب و نقطهٔ ورود و لات پوزیشن حساب می‌شود؛ اگر بیرون از محدودهٔ چارت باشد، برچسب کوچکش با فلش در لبهٔ چارت دیده می‌شود و جزئیاتش در پنل تنظیمات پوزیشن است.</p>
+    <p class="small dim" id="chart-hint-drawings">رسم‌ها و پوزیشن‌های لانگ/شورت برای هر دارایی در مرورگر همین گوشی/کامپیوتر ذخیره می‌شوند و با بستن و باز کردن صفحه می‌مانند. روی هر رسم یا پوزیشن بزن تا انتخاب شود و سمت چپ چارت دکمهٔ دندانه‌دار «تنظیمات» و بالای آن دکمهٔ «حذف» بیاید؛ حذف همان رسم را پاک می‌کند (برگردان هم هست) و با زدن تنظیمات پنجرهٔ تنظیمات همان رسم مثل تریدینگ‌ویو باز می‌شود (رنگ، ضخامت و سبک خط، امتداد، برچسب قیمت و برچسب؛ برای فیبوناچی سطح‌های Classic و Extension و OTE با تیک و مقدار و رنگ هر سطح؛ برای پوزیشن قیمت‌های دقیق و همهٔ اطلاعات؛ قفل، پنهان، کپی و حذف هم آنجاست) و تغییرها با «تأیید» ثبت و با «لغو» برگردانده می‌شوند و روی جای خالی چارت بزنی انتخاب و دکمه بسته می‌شود. روی چارت از پوزیشن فقط پیپ TP و SL با متن کوچک سمت راست خط‌ها دیده می‌شود و نوع و اندازهٔ برچسب از پنل تنظیمات پوزیشن یا لیست «پوزیشن‌ها» عوض می‌شود. رسم‌ها به زمان و قیمت چسبیده‌اند و هنگام جابه‌جایی، زوم و عوض کردن تایم‌فریم سر جایشان می‌مانند. سود و زیان پوزیشن با لات خودش و اندازهٔ قرارداد ماشین‌حساب حساب می‌شود و بدون اسپرد و کارمزد است. خط بنفش خط‌چین <b style="color:#c084fc">LIQ</b> قیمت لیکوید تخمینی پوزیشن است و از موجودی سرمایه و لوریج ماشین‌حساب و نقطهٔ ورود و لات پوزیشن حساب می‌شود؛ اگر بیرون از محدودهٔ چارت باشد، برچسب کوچکش با فلش در لبهٔ چارت دیده می‌شود و جزئیاتش در پنل تنظیمات پوزیشن است.</p>
   </div>
 
   <div id="tvchart" hidden>
@@ -5646,10 +5655,10 @@ function renderDrawDialog(d,box){
    closing the dialog brings the gear back; deselecting hides both */
 var panelState={id:null,open:false,dragging:false};
 function paintDrawPanel(){
-  var panel=$("draw-panel"),gear=$("draw-gear");
+  var panel=$("draw-panel"),acts=$("sel-actions");
   var has=panelState.id!=null;
   if(panel)panel.hidden=!(has&&panelState.open&&!panelState.dragging);
-  if(gear)gear.hidden=!(has&&!panelState.open&&!panelState.dragging);
+  if(acts)acts.hidden=!(has&&!panelState.open&&!panelState.dragging);
 }
 function renderEditBar(){
   var d=selectedDrawing(),box=$("draw-panel"),below=$("editbar");
@@ -6740,6 +6749,16 @@ function bindChart(){
   if(gearBtn)gearBtn.addEventListener("click",function(){
     var d=selectedDrawing();if(!d)return;
     beginDrawDialog(d);panelState.open=true;renderEditBar();paintDrawPanel();
+  });
+  /* trash button above the gear: deletes the selected drawing/position
+     (undo stays available from the toolbar / Ctrl+Z) */
+  var delBtn=$("draw-del");
+  if(delBtn)delBtn.addEventListener("click",function(){
+    var d=selectedDrawing();if(!d)return;
+    pushUndo();
+    chart.drawings[chart.symbol]=drawingsOf().filter(function(x){return x.id!==d.id;});
+    chart.selectedId=null;
+    saveDrawings();drawChart();renderEditBar();renderDrawList();renderChartNote();
   });
   function pos(e){var rect=cv.getBoundingClientRect();return{x:e.clientX-rect.left,y:e.clientY-rect.top};}
   function plotW(){return plot.w-plot.axisW;}

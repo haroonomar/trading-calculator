@@ -580,33 +580,50 @@ footer a{color:var(--accent);font-weight:800}
   .chart-top .tfselect{width:4.1rem}
 }
 
-/* asset search / add sheet */
-.assetsearch{position:fixed;inset:0;z-index:130;background:rgba(4,6,10,.68);display:flex;align-items:flex-end;justify-content:center}
+/* asset search / add sheet — full-screen, TradingView-style compact list */
+.assetsearch{position:fixed;inset:0;z-index:130;background:var(--bg);display:flex;justify-content:center}
 .assetsearch[hidden]{display:none}
-.as-panel{width:min(560px,100vw);max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;background:#12161f;border:1px solid var(--border);border-radius:18px 18px 0 0;padding:.8rem .8rem calc(.9rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));box-shadow:0 -12px 44px rgba(0,0,0,.6)}
-@media(min-width:768px){.assetsearch{align-items:center;padding:1rem}.as-panel{border-radius:18px;max-height:86dvh}}
-.as-head{display:flex;align-items:center;gap:.6rem}
-.as-head h3{margin:0;font-size:1.02rem;font-weight:900;flex:1}
-.as-close{flex-shrink:0;border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:.3rem .85rem;font-weight:900;min-height:2.4rem}
-.as-input{width:100%;margin-top:.65rem;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:.7rem .8rem;font-weight:800;font-size:1.05rem;min-height:3.1rem;color:var(--text)}
-.as-status{font-size:.82rem;color:var(--dim);line-height:1.85;margin:.5rem 0 0}
+.as-panel{width:min(640px,100vw);height:100dvh;display:flex;flex-direction:column;background:var(--bg);padding-top:env(safe-area-inset-top,0px)}
+@media(min-width:768px){.assetsearch{background:rgba(4,6,10,.72);align-items:center;padding:1rem}.as-panel{height:min(92dvh,920px);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.6)}}
+.as-top{direction:ltr;display:flex;align-items:center;gap:.55rem;padding:.7rem .9rem .55rem}
+.as-searchbox{flex:1;min-width:0;display:flex;align-items:center;gap:.45rem;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:0 .35rem 0 .8rem;min-height:2.9rem}
+.as-searchbox:focus-within{border-color:var(--accent)}
+.as-searchbox>svg{flex-shrink:0;color:var(--dim)}
+.as-input{flex:1;min-width:0;background:transparent;border:0;outline:0;padding:.55rem 0;font-weight:700;font-size:1rem;color:var(--text)}
+.as-input::placeholder{color:var(--dim);font-weight:600;font-size:.92rem}
+.as-clear{flex-shrink:0;width:2.1rem;height:2.1rem;min-height:2.1rem;border:0;border-radius:50%;background:transparent;color:var(--dim);display:flex;align-items:center;justify-content:center;padding:0}
+.as-clear[hidden]{display:none}
+.as-close{flex-shrink:0;width:2.9rem;height:2.9rem;min-height:2.9rem;border:1px solid var(--border);background:var(--surface2);border-radius:50%;color:var(--text);display:flex;align-items:center;justify-content:center;padding:0}
+.as-tabs{direction:ltr;display:flex;gap:1.15rem;overflow-x:auto;scrollbar-width:none;padding:.35rem 1rem 0;border-bottom:1px solid var(--border)}
+.as-tabs::-webkit-scrollbar{display:none}
+.as-tabs button{flex-shrink:0;background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--dim);font-weight:800;font-size:.95rem;padding:.45rem .05rem .6rem;min-height:2.6rem}
+.as-tabs button.on{color:var(--text);border-bottom-color:var(--accent)}
+.as-status{font-size:.78rem;color:var(--dim);line-height:1.8;margin:0;padding:.5rem 1rem 0}
 .as-status:empty{display:none}
-.as-group{font-weight:900;font-size:.88rem;margin:.85rem 0 .35rem;display:flex;align-items:center;gap:.5rem}
-.as-group .ag-line{flex:1;height:1px;background:var(--border)}
-.as-row{display:flex;align-items:center;gap:.55rem;width:100%;text-align:right;border:1px solid var(--border);background:var(--surface2);border-radius:12px;padding:.5rem .6rem;margin-top:.4rem;min-height:3.4rem;color:var(--text)}
-.as-row.on{border-color:var(--accent);background:rgba(214,177,94,.1)}
-.as-row .as-main{flex:1;min-width:0;line-height:1.45}
-.as-row .as-name{font-weight:900;font-size:.92rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.as-row .as-sym{font-size:.72rem;font-weight:800;color:var(--dim);direction:ltr;unicode-bidi:isolate;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.as-row .as-price{text-align:left;flex-shrink:0;line-height:1.35}
-.as-row .as-live{display:block;font-weight:900;direction:ltr}
-.as-row .as-chg{display:block;font-size:.72rem;font-weight:900;direction:ltr}
-.as-src{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:0 .4rem;font-size:.64rem;font-weight:900;color:var(--dim);direction:ltr;margin-inline-start:.25rem}
-.as-add{flex-shrink:0;border:1px solid var(--accent);background:rgba(214,177,94,.14);color:var(--accent);border-radius:999px;padding:.35rem .8rem;font-weight:900;min-height:2.5rem}
-.as-add:disabled{border-color:var(--border);background:transparent;color:var(--dim)}
-.as-del{flex-shrink:0;border:1px solid rgba(234,57,67,.6);background:transparent;color:var(--red);border-radius:999px;padding:.35rem .7rem;font-weight:900;min-height:2.5rem}
-.as-del.armed{background:var(--red);color:#fff}
-.as-empty{border:1px dashed var(--border);border-radius:12px;padding:.8rem;line-height:1.9;font-size:.88rem;text-align:center;color:var(--dim);margin-top:.5rem}
+#as-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 1rem calc(1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.as-group{direction:ltr;text-align:left;font-size:.78rem;font-weight:800;color:var(--dim);margin:1.05rem 0 .15rem}
+.as-row{direction:ltr;display:flex;align-items:center;border-bottom:1px solid rgba(35,42,58,.65)}
+.as-row-main{flex:1;min-width:0;display:flex;align-items:center;gap:.7rem;background:transparent;border:0;border-radius:10px;text-align:left;padding:.55rem .3rem;min-height:3.9rem;color:var(--text)}
+.as-row-main:active{background:var(--surface2)}
+.as-row .badge{border-radius:50%}
+.as-main{flex:1;min-width:0;line-height:1.4}
+.as-symline{display:flex;align-items:center;gap:.45rem;min-width:0}
+.as-sym{font-weight:900;font-size:1rem;letter-spacing:.01em;direction:ltr;unicode-bidi:isolate;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.as-badge{flex-shrink:0;background:#232936;color:var(--dim);border-radius:6px;padding:.08rem .4rem;font-size:.64rem;font-weight:800;line-height:1.5;direction:ltr;unicode-bidi:isolate}
+.as-name{direction:rtl;text-align:left;display:block;font-size:.8rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.as-name .as-pair{direction:ltr;unicode-bidi:isolate}
+.as-price{flex-shrink:0;text-align:right;line-height:1.35;min-width:4.2rem}
+.as-live{display:block;font-weight:800;font-size:.92rem;direction:ltr}
+.as-chg{display:block;font-size:.72rem;font-weight:800;direction:ltr}
+.as-state{flex-shrink:0;width:1.7rem;height:1.7rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.95rem;font-weight:900;color:var(--dim);border:1px solid var(--border)}
+.as-state.add{color:var(--accent);border-color:rgba(214,177,94,.55)}
+.as-state.inlist{color:var(--green);border-color:rgba(22,199,132,.5)}
+.as-state.sel{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+.as-state.none{border-color:transparent;color:transparent}
+.as-del{flex-shrink:0;border:0;background:transparent;color:var(--dim);border-radius:50%;width:2.2rem;height:2.2rem;min-height:2.2rem;display:flex;align-items:center;justify-content:center;padding:0;font-size:.8rem;font-weight:900}
+.as-del.armed{color:#fff;background:var(--red);width:auto;border-radius:999px;padding:0 .6rem}
+.as-empty{padding:1.6rem .5rem;line-height:1.9;font-size:.88rem;text-align:center;color:var(--dim)}
+.as-note{font-size:.72rem;color:var(--dim);line-height:1.85;margin:1rem 0 0}
 
 /* ===== TradingView-style drawing toolbar: grouped, named, favorites ===== */
 .toolbar{width:3.55rem;gap:.32rem;overflow:visible;max-height:calc(100% - 1rem)}
@@ -1127,9 +1144,15 @@ table.mini th,table.mini td{padding:.55rem .2rem}
 </main>
 <div class="assetsearch" id="assetsearch" hidden role="dialog" aria-modal="true" aria-label="انتخاب دارایی یا جستجو و افزودن ارز و جفت‌ارز جدید">
   <div class="as-panel">
-    <div class="as-head"><h3>انتخاب دارایی · جستجو و افزودن</h3>
-      <button type="button" class="as-close" id="as-close" aria-label="بستن پنجرهٔ انتخاب دارایی">بستن ✕</button></div>
-    <input type="search" class="as-input" id="as-input" dir="ltr" style="text-align:left" placeholder="BTC · PEPE · SOL · EURUSD · AUDUSD" aria-label="جستجوی ارز یا جفت‌ارز جدید" autocomplete="off">
+    <div class="as-top">
+      <div class="as-searchbox">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input type="search" class="as-input" id="as-input" dir="ltr" style="text-align:left" placeholder="Search symbols · BTC, XRP" aria-label="جستجوی ارز یا جفت‌ارز جدید" autocomplete="off" enterkeyhint="search">
+        <button type="button" class="as-clear" id="as-clear" hidden aria-label="پاک‌کردن جستجو"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <button type="button" class="as-close" id="as-close" aria-label="بستن پنجرهٔ انتخاب دارایی"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="as-tabs" id="as-tabs" role="tablist" aria-label="دسته‌بندی دارایی‌ها"></div>
     <p class="as-status" id="as-status" role="status"></p>
     <div id="as-body"></div>
   </div>
@@ -1631,7 +1654,8 @@ function specOf(symbol){
   return state.specs[symbol]||{contract:String(a.contractSize),pip:String(a.pipSize)};
 }
 function pickAsset(symbol){
-  state.symbol=symbol;state.priceManual=false;state.feeManual=false;state.spreadManual=false;
+  state.symbol=symbol;
+  if(typeof pushRecentAsset==="function")pushRecentAsset(symbol);state.priceManual=false;state.feeManual=false;state.spreadManual=false;
   var q=state.quotes[symbol];
   $("in-price").value=q&&q.price!=null?String(q.price):"";
   var sp=specOf(symbol);$("in-contract").value=sp.contract;$("in-pip").value=sp.pip;
@@ -6981,7 +7005,7 @@ function bindPlanChecker(){
    from the browser, merges them by pair, shows live prices from the bulk
    ticker feeds, and adds the chosen pair to the user's own list
    (localStorage), where it behaves like every built-in asset. */
-var assetSearchState={open:false,query:"",instruments:null,loading:false,error:"",
+var assetSearchState={open:false,query:"",cat:"all",ready:false,instruments:null,loading:false,error:"",
   prices:{bitget:{},gate:{}},pricesAt:0,results:[],notice:""};
 function splitFiatPair(code){
   if(code&&code.length===6&&FIAT_CODES[code.slice(0,3)]&&FIAT_CODES[code.slice(3)])
@@ -7161,44 +7185,163 @@ function addEntryAsset(e){
   renderPrices();calc();
   fetchPrices();
 }
+/* ---- TradingView-style compact symbol list ---- */
+var AS_CATS=[["all","همه"],["stock","سهام"],["etf","ETF"],["crypto","کریپتو"],
+  ["forex","فارکس"],["index","شاخص"],["commodity","کالا"]];
+var AS_STOCK_BASES={NVDA:1,AAPL:1,TSLA:1,MSFT:1,AMZN:1,META:1,GOOGL:1,GOOG:1,COIN:1,
+  MSTR:1,AMD:1,NFLX:1,PLTR:1,HOOD:1,CRCL:1,INTC:1,AVGO:1,TSM:1,BABA:1,UBER:1,ABNB:1,
+  PYPL:1,CRM:1,ORCL:1,ADBE:1,CSCO:1,PEP:1,KO:1,WMT:1,DIS:1,NKE:1,BA:1,XOM:1,CVX:1,
+  JPM:1,V:1,MA:1,UNH:1,HD:1,PG:1,MRK:1,ABBV:1,LLY:1,SMCI:1,ARM:1,MU:1,QCOM:1,AMAT:1};
+var AS_ETF_BASES={SPY:1,QQQ:1,VOO:1,IVV:1,GLD:1,SLV:1,DIA:1,IWM:1,EEM:1,TLT:1,USO:1,
+  UNG:1,ARKK:1,SMH:1,XLF:1,XLE:1,XLK:1,VTI:1,VT:1,AGG:1,HYG:1,LQD:1,IBIT:1,FBTC:1};
+var AS_INDEX_BASES={US30:1,NAS100:1,US500:1,SPX500:1,NDX100:1,SP500:1,DJI:1,US100:1,
+  UK100:1,DE40:1,JP225:1,HK50:1,AU200:1,EU50:1,FR40:1,ES35:1,IT40:1,CH20:1,CA60:1};
+var AS_COMMODITY_BASES={XAU:1,XAG:1,XPT:1,XPD:1,CL:1,BZ:1,WTI:1,BRENT:1,NG:1,HG:1,
+  XBR:1,XTI:1,UKOIL:1,USOIL:1,NATGAS:1,COPPER:1};
+function asCatOfAsset(a){
+  if(AS_INDEX_BASES[a.symbol])return"index";
+  if(a.symbol==="XBRUSD"||a.symbol==="XTIUSD"||a.symbol==="XAUUSD"||a.symbol==="XAGUSD")return"commodity";
+  if(a.forex)return"forex";
+  if(a.base&&AS_STOCK_BASES[a.base])return"stock";
+  if(a.base&&AS_ETF_BASES[a.base])return"etf";
+  if(a.base&&AS_COMMODITY_BASES[a.base])return"commodity";
+  if(a.base&&AS_INDEX_BASES[a.base])return"index";
+  return"crypto";
+}
+function asCatOfEntry(e){
+  if(FIAT_CODES[e.base]&&FIAT_CODES[e.quote])return"forex";
+  if(AS_INDEX_BASES[e.base]||AS_INDEX_BASES[e.symbol])return"index";
+  if(AS_COMMODITY_BASES[e.base])return"commodity";
+  if(AS_STOCK_BASES[e.base])return"stock";
+  if(AS_ETF_BASES[e.base])return"etf";
+  return"crypto";
+}
+function asBadgeOfAsset(a){
+  var c=asCatOfAsset(a);
+  return c==="forex"?"Forex":c==="index"?"Index":c==="commodity"?"کالا":
+    c==="stock"?"سهام":c==="etf"?"ETF":"کریپتو";
+}
+function asPairOfAsset(a){
+  if(a.base&&a.quote)return a.base+" / "+a.quote;
+  var m={XBRUSD:"XBR / USD",XTIUSD:"XTI / USD",XAUUSD:"XAU / USD",XAGUSD:"XAG / USD",
+    EURUSD:"EUR / USD",GBPUSD:"GBP / USD",USDJPY:"USD / JPY"};
+  return m[a.symbol]||"";
+}
+var RECENT_ASSETS_KEY="gh-trade-recent-assets-v1";
+function recentAssets(){
+  var r=load(RECENT_ASSETS_KEY,[]);
+  if(!Array.isArray(r))return[];
+  return r.filter(function(sym){return ASSETS.some(function(a){return a.symbol===sym;});}).slice(0,6);
+}
+function pushRecentAsset(symbol){
+  if(!assetSearchState||!assetSearchState.ready)return;
+  var r=recentAssets().filter(function(sym){return sym!==symbol;});
+  r.unshift(symbol);
+  store(RECENT_ASSETS_KEY,r.slice(0,6));
+}
+function asStateHtml(kind){
+  if(kind==="sel")return'<span class="as-state sel" aria-hidden="true">✓</span>';
+  if(kind==="inlist")return'<span class="as-state inlist" aria-hidden="true">✓</span>';
+  if(kind==="add")return'<span class="as-state add" aria-hidden="true">+</span>';
+  return'<span class="as-state none" aria-hidden="true"></span>';
+}
 function asRowHtml(opts){
   var chg=opts.changePercent;
-  return '<div class="as-row'+(opts.on?" on":"")+'">'+opts.icon+
-    '<span class="as-main"><span class="as-name">'+esc(opts.name)+'</span>'+
-    '<span class="as-sym">'+esc(opts.symbol)+opts.sources+'</span></span>'+
+  return '<div class="as-row"><button type="button" class="as-row-main" '+opts.data+
+    ' aria-label="'+esc(opts.aria)+'">'+opts.icon+
+    '<span class="as-main"><span class="as-symline"><span class="as-sym">'+esc(opts.symbol)+'</span>'+
+    (opts.badge?'<span class="as-badge">'+esc(opts.badge)+'</span>':"")+'</span>'+
+    '<span class="as-name">'+esc(opts.name)+
+    (opts.pair?' · <span class="as-pair">'+esc(opts.pair)+'</span>':"")+'</span></span>'+
     '<span class="as-price"><span class="as-live num">'+opts.priceText+'</span>'+
     (chg!=null&&isFinite(chg)?'<span class="as-chg num '+(chg>=0?"green":"red")+'">'+
       (chg>=0?"+":"−")+fmt(Math.abs(chg),2)+'%</span>':"")+'</span>'+
-    opts.action+"</div>";
+    asStateHtml(opts.state)+'</button>'+(opts.extra||"")+'</div>';
 }
+function asAssetRowHtml(a){
+  var quote=state.quotes[a.symbol];
+  var del=a.kind==="custom"
+    ?'<button type="button" class="as-del'+(removeArmSymbol===a.symbol?" armed":"")+'" data-as-del="'+a.symbol+'" aria-label="حذف '+esc(a.nameFa)+' از لیست من">'+
+      (removeArmSymbol===a.symbol?"حذف شود؟":"✕")+"</button>"
+    :"";
+  var shortName={NAS100:"نزدک ۱۰۰",US500:"اس‌اندپی ۵۰۰",US30:"داوجونز"}[a.symbol]||a.nameFa;
+  return asRowHtml({icon:iconSVG(a.symbol,40),symbol:a.symbol,badge:asBadgeOfAsset(a),
+    name:shortName,pair:shortName.indexOf("/")>=0?"":asPairOfAsset(a),
+    priceText:fmtPrice(quote&&quote.price,a.decimals),
+    changePercent:quote?quote.changePercent:null,
+    state:a.symbol===state.symbol?"sel":"none",
+    data:'data-as-pick="'+a.symbol+'"',
+    aria:"انتخاب "+a.nameFa+" "+a.symbol,extra:del});
+}
+function asEntryRowHtml(e,i){
+  var existing=ASSETS.filter(function(a){return a.symbol===e.symbol;})[0];
+  var quote=existing?state.quotes[existing.symbol]:entryPrice(e);
+  var dec=existing?existing.decimals:Math.max(decimalsOfTick(e.tick||0.01),2);
+  var icon=existing?iconSVG(existing.symbol,40):
+    '<span class="badge" aria-hidden="true" style="width:40px;height:40px;background:'+colorForBase(e.base)+'"><svg width="31" height="31" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#fff" stroke-width="1.6"/><text x="12" y="15" text-anchor="middle" font-size="7" font-weight="800" fill="#fff">'+esc(e.base.slice(0,3))+"</text></svg></span>";
+  var name=existing?existing.nameFa:(CRYPTO_NAME_FA[e.base]||e.base);
+  return asRowHtml({icon:icon,symbol:e.symbol,badge:e.sources[0]||"",
+    name:name,pair:e.base+" / "+e.quote,
+    priceText:fmtPrice(quote&&quote.price,dec),
+    changePercent:quote?quote.changePercent:null,
+    state:existing?(existing.symbol===state.symbol?"sel":"inlist"):"add",
+    data:existing?'data-as-pick="'+existing.symbol+'"':'data-as-add="'+i+'"',
+    aria:existing?"انتخاب "+name+" "+e.symbol:"افزودن "+name+" "+e.symbol+" به لیست من"});
+}
+function renderAsTabs(){
+  var tabs=$("as-tabs");if(!tabs)return;
+  tabs.innerHTML=AS_CATS.map(function(c){
+    return '<button type="button" role="tab" data-as-cat="'+c[0]+'" aria-selected="'+
+      (assetSearchState.cat===c[0])+'" class="'+(assetSearchState.cat===c[0]?"on":"")+'">'+c[1]+"</button>";
+  }).join("");
+}
+var AS_POPULAR=["BTCUSDT","ETHUSDT","XAUUSD","EURUSD","XBRUSD","NAS100","SOLUSDT",
+  "XRPUSDT","GBPUSD","USDJPY","US500","DOGEUSDT","XAGUSD","US30"];
 function renderAssetSearch(){
   var body=$("as-body");if(!body)return;
+  renderAsTabs();
   var status=$("as-status");
   var q=assetSearchState.query.trim();
+  var cat=assetSearchState.cat;
   if(status){
     status.textContent=assetSearchState.notice||
-      (assetSearchState.loading?"در حال گرفتن لیست نمادها از Gate، Bitget و OKX…":
-       assetSearchState.error?assetSearchState.error:
-       q?"":"نام ارز یا جفت‌ارز را بنویس؛ مثل BTC، PEPE، SOL، EURUSD یا AUDUSD. با زدن «افزودن» به لیستت اضافه می‌شود و قیمت زنده‌اش در ماشین‌حساب، چارت و دمو دیده می‌شود.");
+      (assetSearchState.loading&&q?"در حال گرفتن لیست نمادها از Gate، Bitget و OKX…":"");
   }
   var html="";
   if(!q){
-    [["فارکس، فلزات، نفت و شاخص","standard"],["کریپتو","crypto"],["دارایی‌های من","custom"]].forEach(function(g){
-      var list=assetsByKind(g[1]);
-      if(!list.length)return;
-      html+='<p class="as-group">'+g[0]+'<span class="ag-line"></span></p>';
-      html+=list.map(function(a){
-        var quote=state.quotes[a.symbol];
-        var del=a.kind==="custom"
-          ?'<button type="button" class="as-del'+(removeArmSymbol===a.symbol?" armed":"")+'" data-as-del="'+a.symbol+'" aria-label="حذف '+esc(a.nameFa)+' از لیست من">'+(removeArmSymbol===a.symbol?"حذف شود؟":"حذف")+"</button>"
-          :"";
-        return asRowHtml({icon:iconSVG(a.symbol,38),name:a.nameFa,symbol:a.symbol,sources:"",
-          priceText:fmtPrice(quote&&quote.price,a.decimals),
-          changePercent:quote?quote.changePercent:null,on:a.symbol===state.symbol,
-          action:'<button type="button" class="as-add" data-as-pick="'+a.symbol+'" aria-label="انتخاب '+esc(a.nameFa)+'">'+
-            (a.symbol===state.symbol?"انتخاب‌شده":"انتخاب")+"</button>"+del});
-      }).join("");
-    });
+    var inCat=function(a){return cat==="all"||asCatOfAsset(a)===cat;};
+    var recent=recentAssets().map(assetOf).filter(inCat);
+    if(recent.length){
+      html+='<p class="as-group">اخیر</p>'+recent.map(asAssetRowHtml).join("");
+    }
+    if(cat==="all"){
+      var popular=AS_POPULAR.map(function(sym){
+        return ASSETS.filter(function(a){return a.symbol===sym;})[0];
+      }).filter(Boolean);
+      html+='<p class="as-group">محبوب</p>'+popular.map(asAssetRowHtml).join("");
+      var rest=ASSETS.filter(function(a){return AS_POPULAR.indexOf(a.symbol)<0;});
+      if(rest.length)
+        html+='<p class="as-group">همهٔ دارایی‌های من</p>'+rest.map(asAssetRowHtml).join("");
+    }else{
+      var list=ASSETS.filter(inCat);
+      var label=AS_CATS.filter(function(c){return c[0]===cat;})[0][1];
+      if(list.length){
+        html+='<p class="as-group">'+label+'</p>'+list.map(asAssetRowHtml).join("");
+      }else if(assetSearchState.instruments){
+        var entries=assetSearchState.instruments.filter(function(e){
+          return asCatOfEntry(e)===cat&&(e.quote==="USDT"||e.quote==="USD");
+        }).slice(0,30);
+        assetSearchState.results=entries;
+        html+=entries.length
+          ?'<p class="as-group">'+label+'</p>'+entries.map(asEntryRowHtml).join("")
+          :'<div class="as-empty">در منابع فعلی (Gate، Bitget و OKX) نمادی در دستهٔ «'+label+'» پیدا نشد.</div>';
+      }else{
+        html+='<div class="as-empty">'+(assetSearchState.loading
+          ?"در حال گرفتن لیست نمادها…"
+          :"در لیست تو دارایی‌ای در دستهٔ «"+label+"» نیست؛ اسم نماد را جستجو کن تا اضافه شود.")+"</div>";
+      }
+    }
+    html+='<p class="as-note">برای افزودن ارز یا جفت‌ارز تازه، اسم کوتاهش را بالا بنویس؛ مثل BTC، PEPE یا AUDUSD. با زدن روی هر ردیف انتخاب یا به لیستت اضافه می‌شود و قیمت زنده‌اش در ماشین‌حساب، چارت و دمو دیده می‌شود.</p>';
     body.innerHTML=html;
     return;
   }
@@ -7214,39 +7357,29 @@ function renderAssetSearch(){
     return;
   }
   var results=searchInstruments(assetSearchState.instruments,q);
+  if(cat!=="all")results=results.filter(function(e){return asCatOfEntry(e)===cat;});
   assetSearchState.results=results;
   if(!results.length){
-    body.innerHTML='<div class="as-empty">نمادی با «'+esc(q)+'» پیدا نشد. اسم کوتاه ارز را بنویس؛ مثلاً PEPE یا SHIB یا AUDUSD.</div>';
+    body.innerHTML='<div class="as-empty">نمادی با «'+esc(q)+'» پیدا نشد'+
+      (cat!=="all"?" در این دسته":"")+'. اسم کوتاه ارز را بنویس؛ مثلاً PEPE یا SHIB یا AUDUSD.</div>';
     return;
   }
-  html='<p class="as-group">نتیجهٔ جستجو<span class="ag-line"></span></p>';
-  html+=results.map(function(e,i){
-    var existing=ASSETS.filter(function(a){return a.symbol===e.symbol;})[0];
-    var quote=existing?state.quotes[existing.symbol]:entryPrice(e);
-    var dec=existing?existing.decimals:Math.max(decimalsOfTick(e.tick||0.01),2);
-    var sources=e.sources.map(function(s){return '<span class="as-src">'+s+"</span>";}).join("");
-    return asRowHtml({
-      icon:existing?iconSVG(existing.symbol,38):
-        '<span class="badge" aria-hidden="true" style="width:38px;height:38px;background:'+colorForBase(e.base)+'"><svg width="30" height="30" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#fff" stroke-width="1.6"/><text x="12" y="15" text-anchor="middle" font-size="7" font-weight="800" fill="#fff">'+esc(e.base.slice(0,3))+"</text></svg></span>",
-      name:existing?existing.nameFa:(CRYPTO_NAME_FA[e.base]||e.base),
-      symbol:e.base+"/"+e.quote,sources:sources,
-      priceText:fmtPrice(quote&&quote.price,dec),
-      changePercent:quote?quote.changePercent:null,
-      on:existing&&existing.symbol===state.symbol,
-      action:existing
-        ?'<button type="button" class="as-add" data-as-pick="'+existing.symbol+'" aria-label="انتخاب '+esc(existing.nameFa)+'">در لیست است · انتخاب</button>'
-        :'<button type="button" class="as-add" data-as-add="'+i+'" aria-label="افزودن '+e.symbol+' به لیست من">+ افزودن</button>'});
-  }).join("");
-  html+='<p class="as-status">قیمت‌ها زنده از Bitget/Gate هستند. مشخصات قرارداد نماد تازه (هر ۱ لات = ۱ سکه برای کریپتو، پیپ = تیک قیمت) تقریبی است؛ قبل از معاملهٔ واقعی در Gate از بخش Info بررسی کن و در «تنظیمات قرارداد» ماشین‌حساب قابل تغییر است.</p>';
+  html='<p class="as-group">نتیجهٔ جستجو</p>';
+  html+=results.map(asEntryRowHtml).join("");
+  html+='<p class="as-note">قیمت‌ها زنده از Bitget/Gate هستند. مشخصات قرارداد نماد تازه (هر ۱ لات = ۱ سکه برای کریپتو، پیپ = تیک قیمت) تقریبی است؛ قبل از معاملهٔ واقعی در Gate از بخش Info بررسی کن و در «تنظیمات قرارداد» ماشین‌حساب قابل تغییر است.</p>';
   body.innerHTML=html;
 }
 function openAssetSearch(){
   assetSearchState.open=true;assetSearchState.notice="";
+  assetSearchState.cat="all";assetSearchState.query="";
+  var inp0=$("as-input");if(inp0)inp0.value="";
   var box=$("assetsearch");if(box)box.hidden=false;
   if(typeof closeChartMenus==="function")closeChartMenus();
   renderAssetSearch();
+  var body=$("as-body");if(body)body.scrollTop=0;
   loadInstruments();loadSearchPrices();
-  var input=$("as-input");
+  var input=$("as-input"),clearBtn=$("as-clear");
+  if(clearBtn&&input)clearBtn.hidden=!input.value;
   if(input)setTimeout(function(){input.focus();},60);
 }
 function closeAssetSearch(){
@@ -7254,6 +7387,7 @@ function closeAssetSearch(){
   var box=$("assetsearch");if(box)box.hidden=true;
 }
 function bindAssetSearch(){
+  assetSearchState.ready=true;
   var pick=$("assetpick");
   if(pick)pick.addEventListener("click",openAssetSearch);
   var openCalc=$("assetsearch-open");
@@ -7262,21 +7396,34 @@ function bindAssetSearch(){
   if(close)close.addEventListener("click",closeAssetSearch);
   var box=$("assetsearch");
   if(box)box.addEventListener("click",function(e){if(e.target===box)closeAssetSearch();});
-  var input=$("as-input"),timer=null;
+  var tabs=$("as-tabs");
+  if(tabs)tabs.addEventListener("click",function(e){
+    var b=e.target.closest("[data-as-cat]");if(!b)return;
+    assetSearchState.cat=b.getAttribute("data-as-cat");
+    renderAssetSearch();
+  });
+  var input=$("as-input"),timer=null,clearBtn=$("as-clear");
+  function syncClear(){if(clearBtn)clearBtn.hidden=!input.value;}
   if(input)input.addEventListener("input",function(){
+    syncClear();
     clearTimeout(timer);
     timer=setTimeout(function(){
       assetSearchState.query=input.value;assetSearchState.notice="";
       renderAssetSearch();loadSearchPrices();
     },120);
   });
+  if(clearBtn)clearBtn.addEventListener("click",function(){
+    input.value="";syncClear();
+    assetSearchState.query="";assetSearchState.notice="";
+    renderAssetSearch();input.focus();
+  });
   var body=$("as-body");
   if(body)body.addEventListener("click",function(e){
+    var del=e.target.closest("[data-as-del]");
+    if(del){armOrRemoveAsset(del.getAttribute("data-as-del"));return;}
     var add=e.target.closest("[data-as-add]");
     if(add){var entry=assetSearchState.results[Number(add.getAttribute("data-as-add"))];
       if(entry)addEntryAsset(entry);return;}
-    var del=e.target.closest("[data-as-del]");
-    if(del){armOrRemoveAsset(del.getAttribute("data-as-del"));return;}
     var pickBtn=e.target.closest("[data-as-pick]");
     if(pickBtn){closeAssetSearch();selectAssetEverywhere(pickBtn.getAttribute("data-as-pick"));}
   });

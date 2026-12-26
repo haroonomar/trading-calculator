@@ -502,7 +502,7 @@ footer a{color:var(--accent);font-weight:800}
 .demo-hist:first-of-type{border-top:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-.toolbar.collapsed button:not(.tb-toggle){display:none}
+.toolbar.collapsed button:not(.tb-toggle):not(.tb-flyrow):not(.tb-star){display:none}
 .toolbar button.tb-toggle{color:var(--accent);border-color:rgba(214,177,94,.55)}
 .installbar{display:flex;align-items:center;gap:.6rem;border:1px solid rgba(214,177,94,.65);background:rgba(214,177,94,.08);border-radius:var(--radius);padding:.6rem .75rem;margin-bottom:.75rem}
 .installbar[hidden]{display:none}
@@ -512,6 +512,9 @@ footer a{color:var(--accent);font-weight:800}
 .installbar #installhelp:empty{display:none}
 #installbtn{flex-shrink:0;background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:.55rem 1rem;font-weight:900;min-height:2.75rem}
 #installclose{flex-shrink:0;border:1px solid var(--border);background:transparent;border-radius:999px;width:2.4rem;height:2.4rem;min-height:2.4rem;color:var(--dim);font-weight:900;padding:0}
+.installmanual{margin-top:.8rem}
+.installmanual[hidden]{display:none}
+#installmanualhelp:empty{display:none}
 @media(orientation:landscape) and (max-height:600px){
   main{padding-left:max(.5rem,env(safe-area-inset-left,0px));padding-right:max(.5rem,env(safe-area-inset-right,0px))}
   .chart-head{flex-direction:row;align-items:stretch;gap:.45rem;padding:.35rem .45rem}
@@ -631,18 +634,40 @@ footer a{color:var(--accent);font-weight:800}
 .toolbar .tb-scroll::-webkit-scrollbar{display:none}
 .tb-group{position:relative;display:flex;flex-shrink:0}
 .toolbar button.tb-main{width:3.55rem;height:3.35rem;min-height:3.35rem;border-radius:11px;flex-direction:column;gap:1px;padding:.25rem .1rem}
-.toolbar button.tb-main .tb-name{font-size:.62rem;font-weight:900;line-height:1.25;white-space:nowrap}
+.toolbar button.tb-main .tb-name{font-size:.62rem;font-weight:900;line-height:1.25;white-space:nowrap;word-break:normal;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .toolbar button.tb-caret{position:absolute;right:-.32rem;top:50%;transform:translateY(-50%);width:1.05rem;height:1.7rem;min-height:1.7rem;border-radius:6px;padding:0;font-size:.7rem;color:var(--dim);z-index:3}
 .toolbar button.tb-caret:active{transform:translateY(-50%) scale(.95)}
-.tb-flyout{position:absolute;left:calc(100% + .55rem);top:0;z-index:30;width:min(15.5rem,calc(100vw - 5.5rem));background:rgba(18,22,31,.98);border:1px solid var(--border);border-radius:14px;box-shadow:0 16px 42px rgba(0,0,0,.6);padding:.45rem}
+/* Flyout rows are full-width menu rows (icon + Persian name + shortcut +
+   star), never the 44px square toolbar buttons: every rule below is scoped
+   under .tb-flyout so it outranks the generic .toolbar button sizing that
+   used to squeeze the Persian names into a vertical letter column. */
+.tb-flyout{position:absolute;left:calc(100% + .55rem);top:0;z-index:60;direction:rtl;width:min(17.5rem,calc(100vw - 5rem));max-height:min(72dvh,27rem);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;background:rgba(18,22,31,.98);border:1px solid var(--border);border-radius:14px;box-shadow:0 16px 42px rgba(0,0,0,.6);padding:.5rem;word-break:normal;overflow-wrap:normal}
 .tb-flyout[hidden]{display:none}
-.tb-flyout h4{margin:.15rem .35rem .4rem;font-size:.8rem;font-weight:900;color:var(--dim)}
-.tb-flyrow{display:flex;align-items:center;gap:.45rem;width:100%;text-align:right;background:transparent;border:0;border-radius:10px;padding:.5rem .45rem;min-height:2.9rem;color:var(--text);font-weight:800;font-size:.9rem}
-.tb-flyrow:hover,.tb-flyrow.on{background:var(--surface2);color:var(--accent)}
-.tb-flyrow .tb-flyname{flex:1;min-width:0}
-.tb-flyrow .tb-key{font-size:.68rem;color:var(--dim);direction:ltr;font-weight:800}
-.tb-star{flex-shrink:0;width:2.3rem;height:2.3rem;min-height:2.3rem;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--dim);font-size:1rem;padding:0}
-.tb-star.on{color:var(--accent);border-color:var(--accent);background:rgba(214,177,94,.14)}
+/* while a flyout is open the whole toolbar stacking context rises above
+   the zoom/log buttons and chart head, so nothing paints over the panel */
+.chart-stage .toolbar.fly-open{z-index:70}
+.tb-flyout h4{margin:.1rem .45rem .45rem;font-size:.78rem;font-weight:900;color:var(--dim);text-align:right;white-space:nowrap;word-break:normal}
+.tb-flyitem{display:flex;align-items:center;gap:.35rem;width:100%;min-width:0}
+.toolbar .tb-flyout button.tb-flyrow{flex:1 1 auto;min-width:0;width:auto;height:auto;min-height:2.9rem;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:.55rem;padding:.45rem .55rem;background:transparent;border:0;border-radius:10px;color:var(--text);font-weight:800;font-size:.92rem;text-align:right;white-space:nowrap;word-break:normal;overflow-wrap:normal}
+.toolbar .tb-flyout button.tb-flyrow:hover,.toolbar .tb-flyout button.tb-flyrow.on{background:var(--surface2);color:var(--accent)}
+.tb-flyrow svg{flex-shrink:0;width:20px;height:20px}
+.tb-flyrow .tb-flyname{flex:1 1 auto;min-width:0;text-align:right;white-space:nowrap;word-break:normal;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
+.tb-flyrow .tb-key{flex-shrink:0;white-space:nowrap;direction:ltr;unicode-bidi:isolate;font-size:.68rem;font-weight:800;color:var(--dim);background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:.08rem .35rem;line-height:1.5}
+.toolbar .tb-flyout button.tb-star{flex:0 0 auto;width:2.4rem;height:2.4rem;min-height:2.4rem;display:flex;align-items:center;justify-content:center;padding:0;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--dim);font-size:1rem}
+.toolbar .tb-flyout button.tb-star.on{color:var(--accent);border-color:var(--accent);background:rgba(214,177,94,.14)}
+/* Same anti-clipping guard for every other dropdown/panel on the chart:
+   Persian words wrap as words, never letter by letter, and pill buttons
+   keep their label on one line. */
+.chart-menu,.draw-panel,.chart-info{word-break:normal;overflow-wrap:break-word}
+.cm-row .cm-name{flex-wrap:wrap;min-width:0;word-break:normal}
+.cm-row .cm-name .sen{white-space:nowrap;unicode-bidi:isolate}
+.cm-toggle,.cm-close,.cm-master,.cm-seg button,.cm-actions button,.editbar button.small-b,.poslabelset button,.smcbar button{white-space:nowrap;word-break:normal}
+.cm-learn>button{white-space:normal;word-break:normal;overflow-wrap:break-word}
+.acc-head{word-break:normal;overflow-wrap:break-word}
+@media(max-width:380px){
+  .chart-menus-bar button svg{display:none}
+  .chart-menus-bar button#menu-settings-btn svg{display:block}
+}
 .tb-favs{display:flex;flex-direction:column;gap:.32rem;padding-bottom:.32rem;border-bottom:1px dashed var(--border);margin-bottom:.05rem}
 .chart-top .charttype{width:4.35rem;flex-shrink:0;height:3.1rem;min-height:3.1rem;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:.3rem .35rem;font-weight:900;font-size:.88rem;text-align:center}
 .logbtn{position:absolute;right:.4rem;bottom:calc(24px + 3.4rem);z-index:6;border:1px solid var(--border);background:rgba(18,22,31,.92);color:var(--dim);border-radius:9px;padding:.3rem .55rem;font-weight:900;font-size:.72rem;min-height:2.2rem}
@@ -1186,6 +1211,10 @@ table.mini th,table.mini td{padding:.55rem .2rem}
 <footer>
   <p style="margin:0;font-size:.92rem">ساخته‌شده توسط <b class="gold">هارون عمر</b> · <a href="https://haroonomar.github.io/" target="_blank" rel="noreferrer" dir="ltr">haroonomar.github.io</a></p>
   <p class="small dim" style="margin:.35rem 0 0">قیمت‌ها و خبرها از منابع عمومی گرفته می‌شوند؛ تحلیل‌ها برآوردی‌اند و سیگنال قطعی خرید/فروش نیستند.</p>
+  <div class="installmanual" id="installmanualwrap" hidden>
+    <button type="button" class="pillbtn" id="installmanualbtn" aria-label="نصب برنامه ماشین‌حساب ترید روی صفحهٔ اصلی گوشی">نصب برنامه روی گوشی</button>
+    <p class="small dim" id="installmanualhelp" style="margin:.5rem 0 0"></p>
+  </div>
 </footer>
 </main>
 <div class="assetsearch" id="assetsearch" hidden role="dialog" aria-modal="true" aria-label="انتخاب دارایی یا جستجو و افزودن ارز و جفت‌ارز جدید">
@@ -3341,6 +3370,10 @@ var TOOL_NAMES={pan:"دست",trend:"خط روند",ray:"پرتو",hline:"خط ا
   fib:"فیبوناچی",channel:"کانال",measure:"اندازه‌گیری",long:"لانگ",short:"شورت",
   text:"متن",magnet:"آهن‌ربا",undo:"برگردان",list:"رسم‌ها",clear:"پاک‌کن",
   lockall:"قفل همه",hideall:"پنهان همه"};
+var TOOL_FLY_NAMES={trend:"خط روند",ray:"پرتو",hline:"خط افقی",channel:"کانال موازی",
+  rect:"ناحیه (مستطیل)",fib:"فیبوناچی اصلاحی",measure:"اندازه‌گیری",
+  long:"پوزیشن لانگ",short:"پوزیشن شورت",magnet:"آهن‌ربا",undo:"برگردان",
+  list:"رسم‌های من",lockall:"قفل همهٔ رسم‌ها",hideall:"پنهان همهٔ رسم‌ها",clear:"پاک کردن رسم‌ها"};
 var TOOL_KEYS={pan:"V",trend:"Alt+T",ray:"Alt+R",hline:"Alt+H",rect:"Alt+B",
   fib:"Alt+F",channel:"Alt+C",measure:"Alt+M",long:"Alt+L",short:"Alt+S",
   text:"Alt+X",magnet:"Alt+G",undo:"Ctrl+Z"};
@@ -3373,6 +3406,7 @@ function toolBtnHtml(id,extraClass){
 function renderToolbar(){
   var tb=$("toolbar");
   tb.classList.toggle("collapsed",toolbarCollapsed);
+  tb.classList.toggle("fly-open",!!openFlyoutGroup);
   var favs=(chart.settings.favTools||[]).filter(function(id){
     return TOOLS.some(function(t){return t[0]===id;});});
   var html='<button type="button" class="tb-toggle" data-tool="__toggle" aria-label="'+
@@ -3395,10 +3429,10 @@ function renderToolbar(){
       fly='<div class="tb-flyout" role="menu" aria-label="'+g.label+'"><h4>'+g.label+'</h4>'+
         g.tools.map(function(id){
           var t=toolById(id),fav=favs.indexOf(id)>=0;
-          return '<div style="display:flex;align-items:center;gap:.3rem">'+
+          return '<div class="tb-flyitem">'+
             '<button type="button" class="tb-flyrow'+(toolIsOn(id)?" on":"")+'" data-tool="'+id+
             '" aria-label="'+t[1]+'">'+toolIcon(t[2])+
-            '<span class="tb-flyname">'+(TOOL_NAMES[id]||id)+'</span>'+
+            '<span class="tb-flyname">'+(TOOL_FLY_NAMES[id]||TOOL_NAMES[id]||id)+'</span>'+
             (TOOL_KEYS[id]?'<span class="tb-key">'+TOOL_KEYS[id]+'</span>':"")+'</button>'+
             '<button type="button" class="tb-star'+(fav?" on":"")+'" data-fav="'+id+
             '" aria-pressed="'+fav+'" aria-label="'+(fav?"حذف از مورد علاقه‌ها":"افزودن به مورد علاقه‌ها")+': '+(TOOL_NAMES[id]||id)+
@@ -3413,8 +3447,22 @@ function renderToolbar(){
   if(fly){
     var grp=fly.parentElement.getBoundingClientRect();
     fly.style.position="fixed";
-    fly.style.left=Math.min(grp.right+14,window.innerWidth-fly.offsetWidth-8)+"px";
+    fly.style.left=Math.max(8,Math.min(grp.right+12,window.innerWidth-fly.offsetWidth-8))+"px";
     fly.style.top=Math.max(8,Math.min(grp.top,window.innerHeight-fly.offsetHeight-8))+"px";
+  }
+  if(!renderToolbar._flyDocBound){
+    renderToolbar._flyDocBound=true;
+    document.addEventListener("click",function(e){
+      if(!openFlyoutGroup)return;
+      if(e.target.closest&&e.target.closest(".tb-flyout,[data-flyout]"))return;
+      openFlyoutGroup=null;renderToolbar();
+    });
+    document.addEventListener("keydown",function(e){
+      if(e.key==="Escape"&&openFlyoutGroup){openFlyoutGroup=null;renderToolbar();}
+    });
+    window.addEventListener("resize",function(){
+      if(openFlyoutGroup)renderToolbar();
+    });
   }
   tb.querySelectorAll("[data-tool]").forEach(function(b){
     b.addEventListener("click",function(){
@@ -7574,40 +7622,97 @@ function installHelpText(){
     return "در سافاری دکمهٔ اشتراک‌گذاری (مربع با فلش) را بزن، بعد «افزودن به صفحهٔ اصلی» (Add to Home Screen) را انتخاب کن؛ برنامه با لوگو و نام «ماشین‌حساب ترید» روی صفحهٔ اصلی گوشی می‌آید.";
   return "در کروم دکمهٔ سه‌نقطهٔ بالای مرورگر را بزن و «نصب برنامه» یا «افزودن به صفحهٔ اصلی» را انتخاب کن؛ برنامه با لوگو و نام «ماشین‌حساب ترید» روی صفحهٔ اصلی گوشی می‌آید.";
 }
+/* The banner is offered at most once: the moment it appears, that is
+   remembered with a timestamp, so refreshing, switching tabs or
+   reopening the site never shows it again. Closing it (✕) or refusing
+   the browser's own install prompt also silences it. Only after 30
+   quiet days may it appear once more; once installed (or opened as
+   the installed app) it never appears again. The manual «نصب برنامه»
+   button in the footer stays for anyone who wants it later. */
+var INSTALL_STATE_KEY="gh-trade-install-state-v2";
+var INSTALL_COOLDOWN_MS=30*24*60*60*1000;
+function readInstallState(){
+  var s=null;
+  try{s=load(INSTALL_STATE_KEY,null);}catch(e){}
+  if(s&&typeof s==="object"&&s.status)return s;
+  try{
+    if(load("gh-trade-install-dismissed-v1",false)===true){
+      s={status:"dismissed",at:Date.now()};
+      store(INSTALL_STATE_KEY,s);
+      return s;
+    }
+  }catch(e){}
+  return null;
+}
+function writeInstallState(status){
+  var s={status:status,at:Date.now()};
+  store(INSTALL_STATE_KEY,s);
+  return s;
+}
+function installBannerAllowed(state){
+  if(isStandaloneApp())return false;
+  if(!state)return true;
+  if(state.status==="installed")return false;
+  return !(state.at&&(Date.now()-state.at)<INSTALL_COOLDOWN_MS);
+}
 function bindInstall(){
   var bar=$("installbar"),btn=$("installbtn"),help=$("installhelp"),close=$("installclose");
+  var manualWrap=$("installmanualwrap"),manualBtn=$("installmanualbtn"),manualHelp=$("installmanualhelp");
   if(!bar||!btn)return;
-  if(!isTopLevel()||isStandaloneApp()){bar.hidden=true;return;}
-  var dismissed=false;
-  try{dismissed=load("gh-trade-install-dismissed-v1",false)===true;}catch(e){}
-  function show(){if(!dismissed&&!isStandaloneApp())bar.hidden=false;}
-  window.addEventListener("beforeinstallprompt",function(e){
-    e.preventDefault();installPromptEvent=e;show();
-  });
-  window.addEventListener("appinstalled",function(){
-    installPromptEvent=null;bar.hidden=true;
-    if(help)help.textContent="";
-  });
-  /* iPhone never fires beforeinstallprompt; show the button with
-     instructions there, and on Android Chrome as a fallback too. */
-  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent||""))show();
-  btn.addEventListener("click",function(){
-    if(installPromptEvent){
-      var showInstall=installPromptEvent.prompt.bind(installPromptEvent);showInstall();
-      installPromptEvent.userChoice.then(function(choice){
-        if(choice&&choice.outcome==="accepted")bar.hidden=true;
-        installPromptEvent=null;
-      }).catch(function(){installPromptEvent=null;});
-    }else if(help){
-      help.textContent=installHelpText();
-    }
-  });
-  if(close)close.addEventListener("click",function(){
-    bar.hidden=true;store("gh-trade-install-dismissed-v1",true);
-  });
+  if(!isTopLevel()){bar.hidden=true;return;}
   if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
     navigator.serviceWorker.register("sw.js").catch(function(){});
   }
+  var state=readInstallState();
+  function syncManual(){
+    if(manualWrap)manualWrap.hidden=isStandaloneApp()||!!(state&&state.status==="installed");
+  }
+  if(isStandaloneApp()){
+    if(!state||state.status!=="installed")state=writeInstallState("installed");
+    bar.hidden=true;syncManual();return;
+  }
+  function showBannerOnce(){
+    if(!installBannerAllowed(state))return;
+    bar.hidden=false;
+    state=writeInstallState("shown");
+  }
+  function promptInstall(helpEl){
+    if(installPromptEvent){
+      var ev=installPromptEvent;installPromptEvent=null;
+      var showInstall=ev.prompt.bind(ev);showInstall();
+      ev.userChoice.then(function(choice){
+        if(choice&&choice.outcome==="accepted"){
+          state=writeInstallState("installed");syncManual();
+        }else{
+          state=writeInstallState("dismissed");
+        }
+        bar.hidden=true;
+      }).catch(function(){});
+    }else if(helpEl){
+      helpEl.textContent=installHelpText();
+    }
+  }
+  /* Always capture the event, even when the banner stays hidden, so
+     the manual footer button can still trigger the real install. */
+  window.addEventListener("beforeinstallprompt",function(e){
+    e.preventDefault();installPromptEvent=e;showBannerOnce();
+  });
+  window.addEventListener("appinstalled",function(){
+    installPromptEvent=null;
+    state=writeInstallState("installed");
+    bar.hidden=true;syncManual();
+    if(help)help.textContent="";
+    if(manualHelp)manualHelp.textContent="";
+  });
+  /* iPhone never fires beforeinstallprompt; show the banner with
+     instructions there, and on Android Chrome as a fallback too. */
+  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent||""))showBannerOnce();
+  btn.addEventListener("click",function(){promptInstall(help);});
+  if(manualBtn)manualBtn.addEventListener("click",function(){promptInstall(manualHelp);});
+  if(close)close.addEventListener("click",function(){
+    bar.hidden=true;state=writeInstallState("dismissed");
+  });
+  syncManual();
 }
 
 /* ================= init ================= */

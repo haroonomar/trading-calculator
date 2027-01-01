@@ -867,6 +867,42 @@ table.mini th,table.mini td{padding:.55rem .2rem}
   .chartwrap.has-plan .ap-price{display:none}
   .chartwrap.has-plan .ap-name{font-size:.92rem}
 }
+
+/* ===== fullscreen / rotate robustness (Android Chrome) =====
+   Explicit size + one-sided anchoring: inset:0 with auto width/height
+   and .fs+.rotated together could over-constrain the fixed box (in RTL
+   the left offset is dropped), pushing the chart off-screen. The two
+   classes are now mutually exclusive in JS and each pins its own size. */
+.chartwrap.fs{position:fixed;top:0;left:0;right:auto;bottom:auto;width:100%;height:100vh;height:100dvh;z-index:100;border-radius:0;border:0;background:#0d1119}
+.chartwrap.rotated{position:fixed;top:50%;left:50%;right:auto;bottom:auto;width:100vh;width:100dvh;height:100vw;height:100dvw;transform:translate(-50%,-50%) rotate(90deg);z-index:100;border-radius:0;border:0;background:#0d1119}
+.chartwrap.fs .chart-stage,.chartwrap.rotated .chart-stage{flex:1 1 auto;min-height:0}
+.chartwrap.fs canvas,.chartwrap.rotated canvas{height:100%}
+#tvwrap.fs{top:0;left:0;right:auto;bottom:auto;width:100%;height:100vh;height:100dvh;z-index:100}
+/* CSS-rotated chart: the viewport is still portrait, so force the
+   landscape head layout (one row, 8 menu buttons) or the stacked
+   portrait head eats most of the sideways height */
+.chartwrap.rotated .chart-head{flex-direction:row;align-items:stretch;gap:.45rem}
+.chartwrap.rotated .chart-top{flex:1 1 23rem;min-width:0}
+.chartwrap.rotated .chart-menus{flex:1.25 1 0;min-width:0;display:flex;align-items:stretch}
+.chartwrap.rotated .chart-menus-bar{flex:1;grid-template-columns:repeat(8,minmax(0,1fr))}
+.chartwrap.rotated .chart-menus-bar button{height:auto;min-height:2.65rem;font-size:.72rem;gap:.15rem;padding:.25rem .05rem}
+.chartwrap.rotated .chart-menus-bar button svg{width:13px;height:13px}
+.chartwrap.rotated .chart-menu{width:min(390px,calc(100dvh - 1rem));max-height:min(300px,calc(100dvw - 5.5rem))}
+/* always-visible exit chip inside the chart stage while fullscreen or
+   rotated, so the user can never get stuck without a way out */
+.chart-exit-fs{position:absolute;top:.5rem;right:.5rem;z-index:30;border:1px solid var(--accent);background:rgba(18,22,31,.95);color:var(--accent);border-radius:999px;padding:.4rem .9rem;font-weight:900;font-size:.85rem;min-height:2.6rem;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+.chart-exit-fs[hidden]{display:none}
+/* dialogs that live on <body> turn with the CSS-rotated chart */
+body.chart-rotated-css .draw-panel{transform:translate(-50%,-50%) rotate(90deg);width:min(560px,calc(100dvh - 1rem));max-height:min(92dvw,780px)}
+body.chart-rotated-css .assetsearch{inset:auto;top:50%;left:50%;width:100dvh;height:100dvw;transform:translate(-50%,-50%) rotate(90deg)}
+body.chart-rotated-css .as-panel{width:min(640px,100%);height:100%}
+/* landscape/rotated head: 8 menu buttons share half the width, so drop
+   the chevrons and shrink labels instead of clipping the words */
+.chartwrap.rotated .chart-menus-bar .chev,.chartwrap.rotated .chart-menus-bar button svg{display:none}
+@media(orientation:landscape) and (max-height:600px){
+  .chart-menus-bar .chev,.chart-menus-bar button svg{display:none}
+  .chart-menus-bar button{font-size:.7rem}
+}
 </style>
 
 </head>
@@ -1076,6 +1112,7 @@ table.mini th,table.mini td{padding:.55rem .2rem}
         <button type="button" id="zoom-in" aria-label="بزرگ‌نمایی چارت" title="بزرگ‌نمایی">+</button>
         <button type="button" id="zoom-reset" aria-label="بازنشانی نمای چارت" title="بازنشانی نما"></button>
       </div>
+      <button type="button" class="chart-exit-fs" id="chart-exit-fs" hidden aria-label="خروج از تمام‌صفحه و بازگشت به حالت عادی">✕ خروج</button>
       <button type="button" class="logbtn" id="logbtn" aria-pressed="false" aria-label="مقیاس لگاریتمی محور قیمت" title="مقیاس لگاریتمی">Log لگاریتمی</button>
       </div>
     </div>
@@ -1574,6 +1611,7 @@ function renderNav(){
 }
 function setTab(tab){
   if(tab!=="chart"&&typeof setTvFs==="function")setTvFs(false);
+  if(tab!=="chart"&&typeof exitChartOverlay==="function")exitChartOverlay(false);
   state.tab=tab;renderNav();
   TABS.forEach(function(t){$("page-"+t.id).classList.toggle("on",t.id===tab);});
   window.scrollTo({top:0});
@@ -4456,13 +4494,15 @@ function computeLevels(){
 /* ---- drawing render ---- */
 function resizeChart(){
   var cv=$("chartcv");if(!cv)return;
-  var wrap=$("chartwrap"),rect=wrap.getBoundingClientRect();
+  var wrap=$("chartwrap");if(!wrap)return;
   var head=wrap.querySelector(".chart-head");
+  var stage=wrap.querySelector(".chart-stage");
   var headH=head?head.offsetHeight:0;
-  /* CSS-rotated landscape: layout viewport is the swapped screen size */
-  var rot=wrap.classList.contains("rotated");
-  var vw=rot?window.innerHeight:window.innerWidth;
-  var vh=rot?window.innerWidth:window.innerHeight;
+  var fs=wrap.classList.contains("fs"),rot=wrap.classList.contains("rotated");
+  /* CSS-rotated landscape: logical size is the swapped screen size,
+     whichever way the phone itself is currently held */
+  var vw=rot?Math.max(window.innerWidth,window.innerHeight):window.innerWidth;
+  var vh=rot?Math.min(window.innerWidth,window.innerHeight):window.innerHeight;
   /* big chart area: most of the phone screen in portrait, and in
      landscape the chart fills the whole screen height under its bar */
   var base;
@@ -4472,13 +4512,39 @@ function resizeChart(){
     base=Math.round(Math.min(Math.max(vh*0.74,500),860));
   else
     base=Math.round(Math.min(Math.max(vh*0.72,560),900));
-  var h=(wrap.classList.contains("fs")||rot)?Math.max(240,vh-headH):base;
+  var h;
+  if(fs||rot){
+    /* measure the space the flex stage was actually given instead of
+       guessing from innerHeight: browser chrome, safe areas and the
+       rotation animation all make innerHeight lie mid-transition */
+    var avail=(stage&&stage.clientHeight>80)?stage.clientHeight:(wrap.clientHeight-headH);
+    h=Math.max(200,Math.round(avail>80?avail:(vh-headH)));
+  }else h=base;
+  var layoutW=wrap.clientWidth||Math.round(wrap.getBoundingClientRect().width);
+  if(!layoutW||layoutW<50){
+    /* not laid out yet (mid rotation/fullscreen transition): keep the
+       last good plot and retry instead of sizing the canvas to zero */
+    setTimeout(resizeChart,120);return;
+  }
   var dpr=window.devicePixelRatio||1;
-  var layoutW=wrap.clientWidth||rect.width;
-  cv.width=Math.max(1,Math.round(layoutW*dpr));cv.height=Math.round(h*dpr);
-  cv.style.height=h+"px";
+  var bw=Math.max(1,Math.round(layoutW*dpr)),bh=Math.max(1,Math.round(h*dpr));
+  /* only touch the backing store when the size really changed:
+     assigning cv.width/height clears the canvas, and the
+     ResizeObserver below would loop on its own redraws */
+  if(cv.width!==bw)cv.width=bw;
+  if(cv.height!==bh)cv.height=bh;
+  if(cv.style.height!==h+"px")cv.style.height=h+"px";
   plot.w=layoutW;plot.h=h;
   drawChart();
+}
+/* redraw at every stage of a fullscreen/rotation transition: the
+   viewport settles in steps on Android (chrome hides, then the
+   rotation animation ends), so one delayed resize is not enough */
+function scheduleChartResize(){
+  if(window.requestAnimationFrame)requestAnimationFrame(function(){resizeChart();});
+  [60,180,400,800].forEach(function(ms){
+    setTimeout(function(){if(chart.mode==="own")resizeChart();},ms);
+  });
 }
 /* ---- compact annotation labels ----
    Every SMC/level/session/kill-zone/indicator label is QUEUED while
@@ -7150,11 +7216,25 @@ function syncChartTypeUi(){
     lb.setAttribute("aria-pressed",String(!!chart.settings.logScale));
   }
 }
-/* ---- rotate chart to landscape fullscreen ----
-   Native path: element fullscreen + screen.orientation.lock("landscape")
-   (Android Chrome / installed PWA). Fallback: CSS-rotated chart filling
-   the sideways screen (iOS Safari, in-app webviews). Tap again = portrait. */
-var chartRotated=false,rotateNative=false;
+/* ---- fullscreen + rotate-to-landscape ----
+   In-page overlay only, never the Fullscreen API: element fullscreen
+   froze / blacked out on Android Chrome here (same reason the
+   TradingView fullscreen is an overlay), and awaiting
+   requestFullscreen()+orientation.lock() left the chart invisible
+   whenever either step failed or hung. The overlay is applied
+   synchronously on tap so the chart can never disappear:
+   - fullscreen button: .fs overlay filling the viewport;
+   - rotate button: landscape intent. If the viewport is already
+     landscape the same .fs overlay is used; in portrait the chart is
+     CSS-rotated sideways (.rotated). In the installed PWA
+     orientation.lock("landscape") also works without element
+     fullscreen and turns the phone for real; when the viewport swaps,
+     syncRotateClass() trades .rotated for .fs. In a browser tab the
+     lock simply rejects and the CSS rotation stays.
+   .fs and .rotated are mutually exclusive (together they
+   over-constrain the fixed box and RTL anchoring drops it
+   off-screen). Android back exits via a pushed history entry. */
+var chartRotated=false,chartFs=false,chartFsPushed=false,rotateLock=false;
 function setRotateUi(on){
   var b=$("rotatebtn");if(!b)return;
   b.classList.toggle("on",on);
@@ -7164,47 +7244,75 @@ function setRotateUi(on){
 }
 function syncFsBtn(on){
   var b=$("fsbtn");if(!b)return;
+  b.classList.toggle("on",on);
   b.setAttribute("aria-label",on?"خروج از تمام‌صفحه":"تمام‌صفحه چارت");
   b.setAttribute("aria-pressed",String(on));
   b.title=on?"خروج از تمام‌صفحه":"تمام‌صفحه";
 }
-async function enterRotate(){
-  var wrap=$("chartwrap");
-  chartRotated=true;setRotateUi(true);
-  document.body.style.overflow="hidden";
-  try{
-    if(!wrap.requestFullscreen||!screen.orientation||!screen.orientation.lock)
-      throw new Error("orientation lock unsupported");
-    await wrap.requestFullscreen();
-    await screen.orientation.lock("landscape");
-    rotateNative=true;
-    wrap.classList.add("fs");syncFsBtn(true);
-  }catch(err){
-    rotateNative=false;
-    if(document.fullscreenElement&&document.exitFullscreen){
-      try{await document.exitFullscreen();}catch(e2){}
-    }
-    if(chartRotated)wrap.classList.add("rotated");
+function chartOverlayOn(){return chartFs||chartRotated;}
+function applyChartOverlay(){
+  var wrap=$("chartwrap");if(!wrap)return;
+  wrap.classList.remove("fs","rotated");
+  if(chartRotated){
+    if(window.innerWidth>window.innerHeight)wrap.classList.add("fs");
+    else wrap.classList.add("rotated");
+  }else if(chartFs){
+    wrap.classList.add("fs");
   }
-  [60,350].forEach(function(ms){setTimeout(resizeChart,ms);});
+  document.body.classList.toggle("chart-rotated-css",wrap.classList.contains("rotated"));
+  document.body.style.overflow=chartOverlayOn()?"hidden":"";
+  var chip=$("chart-exit-fs");if(chip)chip.hidden=!chartOverlayOn();
+  syncFsBtn(chartOverlayOn());setRotateUi(chartRotated);
+  scheduleChartResize();
 }
-function exitRotate(){
+/* phone physically turned (or orientation lock kicked in) while in
+   rotate mode: swap between CSS-rotated and plain overlay */
+function syncRotateClass(){
   if(!chartRotated)return;
-  chartRotated=false;
-  var wrap=$("chartwrap");
-  wrap.classList.remove("rotated");
-  if(rotateNative){
-    rotateNative=false;
-    try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(err){}
-    if(document.fullscreenElement&&document.exitFullscreen){
-      var pr=document.exitFullscreen();if(pr&&pr.catch)pr.catch(function(){});
-    }
-    wrap.classList.remove("fs");syncFsBtn(false);
-  }
-  document.body.style.overflow="";
-  setRotateUi(false);
-  [60,350].forEach(function(ms){setTimeout(resizeChart,ms);});
+  var wrap=$("chartwrap");if(!wrap)return;
+  var want=window.innerWidth>window.innerHeight?"fs":"rotated";
+  if(!wrap.classList.contains(want))applyChartOverlay();
 }
+function pushChartFsHistory(){
+  if(chartFsPushed)return;
+  try{history.pushState({chartfs:1},"");chartFsPushed=true;}catch(e){chartFsPushed=false;}
+}
+function enterChartFs(){
+  chartFs=true;chartRotated=false;
+  pushChartFsHistory();
+  applyChartOverlay();
+}
+function enterRotate(){
+  chartRotated=true;chartFs=false;
+  pushChartFsHistory();
+  applyChartOverlay();
+  try{
+    if(screen.orientation&&screen.orientation.lock){
+      var pr=screen.orientation.lock("landscape");
+      if(pr&&pr.then)pr.then(function(){
+        rotateLock=true;syncRotateClass();scheduleChartResize();
+      },function(){/* browser tab: CSS rotation already on screen */});
+    }
+  }catch(e){}
+}
+function exitChartOverlay(fromPop){
+  if(!chartOverlayOn())return;
+  chartFs=false;chartRotated=false;
+  if(rotateLock){
+    rotateLock=false;
+    try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(e){}
+  }
+  if(document.fullscreenElement&&document.exitFullscreen){
+    var pr=document.exitFullscreen();if(pr&&pr.catch)pr.catch(function(){});
+  }
+  applyChartOverlay();
+  if(chartFsPushed&&!fromPop){
+    chartFsPushed=false;
+    try{history.back();}catch(e){}
+  }else chartFsPushed=false;
+  scheduleChartResize();
+}
+function exitRotate(){exitChartOverlay(false);}
 /* ---- HYPE plan explanation panel (inside the chart, info icon) ---- */
 function syncPlanInfoBtn(){
   var b=$("planinfo-btn"),box=$("chart-info");if(!b)return;
@@ -7680,37 +7788,43 @@ function bindChart(){
   $("tfselect").innerHTML=TFS.map(function(t){return '<option value="'+t[0]+'"'+(t[0]===chart.tf?" selected":"")+'>'+t[0]+'</option>';}).join("");
   $("tfselect").addEventListener("change",function(){chart.tf=$("tfselect").value;loadCandles();renderTvTf();});
   $("fsbtn").addEventListener("click",function(){
-    if(chartRotated){exitRotate();return;}
-    var wrap=$("chartwrap"),on=wrap.classList.toggle("fs");
-    document.body.style.overflow=on?"hidden":"";
-    $("fsbtn").setAttribute("aria-label",on?"خروج از تمام‌صفحه":"تمام‌صفحه چارت");
-    $("fsbtn").setAttribute("aria-pressed",String(on));
-    $("fsbtn").title=on?"خروج از تمام‌صفحه":"تمام‌صفحه";
-    setTimeout(resizeChart,60);
+    if(chartOverlayOn())exitChartOverlay(false);else enterChartFs();
   });
+  $("chart-exit-fs").addEventListener("click",function(){exitChartOverlay(false);});
   document.addEventListener("keydown",function(e){
-    if(e.key==="Escape"&&chartRotated){exitRotate();return;}
-    if(e.key==="Escape"&&$("chartwrap").classList.contains("fs")){
-      $("chartwrap").classList.remove("fs");document.body.style.overflow="";
-      $("fsbtn").setAttribute("aria-label","تمام‌صفحه چارت");
-      $("fsbtn").setAttribute("aria-pressed","false");
-      $("fsbtn").title="تمام‌صفحه";
-      setTimeout(resizeChart,60);
-    }
+    if(e.key==="Escape"&&chartOverlayOn())exitChartOverlay(false);
   });
-  window.addEventListener("resize",function(){if(state.tab==="chart"&&chart.mode==="own")resizeChart();});
+  /* Android back button / back gesture exits the overlay instead of
+     leaving the page (the entry pushed on enter is consumed here) */
+  window.addEventListener("popstate",function(){
+    if(chartOverlayOn())exitChartOverlay(true);
+  });
+  window.addEventListener("resize",function(){
+    if(state.tab!=="chart"||chart.mode!=="own")return;
+    syncRotateClass();resizeChart();
+  });
+  /* the wrap itself is the ground truth for the canvas size: entering
+     or leaving the overlay, rotating, and browser chrome showing or
+     hiding all resize it, whatever events the browser fires */
+  if(window.ResizeObserver){
+    var roQueued=false;
+    var chartRo=new ResizeObserver(function(){
+      if(roQueued)return;roQueued=true;
+      requestAnimationFrame(function(){
+        roQueued=false;
+        if(state.tab!=="chart"||chart.mode!=="own")return;
+        syncRotateClass();resizeChart();
+      });
+    });
+    chartRo.observe($("chartwrap"));
+  }
   $("rotatebtn").addEventListener("click",function(){
     if(chartRotated)exitRotate();else enterRotate();
   });
   document.addEventListener("fullscreenchange",function(){
-    /* user left native fullscreen by gesture: drop back to portrait state */
-    if(chartRotated&&rotateNative&&!document.fullscreenElement){
-      chartRotated=false;rotateNative=false;
-      try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(err){}
-      $("chartwrap").classList.remove("fs");document.body.style.overflow="";
-      syncFsBtn(false);setRotateUi(false);
-      [60,350].forEach(function(ms){setTimeout(resizeChart,ms);});
-    }
+    /* native fullscreen is never requested any more; if the browser
+       still reports a change, just refit the overlay */
+    syncRotateClass();scheduleChartResize();
   });
   $("planinfo-btn").addEventListener("click",function(){
     var box=$("chart-info");
@@ -7793,13 +7907,13 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&tvFsOn)setT
 /* rotation: redraw the own chart at the new size and let the TradingView
    widget refit; nothing locks orientation */
 window.addEventListener("orientationchange",function(){
-  [60,350].forEach(function(ms){setTimeout(function(){
-    if(state.tab==="chart"&&chart.mode==="own")resizeChart();
+  [60,350,800].forEach(function(ms){setTimeout(function(){
+    if(state.tab==="chart"&&chart.mode==="own"){syncRotateClass();resizeChart();}
     try{window.dispatchEvent(new Event("resize"));}catch(e){}
   },ms);});
 });
 if(window.visualViewport)window.visualViewport.addEventListener("resize",function(){
-  if(state.tab==="chart"&&chart.mode==="own")resizeChart();
+  if(state.tab==="chart"&&chart.mode==="own"){syncRotateClass();resizeChart();}
 });
 function loadTV(force){
   var a=assetOf(chart.symbol);
@@ -8717,8 +8831,8 @@ function bindInstall(){
     var onOrient=function(){
       if(state.tab!=="chart"||chart.mode!=="own")return;
       setTimeout(function(){
-        resizeChart();
-        if(landscapeMq.matches){
+        syncRotateClass();resizeChart();
+        if(landscapeMq.matches&&!chartOverlayOn()){
           var w=$("chartwrap");
           if(w&&w.scrollIntoView)w.scrollIntoView({block:"start"});
         }

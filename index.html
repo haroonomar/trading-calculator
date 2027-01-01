@@ -903,6 +903,40 @@ body.chart-rotated-css .as-panel{width:min(640px,100%);height:100%}
   .chart-menus-bar .chev,.chart-menus-bar button svg{display:none}
   .chart-menus-bar button{font-size:.7rem}
 }
+
+/* ===== plan entry guide: visible button beside the info icon + steps ===== */
+.chart-top{grid-template-columns:minmax(0,1fr) auto auto auto auto auto auto}
+.chart-top button.planguide{width:auto;padding:0 .75rem;gap:.4rem;font-weight:900;font-size:.86rem;color:var(--accent);border-color:rgba(214,177,94,.65);background:rgba(214,177,94,.12);white-space:nowrap}
+.chart-top button.planguide[hidden]{display:none}
+.chart-top button.planguide.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.chart-info.guide{max-height:min(76%,620px);border-color:var(--accent);z-index:16}
+@media(min-width:768px){.chart-info.guide{width:min(540px,calc(100% - 1rem))}}
+.guide-live{border:1px solid rgba(214,177,94,.55);background:rgba(214,177,94,.10);border-radius:12px;padding:.55rem .75rem;margin:.45rem 0 .2rem;line-height:1.9}
+.guide-live .gl-price{font-weight:900;color:var(--accent)}
+.guide-steps{margin:.35rem 0;padding-inline-start:1.55rem;line-height:1.95}
+.guide-steps li{margin:.5rem 0;padding-inline-start:.15rem}
+.guide-steps li::marker{color:var(--accent);font-weight:900}
+.guide-steps b{color:var(--accent)}
+@media(max-width:640px){
+  /* portrait phone: the guide gets its own full-width row under the
+     top controls instead of squeezing the asset name away */
+  .chartwrap.has-plan .chart-top{grid-template-columns:minmax(0,1fr) auto auto auto auto auto;grid-template-areas:"asset tf type info rotate fs" "guide guide guide guide guide guide"}
+  .chartwrap.has-plan .chart-top .assetpick{grid-area:asset}
+  .chartwrap.has-plan .chart-top .tfselect{grid-area:tf}
+  .chartwrap.has-plan .chart-top .charttype{grid-area:type}
+  .chartwrap.has-plan #planinfo-btn{grid-area:info}
+  .chartwrap.has-plan #planguide-btn{grid-area:guide;height:2.65rem;min-height:2.65rem;justify-content:center;font-size:.92rem}
+  .chartwrap.has-plan #rotatebtn{grid-area:rotate}
+  .chartwrap.has-plan #fsbtn{grid-area:fs}
+}
+@media(orientation:landscape) and (min-width:700px) and (max-height:600px){
+  .chartwrap.has-plan .chart-top{grid-template-columns:minmax(0,1fr) auto auto auto auto auto auto;grid-template-areas:none}
+  .chartwrap.has-plan .chart-top>*{grid-area:auto}
+  .chart-top button.planguide{font-size:.8rem;padding:0 .55rem}
+}
+.chartwrap.rotated.has-plan .chart-top{grid-template-columns:minmax(0,1fr) auto auto auto auto auto auto;grid-template-areas:none}
+.chartwrap.rotated.has-plan .chart-top>*{grid-area:auto}
+.chartwrap.rotated .chart-info.guide{max-height:min(82%,620px)}
 </style>
 
 </head>
@@ -1072,6 +1106,7 @@ body.chart-rotated-css .as-panel{width:min(640px,100%);height:100%}
             <option value="area">ناحیه‌ای</option><option value="heikin">هیکن‌آشی</option>
           </select>
           <button type="button" class="fsbtn" id="planinfo-btn" aria-label="توضیح پلن" aria-pressed="false" title="توضیح پلن" hidden></button>
+          <button type="button" class="fsbtn planguide" id="planguide-btn" aria-label="دستورالعمل ورود قدم‌به‌قدم این پلن" aria-pressed="false" title="دستورالعمل ورود" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg>دستورالعمل ورود</button>
           <button type="button" class="fsbtn" id="rotatebtn" aria-label="چرخش افقی چارت" aria-pressed="false" title="افقی کردن چارت"></button>
           <button type="button" class="fsbtn" id="fsbtn" aria-label="تمام‌صفحه چارت" aria-pressed="false" title="تمام‌صفحه"></button>
         </div>
@@ -3787,6 +3822,12 @@ function syncChartAsset(){
     planBtn.hidden=!planKey;
     if(planKey)planBtn.setAttribute("aria-label",
       "توضیح پلن "+(planKey==="zec"?"ZEC":"HYPE"));
+  }
+  var guideBtn=$("planguide-btn");
+  if(guideBtn){
+    guideBtn.hidden=!planKey;
+    if(planKey)guideBtn.setAttribute("aria-label",
+      "دستورالعمل ورود قدم‌به‌قدم پلن "+(planKey==="zec"?"ZEC":"HYPE"));
   }
   var wrapEl=$("chartwrap");
   if(wrapEl)wrapEl.classList.toggle("has-plan",!!planKey);
@@ -7233,7 +7274,7 @@ function showFeatureInfo(hit){
   var use=(g&&g.trade)||(info&&info.use);
   if(use)html+="<p><b>کاربرد در معامله:</b> "+esc(use)+"</p>";
   if(info&&info.caution)html+="<p><b>احتیاط:</b> "+esc(info.caution)+"</p>";
-  box.innerHTML=html;box.hidden=false;box.scrollTop=0;box.dataset.plan="";syncPlanInfoBtn();
+  box.innerHTML=html;box.hidden=false;box.scrollTop=0;box.dataset.plan="";box.dataset.mode="";box.classList.remove("guide");syncPlanInfoBtn();
   $("feature-close").addEventListener("click",function(){box.hidden=true;});
 }
 function hideFeatureInfo(){var box=$("chart-info");if(box)box.hidden=true;}
@@ -7369,15 +7410,20 @@ function planKeyOf(symbol){
   return symbol==="HYPEUSDT"?"hype":symbol==="ZECUSDT"?"zec":null;
 }
 function syncPlanInfoBtn(){
-  var b=$("planinfo-btn"),box=$("chart-info");if(!b)return;
-  var key=planKeyOf(chart.symbol);
-  var on=!!(key&&box&&!box.hidden&&box.dataset.plan===key);
-  b.classList.toggle("on",on);
-  b.setAttribute("aria-pressed",String(on));
+  var box=$("chart-info"),key=planKeyOf(chart.symbol);
+  var open=!!(key&&box&&!box.hidden&&box.dataset.plan===key);
+  var b=$("planinfo-btn");
+  if(b){var on=open&&box.dataset.mode!=="guide";
+    b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));}
+  var g=$("planguide-btn");
+  if(g){var gon=open&&box.dataset.mode==="guide";
+    g.classList.toggle("on",gon);g.setAttribute("aria-pressed",String(gon));}
 }
+var guideTimer=null;
 function hidePlanInfo(){
   var box=$("chart-info");
-  if(box&&box.dataset.plan){box.hidden=true;box.dataset.plan="";}
+  if(box&&box.dataset.plan){box.hidden=true;box.dataset.plan="";box.dataset.mode="";box.classList.remove("guide");}
+  if(guideTimer){clearInterval(guideTimer);guideTimer=null;}
   syncPlanInfoBtn();
 }
 var PLAN_LOCK_NOTE="سطح‌ها روی چارت رسم شده‌اند و قفل‌اند تا اتفاقی جابه‌جا نشوند؛ "+
@@ -7412,7 +7458,7 @@ function showPlanInfo(){
       ?'<p style="margin:.6rem 0 0"><button type="button" class="al-hype" id="plan-alerts" aria-label="افزودن هشدارهای قیمت پلن '+esc(base)+'" style="margin:0">🔔 افزودن هشدارهای این پلن: ‏'+planAlertsLabel(symbol)+'</button></p>'
       :'<p class="dim" style="margin:.6rem 0 0">🔔 هشدارهای این پلن ساخته شده‌اند؛ از دکمهٔ «هشدارها» بالای چارت می‌توانی خاموش یا حذفشان کنی.</p>')+
     '<p class="dim" style="margin-bottom:0">نوسان این ارز بالاست؛ حجم را کم نگه دار و حد ضرر مشخص داشته باش. این توضیح آموزشی و مشروط به تأیید کندل است، سیگنال قطعی خرید یا فروش نیست.</p>';
-  box.dataset.plan=key;
+  box.dataset.plan=key;box.dataset.mode="info";box.classList.remove("guide");
   box.hidden=false;box.scrollTop=0;
   syncPlanInfoBtn();
   $("plan-close").addEventListener("click",hidePlanInfo);
@@ -7420,6 +7466,94 @@ function showPlanInfo(){
   if(hab)hab.addEventListener("click",function(){
     addPlanAlerts(symbol);
     showPlanInfo();
+    alertToast("<b>🔔 هشدارهای پلن "+esc(base)+" ساخته شد.</b><br>برای آمدن نوتیفیکیشن روی گوشی، از دکمهٔ «هشدارها» بالای چارت، نوتیفیکیشن را فعال کن.");
+  });
+}
+
+/* ---- step-by-step entry guide for the preset plans: which zone to
+   wait for, the 1h confirmation, the 15m entry, stop, targets,
+   invalidation and when NOT to enter; plus a live status line that
+   says where the current price sits against the plan's key levels.
+   Levels are exactly the drawn/locked preset levels above. ---- */
+function planLiveStatus(key){
+  var q=state.quotes[chart.symbol],price=q?q.price:null;
+  var a=assetOf(chart.symbol);
+  if(price==null||!isFinite(price))
+    return '<span class="gl-price">قیمت زنده هنوز نیامده است؛</span> چند لحظه صبر کن تا وضعیت نسبت به سطح‌های پلن مشخص شود.';
+  var p='<span dir="ltr" class="num gl-price">'+fmtPrice(price,a.decimals)+'</span>';
+  var txt;
+  if(key==="hype"){
+    if(price>=77)txt="به هدف دوم <span dir=\"ltr\" class=\"num\">77</span> رسیده؛ برای ورود تازه تعقیب نکن، پلن تازه لازم است.";
+    else if(price>=75)txt="به هدف اول <span dir=\"ltr\" class=\"num\">75</span> رسیده؛ اگر داخل معامله‌ای بخشی از سود را بردار و حد ضرر را به نقطهٔ ورود بیاور.";
+    else if(price>72.6)txt="بالای سقف ضعیف <span dir=\"ltr\" class=\"num\">72.6</span> است؛ قدم ۲: منتظر بستن کندل ۱ ساعته بالای <span dir=\"ltr\" class=\"num\">72.6</span> یا پولبک حمایت‌شده به <span dir=\"ltr\" class=\"num\">72.6–73.0</span> باش، همین حالا تعقیب نکن.";
+    else if(price>70.5)txt="زیر سقف ضعیف <span dir=\"ltr\" class=\"num\">72.6</span> و بالای ناحیهٔ ورود است؛ وسط راهی و قدم ۱ یعنی فقط صبر: یا شکست و تثبیت بالای <span dir=\"ltr\" class=\"num\">72.6</span>، یا پولبک به <span dir=\"ltr\" class=\"num\">69.5–70.5</span>.";
+    else if(price>=69.5)txt="داخل ناحیهٔ ورود پولبک <span dir=\"ltr\" class=\"num\">69.5–70.5</span> است؛ قدم ۲ و ۳: در ۱ ساعته نشانهٔ برگشت و در ۱۵ دقیقه تأیید ورود (CHoCH صعودی یا کندل برگشتی) را ببین، بدون تأیید وارد نشو.";
+    else if(price>67)txt="زیر ناحیهٔ ورود ولی بالای ابطال <span dir=\"ltr\" class=\"num\">67</span> است؛ خرید این‌جا تأیید ندارد، منتظر برگشت و تثبیت بالای <span dir=\"ltr\" class=\"num\">69.5</span> یا واکنش به تقاضای <span dir=\"ltr\" class=\"num\">60.5–65.5</span> باش.";
+    else txt="زیر ابطال <span dir=\"ltr\" class=\"num\">67</span> است؛ پلن خرید فعلی باطل شده و تا پلن تازه وارد نشو.";
+  }else{
+    if(price>=1078)txt="به سقف ضعیف و هدف دوم <span dir=\"ltr\" class=\"num\">1078</span> رسیده؛ برای ورود تازه تعقیب نکن، پلن تازه لازم است.";
+    else if(price>=1063)txt="به هدف اول <span dir=\"ltr\" class=\"num\">1063</span> رسیده؛ اگر داخل معامله‌ای بخشی از سود را بردار و حد ضرر را به نقطهٔ ورود بیاور.";
+    else if(price>1040)txt="بالای ناحیهٔ عرضهٔ <span dir=\"ltr\" class=\"num\">1010–1040</span> است؛ قدم ۲: منتظر بستن کندل ۱ ساعته بالای <span dir=\"ltr\" class=\"num\">1040</span> و حمایت در پولبک باش، همین حالا تعقیب نکن.";
+    else if(price>=1013)txt="داخل ناحیهٔ عرضهٔ <span dir=\"ltr\" class=\"num\">1010–1040</span> است؛ وسط راهی و قدم ۱ یعنی فقط صبر: یا تثبیت بالای <span dir=\"ltr\" class=\"num\">1040</span>، یا پولبک به حمایت <span dir=\"ltr\" class=\"num\">1013</span> با تأیید برگشت.";
+    else if(price>1000)txt="زیر حمایت <span dir=\"ltr\" class=\"num\">1013</span> ولی بالای ابطال <span dir=\"ltr\" class=\"num\">1000</span> است؛ خرید تأیید ندارد، منتظر پس‌گرفتن <span dir=\"ltr\" class=\"num\">1013</span> با تأیید باش.";
+    else if(price>977)txt="زیر ابطال <span dir=\"ltr\" class=\"num\">1000</span> است؛ شکست باطل شده و راه تا تقاضای <span dir=\"ltr\" class=\"num\">965–977</span> باز است، خرید نکن و فروش را هم تعقیب نکن.";
+    else if(price>=965)txt="داخل ناحیهٔ تقاضای <span dir=\"ltr\" class=\"num\">965–977</span> است؛ فقط با نشانهٔ برگشت واضح در ۱ ساعته و تأیید ۱۵ دقیقه‌ای به خرید فکر کن، وگرنه صبر کن.";
+    else txt="زیر ناحیهٔ تقاضا است؛ پلن فعلی دیگر معتبر نیست و تا پلن تازه وارد نشو.";
+  }
+  return "قیمت فعلی "+p+" — "+txt;
+}
+function updateGuideLive(){
+  var box=$("chart-info"),el=$("guide-live");
+  if(!box||box.hidden||box.dataset.mode!=="guide"||!el){
+    if(guideTimer){clearInterval(guideTimer);guideTimer=null;}
+    return;
+  }
+  el.innerHTML=planLiveStatus(box.dataset.plan);
+}
+function showPlanGuide(){
+  var box=$("chart-info"),key=planKeyOf(chart.symbol);
+  if(!box||!key)return;
+  var symbol=chart.symbol,base=assetOf(symbol).base,steps,title;
+  if(key==="hype"){
+    title="دستورالعمل ورود HYPE — قدم‌به‌قدم";
+    steps=
+    '<li><b>منتظر کدام ناحیه باش؟</b> فقط یکی از این دو: پولبک به ناحیهٔ سبز <span dir="ltr" class="num">69.5–70.5</span>، یا شکست سقف ضعیف <span dir="ltr" class="num">72.6</span>. بین <span dir="ltr" class="num">70.5</span> تا <span dir="ltr" class="num">72.6</span> وسط راه است؛ آن‌جا فقط صبر کن.</li>'+
+    '<li><b>تأیید در ۱ ساعته چیست؟</b> در پولبک: کندل ۱ ساعته داخل یا بالای ناحیهٔ ورود برگشتی ببندد و کف بالاتر بسازد. در شکست: کندل ۱ ساعته بالای <span dir="ltr" class="num">72.6</span> ببندد؛ فقط سایهٔ بالای آن تأیید نیست.</li>'+
+    '<li><b>نقطهٔ ورود در ۱۵ دقیقه:</b> بعد از تأیید ۱ ساعته، در ۱۵ دقیقه منتظر پولبک کوچک و حمایت‌شدن روی <span dir="ltr" class="num">72.6–73.0</span> (در سناریوی شکست) یا <span dir="ltr" class="num">CHoCH</span> صعودی / کندل برگشتی داخل ناحیهٔ <span dir="ltr" class="num">69.5–70.5</span> (در سناریوی پولبک) باش و همان‌جا وارد شو؛ کندل سبز بلند را تعقیب نکن.</li>'+
+    '<li><b>حد ضرر کجا؟</b> ورود پولبک: زیر <span dir="ltr" class="num">68.5</span>. ورود شکست: زیر <span dir="ltr" class="num">71.5</span> (زیر سطح شکسته‌شده). حجم را قبل از ورود طوری بگیر که اگر حد ضرر خورد، ضررش کم و قابل‌تحمل باشد.</li>'+
+    '<li><b>هدف‌ها:</b> اول <span dir="ltr" class="num">75</span> (آنجا بخشی از سود را بردار و حد ضرر را به نقطهٔ ورود بیاور)، بعد <span dir="ltr" class="num">77</span> و در ادامه ناحیهٔ عرضهٔ <span dir="ltr" class="num">88–94</span>.</li>'+
+    '<li><b>اگر برعکس شد چه کار کن؟</b> ردشدن از <span dir="ltr" class="num">72.6</span> و برگشت زیر <span dir="ltr" class="num">70.5</span> یعنی اصلاح تا <span dir="ltr" class="num">68</span> و بعد تقاضای <span dir="ltr" class="num">60.5–65.5</span> محتمل است؛ خرید تازه نکن. بستن ۴ ساعته زیر <span dir="ltr" class="num">67</span> ابطال کامل پلن است: اگر داخل معامله‌ای طبق حد ضرر خارج شو و تا پلن تازه وارد نشو.</li>'+
+    '<li><b>چه وقت وارد نشو؟</b> وسط راه، دقیقاً زیر سقف ضعیف بدون بستن بالای آن، بعد از کندل خیلی بلند، بدون حد ضرر مشخص، با حجم بالا، یا وقتی قیمت از هدف اول گذشته و نسبت سود به زیان خراب شده است.</li>';
+  }else{
+    title="دستورالعمل ورود ZEC — قدم‌به‌قدم";
+    steps=
+    '<li><b>منتظر کدام ناحیه باش؟</b> فقط یکی از این دو: تثبیت بالای ناحیهٔ عرضهٔ <span dir="ltr" class="num">1010–1040</span>، یا پولبک به حمایت <span dir="ltr" class="num">1013</span>. داخل خود ناحیهٔ عرضه وسط راه است؛ آن‌جا فقط صبر کن.</li>'+
+    '<li><b>تأیید در ۱ ساعته چیست؟</b> در شکست: کندل ۱ ساعته بالای <span dir="ltr" class="num">1040</span> ببندد و در پولبک همان سطح حمایت شود. در پولبک: قیمت روی <span dir="ltr" class="num">1013</span> بایستد و کندل برگشتی ۱ ساعته بدهد؛ فقط رسیدن به حمایت تأیید نیست.</li>'+
+    '<li><b>نقطهٔ ورود در ۱۵ دقیقه:</b> بعد از تأیید ۱ ساعته، در ۱۵ دقیقه منتظر پولبک به <span dir="ltr" class="num">1040–1045</span> و حمایت‌شدن (در سناریوی شکست) یا <span dir="ltr" class="num">CHoCH</span> صعودی برگشتی از <span dir="ltr" class="num">1013</span> (در سناریوی پولبک) باش و همان‌جا وارد شو؛ کندل سبز بلند را تعقیب نکن.</li>'+
+    '<li><b>حد ضرر کجا؟</b> ورود شکست: زیر حمایت <span dir="ltr" class="num">1013</span>. ورود پولبک از <span dir="ltr" class="num">1013</span>: زیر <span dir="ltr" class="num">1000</span>. نوسان ZEC بالاست؛ حجم را کم بگیر تا اگر حد ضرر خورد، ضررش قابل‌تحمل باشد.</li>'+
+    '<li><b>هدف‌ها:</b> اول <span dir="ltr" class="num">1063</span> (آنجا بخشی از سود را بردار و حد ضرر را به نقطهٔ ورود بیاور)، بعد سقف ضعیف <span dir="ltr" class="num">1078</span>.</li>'+
+    '<li><b>اگر برعکس شد چه کار کن؟</b> برگشت زیر <span dir="ltr" class="num">1013</span> هشدار است و بستن زیر <span dir="ltr" class="num">1000</span> یعنی شکست باطل شده و راه تا تقاضای <span dir="ltr" class="num">965–977</span> باز است: خرید تازه نکن، فروش را هم تعقیب نکن؛ منتظر واکنش به تقاضا یا پلن تازه بمان.</li>'+
+    '<li><b>چه وقت وارد نشو؟</b> داخل ناحیهٔ عرضه بدون تثبیت بالای <span dir="ltr" class="num">1040</span>، بعد از کندل خیلی بلند، زیر <span dir="ltr" class="num">1000</span> برای خرید، بدون حد ضرر مشخص، یا با حجم بالا.</li>';
+  }
+  box.innerHTML=
+    '<div class="ci-head"><span class="ci-title">'+title+'</span>'+
+    '<button type="button" class="ci-close" id="guide-close" aria-label="بستن دستورالعمل ورود">بستن</button></div>'+
+    '<div class="guide-live" id="guide-live" aria-live="polite"></div>'+
+    '<ol class="guide-steps">'+steps+'</ol>'+
+    (planAlertsMissing(symbol).length
+      ?'<p style="margin:.6rem 0 0"><button type="button" class="al-hype" id="guide-alerts" aria-label="افزودن هشدارهای قیمت پلن '+esc(base)+'" style="margin:0">🔔 افزودن هشدارهای این پلن: ‏'+planAlertsLabel(symbol)+'</button></p>'
+      :'<p class="dim" style="margin:.6rem 0 0">🔔 هشدارهای این پلن ساخته شده‌اند؛ از دکمهٔ «هشدارها» بالای چارت می‌توانی خاموش یا حذفشان کنی.</p>')+
+    '<p class="dim" style="margin-bottom:0">'+PLAN_LOCK_NOTE+' این دستورالعمل آموزشی و مشروط به تأیید کندل است، سیگنال قطعی خرید یا فروش نیست؛ حجم را کم نگه دار.</p>';
+  box.dataset.plan=key;box.dataset.mode="guide";box.classList.add("guide");
+  box.hidden=false;box.scrollTop=0;
+  syncPlanInfoBtn();updateGuideLive();
+  if(guideTimer)clearInterval(guideTimer);
+  guideTimer=setInterval(updateGuideLive,4000);
+  $("guide-close").addEventListener("click",hidePlanInfo);
+  var hab=$("guide-alerts");
+  if(hab)hab.addEventListener("click",function(){
+    addPlanAlerts(symbol);
+    showPlanGuide();
     alertToast("<b>🔔 هشدارهای پلن "+esc(base)+" ساخته شد.</b><br>برای آمدن نوتیفیکیشن روی گوشی، از دکمهٔ «هشدارها» بالای چارت، نوتیفیکیشن را فعال کن.");
   });
 }
@@ -7900,8 +8034,13 @@ function bindChart(){
   });
   $("planinfo-btn").addEventListener("click",function(){
     var box=$("chart-info"),key=planKeyOf(chart.symbol);
-    if(key&&box&&!box.hidden&&box.dataset.plan===key)hidePlanInfo();
+    if(key&&box&&!box.hidden&&box.dataset.plan===key&&box.dataset.mode!=="guide")hidePlanInfo();
     else showPlanInfo();
+  });
+  $("planguide-btn").addEventListener("click",function(){
+    var box=$("chart-info"),key=planKeyOf(chart.symbol);
+    if(key&&box&&!box.hidden&&box.dataset.plan===key&&box.dataset.mode==="guide")hidePlanInfo();
+    else showPlanGuide();
   });
   $("mode-own").addEventListener("click",function(){setChartMode("own");});
   $("mode-tv").addEventListener("click",function(){setChartMode("tv");});

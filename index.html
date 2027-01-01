@@ -1071,7 +1071,7 @@ body.chart-rotated-css .as-panel{width:min(640px,100%);height:100%}
             <option value="candles">کندلی</option><option value="line">خطی</option>
             <option value="area">ناحیه‌ای</option><option value="heikin">هیکن‌آشی</option>
           </select>
-          <button type="button" class="fsbtn" id="planinfo-btn" aria-label="توضیح پلن HYPE" aria-pressed="false" title="توضیح پلن" hidden></button>
+          <button type="button" class="fsbtn" id="planinfo-btn" aria-label="توضیح پلن" aria-pressed="false" title="توضیح پلن" hidden></button>
           <button type="button" class="fsbtn" id="rotatebtn" aria-label="چرخش افقی چارت" aria-pressed="false" title="افقی کردن چارت"></button>
           <button type="button" class="fsbtn" id="fsbtn" aria-label="تمام‌صفحه چارت" aria-pressed="false" title="تمام‌صفحه"></button>
         </div>
@@ -1435,7 +1435,8 @@ makeCryptoAsset("BNB","بایننس کوین","#d9a406",2,0.01,50,50),
 makeCryptoAsset("LTC","لایت‌کوین","#345d9d",2,0.01,50,100),
 makeCryptoAsset("TRX","ترون","#eb0029",5,0.00001,50,10000),
 makeCryptoAsset("LINK","چین‌لینک","#2a5ada",3,0.001,50,1000),
-makeCryptoAsset("HYPE","هایپرلیکوئید","#0d9488",3,0.001,50,100)
+makeCryptoAsset("HYPE","هایپرلیکوئید","#0d9488",3,0.001,50,100),
+makeCryptoAsset("ZEC","زی‌کش","#f4b728",1,0.01,50,100)
 ].forEach(function(a){ASSETS.push(a);});
 
 var CUSTOM_ASSETS_KEY="gh-trade-custom-assets-v1";
@@ -3492,38 +3493,68 @@ function drawingsOf(){return chart.drawings[chart.symbol]||[];}
 function saveDrawings(){chart.drawings[chart.symbol]=drawingsOf();store(DRAW_KEY,chart.drawings);
   if(typeof refreshPositionsMenu==="function")refreshPositionsMenu();}
 function pushUndo(){chart.undoStack.push(JSON.stringify(drawingsOf()));if(chart.undoStack.length>50)chart.undoStack.shift();}
-/* ---- HYPE plan preset (seeded once; editable/deletable like any drawing,
-   never re-added after the user deletes it, never overwrites user drawings).
-   Levels from the owner's 4h/daily read at price 72.2 on 2027-01-01.
-   Short labels only, pinned to the right edge so candles stay clear. ---- */
-(function seedHypePlan(){
-  var FLAG="gh-trade-hype-plan-v1";
-  if(load(FLAG,false))return;
+/* ---- preset trade plans (HYPE + ZEC): seeded once per symbol, never
+   re-added after the user deletes them, never overwriting user drawings.
+   Every preset drawing is locked=true so it cannot be dragged by
+   accident; the user can unlock it from that drawing's settings (gear)
+   and confirming. Short labels only, pinned to the right edge so the
+   candles stay clear.
+   HYPE levels: owner's 4h/daily read at price 72.2 on 2027-01-01.
+   ZEC levels: read at price ~1035 on 2027-01-01 21:07 Kabul. ---- */
+(function seedPresetPlans(){
   var t0=Date.UTC(2026,11,20),t1=Date.UTC(2027,2,1);
   function line(id,price,color,dashed,label){
     return{id:id,type:"hline",p1:{t:t0,price:price},p2:{t:t1,price:price},
       color:color,width:2,dashed:!!dashed,lineStyle:dashed?"dashed":"solid",
-      label:label,labelSide:"right",textSize:10.5,priceLabels:false};
+      label:label,labelSide:"right",textSize:10.5,priceLabels:false,locked:true};
   }
   function zone(id,top,bottom,color,label,opacity){
     return{id:id,type:"rect",p1:{t:t0,price:top},p2:{t:t1,price:bottom},
       color:color,width:1.5,dashed:false,lineStyle:"solid",fillOpacity:opacity,
-      label:label,labelSide:"right",textSize:10.5,priceLabels:false};
+      label:label,labelSide:"right",textSize:10.5,priceLabels:false,locked:true};
   }
-  var preset=[
+  function seed(symbol,flag,preset){
+    if(load(flag,false))return;
+    var existing=Array.isArray(chart.drawings[symbol])?chart.drawings[symbol]:[];
+    var have={};existing.forEach(function(d){if(d&&d.id!=null)have[d.id]=1;});
+    preset.forEach(function(d){if(!have[d.id])existing.push(d);});
+    chart.drawings[symbol]=existing;
+    store(DRAW_KEY,chart.drawings);
+    store(flag,true);
+  }
+  seed("HYPEUSDT","gh-trade-hype-plan-v1",[
     line("hype-plan-weakhigh",72.6,"#ea3943",false,"Weak High 72.6"),
     zone("hype-plan-entry",70.5,69.5,"#16c784","ورود پولبک 69.5–70.5",0.10),
     zone("hype-plan-demand",65.5,60.5,"#3b82f6","تقاضا 60.5–65.5",0.08),
     line("hype-plan-target1",75,"#16c784",true,"هدف 75"),
     line("hype-plan-target2",77,"#16c784",true,"هدف 77"),
     line("hype-plan-invalidate",67,"#ea3943",true,"ابطال 67")
-  ];
-  var existing=Array.isArray(chart.drawings.HYPEUSDT)?chart.drawings.HYPEUSDT:[];
-  var have={};existing.forEach(function(d){if(d&&d.id!=null)have[d.id]=1;});
-  preset.forEach(function(d){if(!have[d.id])existing.push(d);});
-  chart.drawings.HYPEUSDT=existing;
-  store(DRAW_KEY,chart.drawings);
-  store(FLAG,true);
+  ]);
+  seed("ZECUSDT","gh-trade-zec-plan-v1",[
+    zone("zec-plan-supply",1040,1010,"#ea3943","عرضه/شکست 1010–1040",0.08),
+    line("zec-plan-support",1013,"#16c784",false,"حمایت 1013"),
+    line("zec-plan-target1",1063,"#16c784",true,"هدف 1063"),
+    line("zec-plan-target2",1078,"#16c784",true,"هدف 1078"),
+    zone("zec-plan-demand",977,965,"#3b82f6","تقاضا 965–977",0.08),
+    line("zec-plan-invalidate",1000,"#ea3943",true,"ابطال 1000")
+  ]);
+  /* one-time lock for preset drawings seeded before locking existed
+     (the HYPE plan shipped unlocked); positions are left exactly as
+     they are, and after this the user may unlock any of them for good */
+  var LOCK_FLAG="gh-trade-plan-lock-v1";
+  if(!load(LOCK_FLAG,false)){
+    var changed=false;
+    [["HYPEUSDT","hype-plan-"],["ZECUSDT","zec-plan-"]].forEach(function(pair){
+      var list=Array.isArray(chart.drawings[pair[0]])?chart.drawings[pair[0]]:[];
+      list.forEach(function(d){
+        if(d&&typeof d.id==="string"&&d.id.indexOf(pair[1])===0&&!d.locked){
+          d.locked=true;changed=true;
+        }
+      });
+    });
+    if(changed)store(DRAW_KEY,chart.drawings);
+    store(LOCK_FLAG,true);
+  }
 })();
 var TOOLS=[
 ["pan","جابه‌جایی چارت (دست)","M8 12V5.5a1.5 1.5 0 0 1 3 0V11m0-6.5v-1a1.5 1.5 0 0 1 3 0V11m0-6a1.5 1.5 0 0 1 3 0v7m0-4a1.5 1.5 0 0 1 3 0v5a7 7 0 0 1-7 7h-1c-2.5 0-4-1-5.5-3.5L4.6 13c-.5-1 .8-2 1.7-1.3L8 13"],
@@ -3751,11 +3782,18 @@ function renderChartNote(){
 }
 function syncChartAsset(){
   chart.symbol=state.symbol;
-  var planBtn=$("planinfo-btn");
-  if(planBtn)planBtn.hidden=chart.symbol!=="HYPEUSDT";
+  var planBtn=$("planinfo-btn"),planKey=planKeyOf(chart.symbol);
+  if(planBtn){
+    planBtn.hidden=!planKey;
+    if(planKey)planBtn.setAttribute("aria-label",
+      "توضیح پلن "+(planKey==="zec"?"ZEC":"HYPE"));
+  }
   var wrapEl=$("chartwrap");
-  if(wrapEl)wrapEl.classList.toggle("has-plan",chart.symbol==="HYPEUSDT");
-  if(chart.symbol!=="HYPEUSDT"&&typeof hideHypePlan==="function")hideHypePlan();
+  if(wrapEl)wrapEl.classList.toggle("has-plan",!!planKey);
+  if(typeof hidePlanInfo==="function"){
+    var infoBox=$("chart-info");
+    if(infoBox&&infoBox.dataset.plan&&infoBox.dataset.plan!==planKey)hidePlanInfo();
+  }
   if(typeof renderAssetPick==="function")renderAssetPick();
   document.querySelectorAll("[data-casset]").forEach(function(b){b.addEventListener("click",function(){
     pickAsset(b.getAttribute("data-casset"));syncChartAsset();
@@ -6513,22 +6551,33 @@ function addPriceAlert(symbol,price,cond,note){
   priceAlerts.unshift(a);savePriceAlerts();
   return a;
 }
-var HYPE_PLAN_ALERTS=[
-  {price:72.6,cond:"up",note:"شکست سقف ضعیف HYPE"},
-  {price:70.5,cond:"down",note:"برگشت به ناحیهٔ ورود پولبک HYPE"},
-  {price:67,cond:"down",note:"ابطال پلن HYPE"}
-];
-function hypePlanAlertsMissing(){
-  return HYPE_PLAN_ALERTS.filter(function(h){
-    return !alertExists("HYPEUSDT",h.price,h.cond);
+var PLAN_ALERTS={
+  HYPEUSDT:[
+    {price:72.6,cond:"up",note:"شکست سقف ضعیف HYPE"},
+    {price:70.5,cond:"down",note:"برگشت به ناحیهٔ ورود پولبک HYPE"},
+    {price:67,cond:"down",note:"ابطال پلن HYPE"}
+  ],
+  ZECUSDT:[
+    {price:1040,cond:"up",note:"تثبیت ZEC بالای ناحیهٔ عرضه 1040"},
+    {price:1013,cond:"down",note:"برگشت ZEC به حمایت 1013"}
+  ]
+};
+function planAlertsMissing(symbol){
+  return (PLAN_ALERTS[symbol]||[]).filter(function(h){
+    return !alertExists(symbol,h.price,h.cond);
   });
 }
-function addHypePlanAlerts(){
+function addPlanAlerts(symbol){
   var added=0;
-  HYPE_PLAN_ALERTS.forEach(function(h){
-    if(addPriceAlert("HYPEUSDT",h.price,h.cond,h.note))added++;
+  (PLAN_ALERTS[symbol]||[]).forEach(function(h){
+    if(addPriceAlert(symbol,h.price,h.cond,h.note))added++;
   });
   return added;
+}
+function planAlertsLabel(symbol){
+  return (PLAN_ALERTS[symbol]||[]).map(function(h){
+    return h.price+" "+(h.cond==="up"?"بالا":"پایین");
+  }).join(" · ");
 }
 function alertToast(html){
   var box=$("alert-toast");if(!box)return;
@@ -6597,8 +6646,9 @@ function renderAlertsMenu(){
   else
     notifHtml='<button type="button" class="cm-master" id="al-notif-btn" aria-label="فعال کردن نوتیفیکیشن گوشی برای هشدار قیمت">فعال کردن نوتیفیکیشن گوشی</button>'+
       '<p class="cm-note">با زدن این دکمه، مرورگر اجازهٔ فرستادن نوتیفیکیشن روی گوشی را می‌خواهد؛ فقط برای همین هشدارهای قیمت است.</p>';
-  var hypeBtn=(chart.symbol==="HYPEUSDT"&&hypePlanAlertsMissing().length)
-    ?'<button type="button" class="al-hype" id="al-hype-btn" aria-label="افزودن هر سه هشدار پلن HYPE">+ افزودن هشدارهای پلن HYPE: ‏72.6 بالا · 70.5 پایین · 67 پایین</button>'
+  var planBtn=(PLAN_ALERTS[chart.symbol]&&planAlertsMissing(chart.symbol).length)
+    ?'<button type="button" class="al-hype" id="al-plan-btn" aria-label="افزودن هشدارهای پلن '+
+      esc(a.base)+'">+ افزودن هشدارهای پلن '+esc(a.base)+': ‏'+planAlertsLabel(chart.symbol)+'</button>'
     :"";
   var rows=priceAlerts.length?priceAlerts.map(function(al){
     var asset=assetOf(al.symbol),lq=state.quotes[al.symbol];
@@ -6624,7 +6674,7 @@ function renderAlertsMenu(){
     '<div class="cm-head"><b>هشدارهای قیمت</b><span class="small dim">'+esc(a.nameFa)+' · قیمت الآن '+
     (cur!=null?'<span dir="ltr" class="num">'+fmt(cur,a.decimals)+'</span>':"—")+
     '</span><button type="button" class="cm-close" data-cm-close aria-label="بستن این پنل">بستن ✕</button></div>'+
-    notifHtml+hypeBtn+
+    notifHtml+planBtn+
     '<form class="al-form" id="al-form">'+
       '<div class="al-row"><input type="number" id="al-price" inputmode="decimal" step="any" min="0" dir="ltr" style="text-align:left" placeholder="قیمت هشدار" aria-label="قیمت هشدار برای '+esc(a.nameFa)+'" value="'+(cur!=null?cur:"")+'"></div>'+
       '<div class="al-row"><span class="al-cond" role="group" aria-label="جهت عبور قیمت">'+
@@ -6675,12 +6725,13 @@ function renderAlertsMenu(){
           "price-alerts-enabled");
     }).catch(function(){renderAlertsMenu();});
   });
-  var hb=$("al-hype-btn");
+  var hb=$("al-plan-btn");
   if(hb)hb.addEventListener("click",function(){
-    var n=addHypePlanAlerts();
+    var n=addPlanAlerts(chart.symbol);
     renderAlertsMenu();
     var m2=$("al-msg");
-    if(m2&&n)m2.innerHTML='<span style="color:#4ade80;font-weight:900">'+faNum(n)+' هشدار پلن HYPE ساخته شد.</span>';
+    if(m2&&n)m2.innerHTML='<span style="color:#4ade80;font-weight:900">'+faNum(n)+
+      ' هشدار پلن '+esc(assetOf(chart.symbol).base)+' ساخته شد.</span>';
   });
   box.querySelectorAll("[data-al-toggle]").forEach(function(b){
     b.addEventListener("click",function(){
@@ -7313,42 +7364,63 @@ function exitChartOverlay(fromPop){
   scheduleChartResize();
 }
 function exitRotate(){exitChartOverlay(false);}
-/* ---- HYPE plan explanation panel (inside the chart, info icon) ---- */
+/* ---- preset plan explanation panels (inside the chart, info icon) ---- */
+function planKeyOf(symbol){
+  return symbol==="HYPEUSDT"?"hype":symbol==="ZECUSDT"?"zec":null;
+}
 function syncPlanInfoBtn(){
   var b=$("planinfo-btn"),box=$("chart-info");if(!b)return;
-  var on=!!(box&&!box.hidden&&box.dataset.plan==="hype");
+  var key=planKeyOf(chart.symbol);
+  var on=!!(key&&box&&!box.hidden&&box.dataset.plan===key);
   b.classList.toggle("on",on);
   b.setAttribute("aria-pressed",String(on));
 }
-function hideHypePlan(){
+function hidePlanInfo(){
   var box=$("chart-info");
-  if(box&&box.dataset.plan==="hype"){box.hidden=true;box.dataset.plan="";}
+  if(box&&box.dataset.plan){box.hidden=true;box.dataset.plan="";}
   syncPlanInfoBtn();
 }
-function showHypePlan(){
-  var box=$("chart-info");if(!box)return;
-  box.innerHTML=
+var PLAN_LOCK_NOTE="سطح‌ها روی چارت رسم شده‌اند و قفل‌اند تا اتفاقی جابه‌جا نشوند؛ "+
+  "اگر خواستی جابه‌جایشان کنی، روی رسم بزن، از تنظیمات (چرخ‌دنده) قفل را باز کن و «تأیید» بزن.";
+function showPlanInfo(){
+  var box=$("chart-info"),key=planKeyOf(chart.symbol);
+  if(!box||!key)return;
+  var symbol=chart.symbol,base=assetOf(symbol).base,body;
+  if(key==="hype"){
+    body=
     '<div class="ci-head"><span class="ci-title">پلن HYPE — سقف ضعیف، پولبک یا شکست</span>'+
-    '<button type="button" class="ci-close" id="hype-plan-close" aria-label="بستن توضیح پلن">بستن</button></div>'+
-    '<p class="dim" style="margin-top:0">مبنا: قیمت <span dir="ltr" class="num">72.2</span> در ۱ ژانویهٔ ۲۰۲۷، از چارت ۴ ساعته و روزانه. سطح‌ها روی چارت رسم شده‌اند و مثل هر رسم دیگری قابل جابه‌جایی، ویرایش و حذف‌اند.</p>'+
+    '<button type="button" class="ci-close" id="plan-close" aria-label="بستن توضیح پلن">بستن</button></div>'+
+    '<p class="dim" style="margin-top:0">مبنا: قیمت <span dir="ltr" class="num">72.2</span> در ۱ ژانویهٔ ۲۰۲۷، از چارت ۴ ساعته و روزانه. '+PLAN_LOCK_NOTE+'</p>'+
     '<p><b>وضعیت:</b> بعد از جاروی کف تا حدود <span dir="ltr" class="num">60.8</span> قیمت سریع برگشت و <span dir="ltr">CHoCH</span> صعودی بالای <span dir="ltr" class="num">69.5</span> داد؛ جهت کوتاه‌مدت و روزانه هر دو صعودی‌اند، اما قیمت دقیقاً زیر سقف ضعیف <span dir="ltr" class="num">72.6</span> است و نقدینگی بالای آن جمع شده.</p>'+
     '<p><b style="color:#4ade80">سناریوی شکست:</b> بستن کندل ۴ ساعته بالای <span dir="ltr" class="num">72.6</span> راه را تا هدف اول <span dir="ltr" class="num">75</span> و بعد <span dir="ltr" class="num">77–80</span> باز می‌کند.</p>'+
     '<p><b style="color:#4ade80">سناریوی پولبک (ورود تمیزتر):</b> برگشت به ناحیهٔ سبز <span dir="ltr" class="num">69.5–70.5</span> با نشانهٔ برگشت؛ حد ضرر زیر <span dir="ltr" class="num">68.5</span>. خرید دقیقاً زیر سقف ضعیف تعقیبی است.</p>'+
     '<p><b style="color:#60a5fa">ناحیهٔ تقاضای بزرگ:</b> <span dir="ltr" class="num">60.5–65.5</span>؛ اگر اصلاح عمیق‌تر شد، واکنش قیمت آن‌جا مهم است.</p>'+
-    '<p><b style="color:#f87171">ابطال:</b> بستن ۴ ساعته زیر <span dir="ltr" class="num">67</span> ساختار کوتاه‌مدت را خراب می‌کند. ردشدن از <span dir="ltr" class="num">72.6</span> و برگشت زیر <span dir="ltr" class="num">70.5</span> یعنی اصلاح تا <span dir="ltr" class="num">68</span> و بعد ناحیهٔ تقاضا محتمل است.</p>'+
-    (hypePlanAlertsMissing().length
-      ?'<p style="margin:.6rem 0 0"><button type="button" class="al-hype" id="hype-plan-alerts" aria-label="افزودن هشدارهای قیمت پلن HYPE" style="margin:0">🔔 افزودن هشدارهای این پلن: ‏72.6 بالا · 70.5 پایین · 67 پایین</button></p>'
+    '<p><b style="color:#f87171">ابطال:</b> بستن ۴ ساعته زیر <span dir="ltr" class="num">67</span> ساختار کوتاه‌مدت را خراب می‌کند. ردشدن از <span dir="ltr" class="num">72.6</span> و برگشت زیر <span dir="ltr" class="num">70.5</span> یعنی اصلاح تا <span dir="ltr" class="num">68</span> و بعد ناحیهٔ تقاضا محتمل است.</p>';
+  }else{
+    body=
+    '<div class="ci-head"><span class="ci-title">پلن ZEC — تثبیت بالای عرضه یا برگشت به حمایت</span>'+
+    '<button type="button" class="ci-close" id="plan-close" aria-label="بستن توضیح پلن">بستن</button></div>'+
+    '<p class="dim" style="margin-top:0">مبنا: قیمت حدود <span dir="ltr" class="num">1035</span> در ۱ ژانویهٔ ۲۰۲۷ ساعت ۲۱:۰۷ کابل. '+PLAN_LOCK_NOTE+'</p>'+
+    '<p><b>وضعیت:</b> قیمت از ناحیهٔ عرضهٔ <span dir="ltr" class="num">1010–1040</span> عبور کرده و حجمش از بقیهٔ ارزهای اصلی بالاتر است؛ اما هنوز داخل لبهٔ بالایی همان عرضه است و تثبیت قطعی بالای <span dir="ltr" class="num">1040</span> ثابت نشده.</p>'+
+    '<p><b style="color:#4ade80">سناریوی ادامهٔ صعود:</b> فقط اگر کندل ۱ ساعته بالای <span dir="ltr" class="num">1040</span> ببندد و در پولبک همان سطح حمایت شود؛ هدف اول <span dir="ltr" class="num">1063</span> و بعد سقف ضعیف <span dir="ltr" class="num">1078</span> است. حد ضرر زیر حمایت <span dir="ltr" class="num">1013</span>.</p>'+
+    '<p><b style="color:#4ade80">سناریوی پولبک (ورود تمیزتر):</b> برگشت به حمایت <span dir="ltr" class="num">1013</span> و نشانهٔ برگشت در تایم پایین‌تر؛ خرید تعقیبی وسط ناحیهٔ عرضه نسبت سود به زیان خوبی ندارد.</p>'+
+    '<p><b style="color:#60a5fa">ناحیهٔ تقاضا:</b> <span dir="ltr" class="num">965–977</span>؛ اگر اصلاح عمیق‌تر شد، واکنش قیمت آن‌جا مهم است.</p>'+
+    '<p><b style="color:#f87171">ابطال:</b> برگشت زیر <span dir="ltr" class="num">1013</span> و بستن زیر <span dir="ltr" class="num">1000</span> یعنی شکست نامعتبر شده و راه تا ناحیهٔ تقاضای <span dir="ltr" class="num">965–977</span> باز می‌شود.</p>';
+  }
+  box.innerHTML=body+
+    (planAlertsMissing(symbol).length
+      ?'<p style="margin:.6rem 0 0"><button type="button" class="al-hype" id="plan-alerts" aria-label="افزودن هشدارهای قیمت پلن '+esc(base)+'" style="margin:0">🔔 افزودن هشدارهای این پلن: ‏'+planAlertsLabel(symbol)+'</button></p>'
       :'<p class="dim" style="margin:.6rem 0 0">🔔 هشدارهای این پلن ساخته شده‌اند؛ از دکمهٔ «هشدارها» بالای چارت می‌توانی خاموش یا حذفشان کنی.</p>')+
-    '<p class="dim" style="margin-bottom:0">پرپچوال نوسان بالایی دارد؛ حجم را کم نگه دار و حد ضرر مشخص داشته باش. این توضیح آموزشی است، سیگنال قطعی خرید یا فروش نیست.</p>';
-  box.dataset.plan="hype";
+    '<p class="dim" style="margin-bottom:0">نوسان این ارز بالاست؛ حجم را کم نگه دار و حد ضرر مشخص داشته باش. این توضیح آموزشی و مشروط به تأیید کندل است، سیگنال قطعی خرید یا فروش نیست.</p>';
+  box.dataset.plan=key;
   box.hidden=false;box.scrollTop=0;
   syncPlanInfoBtn();
-  $("hype-plan-close").addEventListener("click",hideHypePlan);
-  var hab=$("hype-plan-alerts");
+  $("plan-close").addEventListener("click",hidePlanInfo);
+  var hab=$("plan-alerts");
   if(hab)hab.addEventListener("click",function(){
-    addHypePlanAlerts();
-    showHypePlan();
-    alertToast("<b>🔔 هشدارهای پلن HYPE ساخته شد.</b><br>برای آمدن نوتیفیکیشن روی گوشی، از دکمهٔ «هشدارها» بالای چارت، نوتیفیکیشن را فعال کن.");
+    addPlanAlerts(symbol);
+    showPlanInfo();
+    alertToast("<b>🔔 هشدارهای پلن "+esc(base)+" ساخته شد.</b><br>برای آمدن نوتیفیکیشن روی گوشی، از دکمهٔ «هشدارها» بالای چارت، نوتیفیکیشن را فعال کن.");
   });
 }
 function bindChart(){
@@ -7827,9 +7899,9 @@ function bindChart(){
     syncRotateClass();scheduleChartResize();
   });
   $("planinfo-btn").addEventListener("click",function(){
-    var box=$("chart-info");
-    if(box&&!box.hidden&&box.dataset.plan==="hype")hideHypePlan();
-    else showHypePlan();
+    var box=$("chart-info"),key=planKeyOf(chart.symbol);
+    if(key&&box&&!box.hidden&&box.dataset.plan===key)hidePlanInfo();
+    else showPlanInfo();
   });
   $("mode-own").addEventListener("click",function(){setChartMode("own");});
   $("mode-tv").addEventListener("click",function(){setChartMode("tv");});

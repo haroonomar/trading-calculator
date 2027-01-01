@@ -582,7 +582,7 @@ footer a{color:var(--accent);font-weight:800}
   .chart-head{flex-direction:row;align-items:stretch;gap:.45rem;padding:.35rem .45rem}
   .chart-top{flex:0 1 27rem;min-width:0}
   .chart-menus{flex:1;display:flex;align-items:stretch}
-  .chart-menus-bar{flex:1;grid-template-columns:repeat(7,1fr)}
+  .chart-menus-bar{flex:1;grid-template-columns:repeat(8,1fr)}
   .chart-menus-bar button{height:3.1rem;min-height:3.1rem}
   .chartwrap canvas{height:auto}
 }
@@ -636,7 +636,7 @@ footer a{color:var(--accent);font-weight:800}
   .chart-head{flex-direction:row;align-items:stretch;gap:.5rem}
   .chart-top{flex:0 1 30rem;min-width:0}
   .chart-menus{flex:1;display:flex;align-items:stretch}
-  .chart-menus-bar{flex:1;grid-template-columns:repeat(7,1fr)}
+  .chart-menus-bar{flex:1;grid-template-columns:repeat(8,1fr)}
   .chart-menus-bar button{height:3.1rem;min-height:3.1rem;font-size:.86rem}
 }
 @media(max-width:380px){
@@ -828,12 +828,44 @@ table.mini th,table.mini td{padding:.55rem .2rem}
   .chart-head{flex-direction:row;align-items:stretch}
   .chart-top{flex:1 1 23rem;min-width:0}
   .chart-menus{flex:1.25 1 0;min-width:0;display:flex;align-items:stretch}
-  .chart-menus-bar{flex:1;grid-template-columns:repeat(7,minmax(0,1fr))}
+  .chart-menus-bar{flex:1;grid-template-columns:repeat(8,minmax(0,1fr))}
   .chart-menus-bar button{font-size:.72rem;gap:.15rem;padding:.25rem .05rem}
   .chart-menus-bar button svg{width:13px;height:13px}
 }
 @media(min-width:768px){
-  .chart-menus-bar{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .chart-menus-bar{grid-template-columns:repeat(8,minmax(0,1fr))}
+}
+/* ===== rotate-to-landscape + HYPE plan info =====
+   .rotated is the CSS fallback when orientation.lock is unavailable
+   (iOS Safari, in-app webviews): the whole chart is turned 90deg and
+   sized to the swapped viewport so it fills the phone sideways. */
+.chart-top{grid-template-columns:minmax(0,1fr) auto auto auto auto auto}
+.chart-top button.fsbtn.on{border-color:var(--accent);color:var(--accent);background:rgba(214,177,94,.14)}
+.chart-top button.fsbtn[hidden]{display:none}
+.chartwrap.rotated{position:fixed;top:50%;left:50%;width:100dvh;height:100dvw;transform:translate(-50%,-50%) rotate(90deg);z-index:95;border-radius:0;border:0}
+.chartwrap.rotated .chart-menu{width:min(390px,calc(100dvh - 1rem))}
+.al-form{display:grid;gap:.45rem;margin:.2rem 0 .6rem}
+.al-form .al-row{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.al-form input[type=text],.al-form input[type=number]{flex:1;min-width:7rem;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.5rem .6rem;min-height:2.6rem;font-weight:800;color:var(--text)}
+.al-cond{display:flex;gap:.35rem;flex:1}
+.al-cond button{flex:1;border:1px solid var(--border);background:var(--surface2);border-radius:10px;padding:.45rem .3rem;font-weight:900;font-size:.82rem;min-height:2.6rem;color:var(--dim);white-space:nowrap}
+.al-cond button.on{border-color:var(--accent);color:var(--accent);background:rgba(214,177,94,.12)}
+.al-add{border:0;border-radius:10px;padding:.55rem 1rem;font-weight:900;min-height:2.6rem;background:var(--accent);color:#171106}
+.al-hype{width:100%;border:1px solid rgba(22,199,132,.6);background:rgba(22,199,132,.10);color:#4ade80;border-radius:10px;padding:.55rem .6rem;font-weight:900;font-size:.85rem;min-height:2.6rem;margin-bottom:.55rem}
+#alert-toast{position:fixed;left:.6rem;right:.6rem;bottom:calc(.6rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:120;background:rgba(15,19,28,.98);border:1px solid var(--accent);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.65);padding:.7rem .85rem;line-height:1.85;font-size:.92rem;display:flex;gap:.6rem;align-items:flex-start}
+#alert-toast[hidden]{display:none}
+#alert-toast .at-text{flex:1;min-width:0}
+#alert-toast button{flex-shrink:0;border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:.25rem .8rem;font-weight:900;font-size:.8rem;min-height:2.2rem;color:var(--text)}
+@media(min-width:768px){#alert-toast{left:auto;width:min(430px,calc(100vw - 1.2rem))}}
+@media(max-width:640px){
+  .chart-top{gap:.2rem}
+  .chart-top .tfselect{width:3.05rem}
+  .chart-top .charttype{width:3.15rem}
+  .chart-top button.fsbtn{width:2.4rem}
+  /* with the plan-info icon present, the asset name wins the space;
+     the live price is still on the chart axis and in the note line */
+  .chartwrap.has-plan .ap-price{display:none}
+  .chartwrap.has-plan .ap-name{font-size:.92rem}
 }
 </style>
 
@@ -1003,6 +1035,8 @@ table.mini th,table.mini td{padding:.55rem .2rem}
             <option value="candles">کندلی</option><option value="line">خطی</option>
             <option value="area">ناحیه‌ای</option><option value="heikin">هیکن‌آشی</option>
           </select>
+          <button type="button" class="fsbtn" id="planinfo-btn" aria-label="توضیح پلن HYPE" aria-pressed="false" title="توضیح پلن" hidden></button>
+          <button type="button" class="fsbtn" id="rotatebtn" aria-label="چرخش افقی چارت" aria-pressed="false" title="افقی کردن چارت"></button>
           <button type="button" class="fsbtn" id="fsbtn" aria-label="تمام‌صفحه چارت" aria-pressed="false" title="تمام‌صفحه"></button>
         </div>
         <div class="chart-menus" id="chart-menus">
@@ -1014,6 +1048,7 @@ table.mini th,table.mini td{padding:.55rem .2rem}
             <button type="button" id="menu-levels-btn" aria-haspopup="true" aria-expanded="false" aria-controls="menu-levels" aria-label="لیست کشویی سطوح مهم قیمت"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg>سطوح مهم<span class="chev" aria-hidden="true">▾</span></button>
             <button type="button" id="menu-learn-btn" aria-haspopup="true" aria-expanded="false" aria-controls="menu-learn" aria-label="آموزش و توضیح مبنای هر بخش چارت"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>آموزش<span class="chev" aria-hidden="true">▾</span></button>
             <button type="button"  id="menu-settings-btn" aria-haspopup="true" aria-expanded="false" aria-controls="menu-settings" aria-label="تنظیمات چارت" title="تنظیمات چارت"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>تنظیمات<span class="chev" aria-hidden="true">▾</span></button>
+            <button type="button" id="menu-alerts-btn" aria-haspopup="true" aria-expanded="false" aria-controls="menu-alerts" aria-label="هشدارهای قیمت"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>هشدارها<span id="menu-alert-count"></span><span class="chev" aria-hidden="true">▾</span></button>
           </div>
           <div class="chart-menu" id="menu-sessions" hidden aria-label="سشن‌های معاملاتی و تنظیم نمایش روی چارت"></div>
           <div class="chart-menu" id="menu-positions" hidden aria-label="پوزیشن‌های لانگ و شورت این دارایی"></div>
@@ -1022,6 +1057,7 @@ table.mini th,table.mini td{padding:.55rem .2rem}
           <div class="chart-menu" id="menu-levels" hidden aria-label="سطوح مهم قیمت و روشن و خاموش کردن هر کدام"></div>
           <div class="chart-menu" id="menu-learn" hidden aria-label="توضیح هر بخش چارت و مبنای نمایش آن"></div>
           <div class="chart-menu" id="menu-settings" hidden aria-label="تنظیمات چارت"></div>
+          <div class="chart-menu" id="menu-alerts" hidden aria-label="هشدارهای قیمت و نوتیفیکیشن گوشی"></div>
         </div>
       </div>
       <div class="chart-stage">
@@ -1282,6 +1318,7 @@ table.mini th,table.mini td{padding:.55rem .2rem}
   </div>
 </footer>
 </main>
+<div id="alert-toast" hidden role="alert" aria-live="assertive"></div>
 <div class="assetsearch" id="assetsearch" hidden role="dialog" aria-modal="true" aria-label="انتخاب دارایی یا جستجو و افزودن ارز و جفت‌ارز جدید">
   <div class="as-panel">
     <div class="as-top">
@@ -1342,7 +1379,7 @@ function load(key,fallback){try{var r=localStorage.getItem(key);return r?JSON.pa
    futures contracts can differ (contract multiplier, min size, fees are
    percentage-based), so specs are labelled "verify in Gate". */
 var FIAT_CODES={USD:1,EUR:1,GBP:1,JPY:1,AUD:1,NZD:1,CAD:1,CHF:1,CNY:1,HKD:1,SGD:1};
-var CRYPTO_NAME_FA={BTC:"بیت‌کوین",ETH:"اتریوم",SOL:"سولانا",XRP:"ریپل",DOGE:"دوج‌کوین",ADA:"کاردانو",BNB:"بایننس کوین",LTC:"لایت‌کوین",TRX:"ترون",LINK:"چین‌لینک",SHIB:"شیبا اینو",TON:"تون‌کوین",AVAX:"آوالانچ",DOT:"پولکادات",NEAR:"نیر",UNI:"یونی‌سواپ",ATOM:"کازماس",FIL:"فایل‌کوین",APT:"آپتوس",ARB:"آربیتروم",OP:"آپتیمیزم",INJ:"اینجکتیو",SUI:"سوئی",SEI:"سی",TIA:"سلستیا",WLD:"ورلدکوین",PEPE:"پپه",XLM:"استلار",ETC:"اتریوم کلاسیک",BCH:"بیت‌کوین کش",HBAR:"هدرا",ICP:"اینترنت کامپیوتر",VET:"وی‌چین",MATIC:"پالیگان",POL:"پالیگان",AAVE:"آوه",MKR:"میکر",GRT:"گراف",SAND:"سندباکس",MANA:"دیسنترالند",AXS:"اکسی",FTM:"فانتوم",ALGO:"الگورند",XTZ:"تزوس",EOS:"ایاس",THETA:"تتا",FLOW:"فلو",KAVA:"کاوا",RUNE:"تورچین",IMX:"ایمیوتبل",STX:"استکس",LDO:"لیدو",CRV:"کرو",SNX:"سینتتیکس",COMP:"کامپاند","1INCH":"وان‌اینچ",ENJ:"انجین",CHZ:"چیلیز",ZIL:"زیلیکا",BAT:"بت",ZEC:"زی‌کش",DASH:"دش",NEO:"نئو",IOTA:"آیوتا",WAVES:"ویوز",KSM:"کوساما",QTUM:"کوانتوم",OMG:"اومیسه‌گو",ANKR:"انکر",CELO:"سلو",ONE:"هارمونی",HOT:"هولو",ONT:"آنتولوژی",IOST:"آی‌او‌اس‌تی",RVN:"ریون‌کوین",BTT:"بیت‌تورنت",DENT:"دنت",TEL:"تل‌کوین",VTHO:"وی‌تور توکن",XEC:"ای‌کش",KDA:"کادنا",ROSE:"اوسیس",GMT:"استپن",APE:"ایپ‌کوین",GAL:"گالا",LUNC:"ترا کلاسیک",LUNA:"ترا",USTC:"ترا دلار کلاسیک",FTT:"اف‌تی‌ایکس توکن",SRM:"سرم",RAY:"ریدیوم",ORCA:"اورکا",STEP:"استپ فایننس",COPE:"کوپ",MEDIA:"مدیا",SAMO:"ساموید",FIDA:"بونفیدا",ATLAS:"استار اطلس",POLIS:"پولیس",MAPS:"مپس",OXY:"اکسیژن",MNGO:"منگو",SLND:"سولند",LARIX:"لاریکس",PORT:"پورت فایننس",TULIP:"تولیپ",SBR:"سیبر",C98:"کوین۹۸",FOR:"فورتیوب",BEL:"بلا پروتکل",WAXP:"وکس",TLM:"ایلیان ورلدز",ALICE:"مای نبر آلیس",SUPER:"سوپرورس",COTI:"کوتی",DUSK:"داسک",WIN:"وین‌لینک"};
+var CRYPTO_NAME_FA={BTC:"بیت‌کوین",ETH:"اتریوم",SOL:"سولانا",XRP:"ریپل",DOGE:"دوج‌کوین",ADA:"کاردانو",BNB:"بایننس کوین",LTC:"لایت‌کوین",TRX:"ترون",LINK:"چین‌لینک",SHIB:"شیبا اینو",TON:"تون‌کوین",AVAX:"آوالانچ",DOT:"پولکادات",NEAR:"نیر",UNI:"یونی‌سواپ",ATOM:"کازماس",FIL:"فایل‌کوین",APT:"آپتوس",ARB:"آربیتروم",OP:"آپتیمیزم",INJ:"اینجکتیو",SUI:"سوئی",SEI:"سی",TIA:"سلستیا",WLD:"ورلدکوین",PEPE:"پپه",XLM:"استلار",ETC:"اتریوم کلاسیک",BCH:"بیت‌کوین کش",HBAR:"هدرا",ICP:"اینترنت کامپیوتر",VET:"وی‌چین",MATIC:"پالیگان",POL:"پالیگان",AAVE:"آوه",MKR:"میکر",GRT:"گراف",SAND:"سندباکس",MANA:"دیسنترالند",AXS:"اکسی",FTM:"فانتوم",ALGO:"الگورند",XTZ:"تزوس",EOS:"ایاس",THETA:"تتا",FLOW:"فلو",KAVA:"کاوا",RUNE:"تورچین",IMX:"ایمیوتبل",STX:"استکس",LDO:"لیدو",CRV:"کرو",SNX:"سینتتیکس",COMP:"کامپاند","1INCH":"وان‌اینچ",ENJ:"انجین",CHZ:"چیلیز",ZIL:"زیلیکا",BAT:"بت",ZEC:"زی‌کش",HYPE:"هایپرلیکوئید",DASH:"دش",NEO:"نئو",IOTA:"آیوتا",WAVES:"ویوز",KSM:"کوساما",QTUM:"کوانتوم",OMG:"اومیسه‌گو",ANKR:"انکر",CELO:"سلو",ONE:"هارمونی",HOT:"هولو",ONT:"آنتولوژی",IOST:"آی‌او‌اس‌تی",RVN:"ریون‌کوین",BTT:"بیت‌تورنت",DENT:"دنت",TEL:"تل‌کوین",VTHO:"وی‌تور توکن",XEC:"ای‌کش",KDA:"کادنا",ROSE:"اوسیس",GMT:"استپن",APE:"ایپ‌کوین",GAL:"گالا",LUNC:"ترا کلاسیک",LUNA:"ترا",USTC:"ترا دلار کلاسیک",FTT:"اف‌تی‌ایکس توکن",SRM:"سرم",RAY:"ریدیوم",ORCA:"اورکا",STEP:"استپ فایننس",COPE:"کوپ",MEDIA:"مدیا",SAMO:"ساموید",FIDA:"بونفیدا",ATLAS:"استار اطلس",POLIS:"پولیس",MAPS:"مپس",OXY:"اکسیژن",MNGO:"منگو",SLND:"سولند",LARIX:"لاریکس",PORT:"پورت فایننس",TULIP:"تولیپ",SBR:"سیبر",C98:"کوین۹۸",FOR:"فورتیوب",BEL:"بلا پروتکل",WAXP:"وکس",TLM:"ایلیان ورلدز",ALICE:"مای نبر آلیس",SUPER:"سوپرورس",COTI:"کوتی",DUSK:"داسک",WIN:"وین‌لینک"};
 function makeCryptoAsset(base,nameFa,color,decimals,pipSize,maxLeverage,maxLot){
   return{symbol:base+"USDT",base:base,quote:"USDT",nameFa:nameFa,color:color,unitFa:base,
     contractSize:1,pipSize:pipSize,decimals:decimals,commission:0,crypto:true,kind:"crypto",
@@ -1360,7 +1397,8 @@ makeCryptoAsset("ADA","کاردانو","#2563eb",4,0.0001,50,1000),
 makeCryptoAsset("BNB","بایننس کوین","#d9a406",2,0.01,50,50),
 makeCryptoAsset("LTC","لایت‌کوین","#345d9d",2,0.01,50,100),
 makeCryptoAsset("TRX","ترون","#eb0029",5,0.00001,50,10000),
-makeCryptoAsset("LINK","چین‌لینک","#2a5ada",3,0.001,50,1000)
+makeCryptoAsset("LINK","چین‌لینک","#2a5ada",3,0.001,50,1000),
+makeCryptoAsset("HYPE","هایپرلیکوئید","#0d9488",3,0.001,50,100)
 ].forEach(function(a){ASSETS.push(a);});
 
 var CUSTOM_ASSETS_KEY="gh-trade-custom-assets-v1";
@@ -1716,6 +1754,7 @@ function fetchPrices(){
     if(state.tab==="journal"&&!journalBusy())renderJournal();
     updateChartLiveCandle();
     demoOnPrices();
+    if(typeof checkPriceAlerts==="function")checkPriceAlerts();
   })
   .catch(function(e){state.diagnostics=[String(e&&e.message||e)];renderPrices();})
   .then(function(){state.fetching=false;$("refreshbtn").disabled=false;$("refreshbtn").textContent="تازه‌سازی";});
@@ -3361,11 +3400,14 @@ function defaultSettings(){return{
   favTools:[],drawingsLocked:false,drawingsHidden:false,
   /* position labels on the chart: pips only (default, small, right side),
      pips+price, or the full text; small/medium text size */
-  posLabel:"pips",posLabelSize:"small"};}
+  posLabel:"pips",posLabelSize:"small",
+  /* chart annotation labels (SMC/levels/sessions/indicators): short
+     codes in small pills by default so candles stay visible */
+  annoLabelSize:"small"};}
 function loadSettings(){
   var d=defaultSettings(),saved=load(SETTINGS_KEY,null);
   if(saved&&typeof saved==="object"){
-    ["sessionsOn","sessionDays","sessionOpacity","sessionLabels","sensitivity","magnet","posLabel","posLabelSize","chartType","logScale","drawingsLocked","drawingsHidden"].forEach(function(k){if(saved[k]!=null)d[k]=saved[k];});
+    ["sessionsOn","sessionDays","sessionOpacity","sessionLabels","sensitivity","magnet","posLabel","posLabelSize","annoLabelSize","chartType","logScale","drawingsLocked","drawingsHidden"].forEach(function(k){if(saved[k]!=null)d[k]=saved[k];});
     if(Array.isArray(saved.favTools))d.favTools=saved.favTools.filter(function(x){return typeof x==="string";}).slice(0,12);
     ["session","levels","smc","indicators"].forEach(function(g){if(saved[g])Object.keys(d[g]).forEach(function(k){if(saved[g][k]!=null)d[g][k]=!!saved[g][k];});});
     /* migrate the older grouped toggles to the per-item ones */
@@ -3388,6 +3430,7 @@ function loadSettings(){
   if([2,3,5].indexOf(d.sensitivity)<0)d.sensitivity=3;
   if(["pips","price","full"].indexOf(d.posLabel)<0)d.posLabel="pips";
   if(["small","medium"].indexOf(d.posLabelSize)<0)d.posLabelSize="small";
+  if(["small","medium","off"].indexOf(d.annoLabelSize)<0)d.annoLabelSize="small";
   if(["candles","line","area","heikin"].indexOf(d.chartType)<0)d.chartType="candles";
   d.logScale=!!d.logScale;d.drawingsLocked=!!d.drawingsLocked;d.drawingsHidden=!!d.drawingsHidden;
   d.sessionOpacity=clampNum(Number(d.sessionOpacity)||1,0.3,1.8);
@@ -3411,6 +3454,39 @@ function drawingsOf(){return chart.drawings[chart.symbol]||[];}
 function saveDrawings(){chart.drawings[chart.symbol]=drawingsOf();store(DRAW_KEY,chart.drawings);
   if(typeof refreshPositionsMenu==="function")refreshPositionsMenu();}
 function pushUndo(){chart.undoStack.push(JSON.stringify(drawingsOf()));if(chart.undoStack.length>50)chart.undoStack.shift();}
+/* ---- HYPE plan preset (seeded once; editable/deletable like any drawing,
+   never re-added after the user deletes it, never overwrites user drawings).
+   Levels from the owner's 4h/daily read at price 72.2 on 2027-01-01.
+   Short labels only, pinned to the right edge so candles stay clear. ---- */
+(function seedHypePlan(){
+  var FLAG="gh-trade-hype-plan-v1";
+  if(load(FLAG,false))return;
+  var t0=Date.UTC(2026,11,20),t1=Date.UTC(2027,2,1);
+  function line(id,price,color,dashed,label){
+    return{id:id,type:"hline",p1:{t:t0,price:price},p2:{t:t1,price:price},
+      color:color,width:2,dashed:!!dashed,lineStyle:dashed?"dashed":"solid",
+      label:label,labelSide:"right",textSize:10.5,priceLabels:false};
+  }
+  function zone(id,top,bottom,color,label,opacity){
+    return{id:id,type:"rect",p1:{t:t0,price:top},p2:{t:t1,price:bottom},
+      color:color,width:1.5,dashed:false,lineStyle:"solid",fillOpacity:opacity,
+      label:label,labelSide:"right",textSize:10.5,priceLabels:false};
+  }
+  var preset=[
+    line("hype-plan-weakhigh",72.6,"#ea3943",false,"Weak High 72.6"),
+    zone("hype-plan-entry",70.5,69.5,"#16c784","ورود پولبک 69.5–70.5",0.10),
+    zone("hype-plan-demand",65.5,60.5,"#3b82f6","تقاضا 60.5–65.5",0.08),
+    line("hype-plan-target1",75,"#16c784",true,"هدف 75"),
+    line("hype-plan-target2",77,"#16c784",true,"هدف 77"),
+    line("hype-plan-invalidate",67,"#ea3943",true,"ابطال 67")
+  ];
+  var existing=Array.isArray(chart.drawings.HYPEUSDT)?chart.drawings.HYPEUSDT:[];
+  var have={};existing.forEach(function(d){if(d&&d.id!=null)have[d.id]=1;});
+  preset.forEach(function(d){if(!have[d.id])existing.push(d);});
+  chart.drawings.HYPEUSDT=existing;
+  store(DRAW_KEY,chart.drawings);
+  store(FLAG,true);
+})();
 var TOOLS=[
 ["pan","جابه‌جایی چارت (دست)","M8 12V5.5a1.5 1.5 0 0 1 3 0V11m0-6.5v-1a1.5 1.5 0 0 1 3 0V11m0-6a1.5 1.5 0 0 1 3 0v7m0-4a1.5 1.5 0 0 1 3 0v5a7 7 0 0 1-7 7h-1c-2.5 0-4-1-5.5-3.5L4.6 13c-.5-1 .8-2 1.7-1.3L8 13"],
 ["trend","خط روند — دو ضربه یا بکش","M4 20L20 4M4 20h.01M20 4h.01"],
@@ -3562,6 +3638,8 @@ function renderToolbar(){
     b.setAttribute("aria-pressed",String(chart.tool===pair[1]));
   });
   $("fsbtn").innerHTML=toolIcon("M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5");
+  var rb=$("rotatebtn");if(rb)rb.innerHTML=toolIcon("M20 12a8 8 0 1 1-2.34-5.66M20 3v4h-4");
+  var pb=$("planinfo-btn");if(pb)pb.innerHTML='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8h.01"/></svg>';
   $("zoom-reset").innerHTML=toolIcon("M4 10a8 8 0 1 1 2 6M4 4v6h6");
 }
 var clearArm=false;
@@ -3635,6 +3713,11 @@ function renderChartNote(){
 }
 function syncChartAsset(){
   chart.symbol=state.symbol;
+  var planBtn=$("planinfo-btn");
+  if(planBtn)planBtn.hidden=chart.symbol!=="HYPEUSDT";
+  var wrapEl=$("chartwrap");
+  if(wrapEl)wrapEl.classList.toggle("has-plan",chart.symbol==="HYPEUSDT");
+  if(chart.symbol!=="HYPEUSDT"&&typeof hideHypePlan==="function")hideHypePlan();
   if(typeof renderAssetPick==="function")renderAssetPick();
   document.querySelectorAll("[data-casset]").forEach(function(b){b.addEventListener("click",function(){
     pickAsset(b.getAttribute("data-casset"));syncChartAsset();
@@ -4122,6 +4205,7 @@ function computeSMC(){
   out.trend=trend;
   breaks.slice(-6).forEach(function(b){
     out.lines.push({kind:b.label==="CHoCH"?"choch":"bos",x1:b.from,x2:b.to,price:b.price,label:b.label,
+      title:b.label==="CHoCH"?"CHoCH تغییر ساختار":"BOS شکست ساختار",
       color:b.dir>0?"#16c784":"#ea3943",term:b.label==="CHoCH"?"choch":"bos",
       detail:"مبنای این خط: "+(b.dir>0?"سقف سوئینگ":"کف سوئینگ")+" "+fmt(b.price,dec)+" در "+when(b.from)+
         " بود و کندل "+when(b.to)+" با بسته‌شدن "+fmt(c[b.to].c,dec)+" آن را "+(b.dir>0?"به بالا":"به پایین")+" شکست؛ شکست با بدنه حساب شده، نه فقط سایه."});
@@ -4133,7 +4217,7 @@ function computeSMC(){
         var broken=false;
         for(var m=j+1;m<c.length;m++){if(b.dir>0?c[m].c<cd.l:c[m].c>cd.h){broken=true;break;}}
         out.zones.push({kind:broken?"breaker":"ob",x1:j,x2:Math.min(c.length-1,j+40),top:cd.h,bottom:cd.l,
-          label:broken?"Breaker":"OB",term:broken?"breaker":"ob",
+          label:broken?"Breaker":"OB",title:broken?"Breaker بلاک برگشتی":"اوردر بلاک OB",term:broken?"breaker":"ob",
           detail:"مبنای این ناحیه: آخرین کندل "+(b.dir>0?"نزولی":"صعودی")+" قبل از حرکت شکست ساختار در "+when(j)+
             " است؛ سقف و کف همان کندل ("+fmt(cd.l,dec)+" تا "+fmt(cd.h,dec)+") مرز ناحیه‌اند."+
             (broken?" بعداً قیمت با بدنه از این بلاک رد شد، پس حالا Breaker است و در جهت مخالف عمل می‌کند.":""),
@@ -4156,12 +4240,12 @@ function computeSMC(){
     f.mitigated=mitigated;
   });
   fvgs.filter(function(f){return !f.mitigated;}).slice(-5).forEach(function(f){
-    out.zones.push({kind:"fvg",x1:f.x1,x2:Math.min(c.length-1,f.x1+40),top:f.top,bottom:f.bottom,label:"FVG",term:"fvg",color:f.color,
+    out.zones.push({kind:"fvg",x1:f.x1,x2:Math.min(c.length-1,f.x1+40),top:f.top,bottom:f.bottom,label:"FVG",title:"شکاف ارزش FVG",term:"fvg",color:f.color,
       detail:"مبنای این ناحیه: بین سایهٔ کندل اول و سومِ حرکت "+(f.dir>0?"صعودی":"نزولی")+" در "+when(f.x1)+
         " یک فضای خالی ("+fmt(f.bottom,dec)+" تا "+fmt(f.top,dec)+") مانده که هنوز کامل پر نشده است."});
   });
   fvgs.filter(function(f){return f.mitigated;}).slice(-3).forEach(function(f){
-    out.zones.push({kind:"mitigation",x1:f.x1,x2:Math.min(c.length-1,f.x1+40),top:f.top,bottom:f.bottom,label:"FVG پرشده",term:"mitigation",color:"rgba(154,163,181,",
+    out.zones.push({kind:"mitigation",x1:f.x1,x2:Math.min(c.length-1,f.x1+40),top:f.top,bottom:f.bottom,label:"FVG \u2713",title:"FVG پرشده (میتیگیشن)",term:"mitigation",color:"rgba(154,163,181,",
       detail:"این FVG در "+when(f.x1)+" ساخته شد ولی قیمت بعداً برگشت و آن را کامل پر کرد (میتیگیشن)؛ دیگر مثل ناحیهٔ تازه اعتبار ندارد."});
   });
   /* liquidity pools: near-equal swing highs/lows (EQH/EQL) plus the
@@ -4174,7 +4258,7 @@ function computeSMC(){
     for(var i3=1;i3<list.length;i3++){
       var p1=list[i3-1],p2=list[i3];
       if(Math.abs(p1.price-p2.price)/p1.price<0.0012)
-        liq.push({x1:p1.i,x2:p2.i,price:(p1.price+p2.price)/2,type:type,
+        liq.push({x1:p1.i,x2:p2.i,price:(p1.price+p2.price)/2,type:type,pool:type==="high"?"EQH":"EQL",
           detail:"مبنای این ناحیهٔ نقدینگی: دو "+(type==="high"?"سقف تقریباً برابر (EQH)":"کف تقریباً برابر (EQL)")+
             " در "+fmt(p1.price,dec)+" ("+when(p1.i)+") و "+fmt(p2.price,dec)+" ("+when(p2.i)+
             ")؛ اختلافشان کمتر از ۰٫۱۲٪ است، پس حد ضررها "+(type==="high"?"بالای":"پایین")+" این سطح جمع شده‌اند."});
@@ -4204,7 +4288,9 @@ function computeSMC(){
     }
     var taken=takenAt!=null;
     out.lines.push({kind:"liq",x1:l.x1,x2:taken?takenAt:c.length-1,price:l.price,taken:taken,
-      label:(l.pool?l.pool+" ":"")+(l.type==="high"?"نقدینگی بالا":"نقدینگی پایین")+(taken?" · گرفته‌شده":" · گرفته‌نشده"),
+      label:l.pool+(taken?" \u2713":""),
+      title:(l.pool==="BSL"?"نقدینگی خرید BSL":l.pool==="SSL"?"نقدینگی فروش SSL":
+        l.pool==="EQH"?"سقف‌های برابر EQH":"کف‌های برابر EQL")+(taken?" · گرفته‌شده":" · گرفته‌نشده"),
       term:"liquidity",color:taken?"#8a93a6":"#d6b15e",
       detail:l.detail+(taken?" این نقدینگی در "+when(takenAt)+" گرفته شد (قیمت از سطح رد شد)؛ دیگر آهن‌ربای تازه‌ای نیست."
         :" هنوز گرفته نشده است؛ قیمت اغلب اول به سمت چنین نقدینگیِ گرفته‌نشده‌ای می‌رود.")});
@@ -4225,7 +4311,7 @@ function computeSMC(){
       if((o.s.id==="london"||o.s.id==="newyork")&&t>=o.open&&t<o.open+2*3600000)judas=true;
     });
     out.sweeps.push({i:sw.i,type:sw.type,price:sw.price,judas:judas,
-      label:judas?"Judas":"Sweep",term:judas?"judas":"sweep",
+      label:judas?"Judas":"Sweep",title:judas?"Judas حرکت فریبنده":"Sweep جمع‌کردن نقدینگی",term:judas?"judas":"sweep",
       detail:"مبنای این نشانه: کندل "+when(sw.i)+" با سایه از "+(sw.type==="high"?"سقف سوئینگ":"کف سوئینگ")+" "+
         fmt(sw.level,dec)+" ("+when(sw.levelI)+") رد شد و تا "+fmt(sw.price,dec)+
         " رفت، ولی با بدنه برگشت داخل محدوده؛ یعنی حد ضررهای آن طرف جمع شدند."+
@@ -4248,10 +4334,10 @@ function computeSMC(){
 /* ICT kill zones (New York local time): Asia 20–24, London 02–05,
    New York 07–10, New York PM 13:30–16. Returned for [t0,t1]. */
 var KILLZONES=[
- {id:"asia",fa:"کیل‌زون آسیا",openH:20,openM:0,closeH:24,closeM:0,color:"167,139,250"},
- {id:"london",fa:"کیل‌زون لندن",openH:2,openM:0,closeH:5,closeM:0,color:"59,130,246"},
- {id:"ny",fa:"کیل‌زون نیویورک",openH:7,openM:0,closeH:10,closeM:0,color:"245,158,11"},
- {id:"nypm",fa:"کیل‌زون عصر نیویورک",openH:13,openM:30,closeH:16,closeM:0,color:"234,57,67"}];
+ {id:"asia",fa:"کیل‌زون آسیا",short:"آسیا KZ",openH:20,openM:0,closeH:24,closeM:0,color:"167,139,250"},
+ {id:"london",fa:"کیل‌زون لندن",short:"لندن KZ",openH:2,openM:0,closeH:5,closeM:0,color:"59,130,246"},
+ {id:"ny",fa:"کیل‌زون نیویورک",short:"نیویورک KZ",openH:7,openM:0,closeH:10,closeM:0,color:"245,158,11"},
+ {id:"nypm",fa:"کیل‌زون عصر نیویورک",short:"عصر نیویورک KZ",openH:13,openM:30,closeH:16,closeM:0,color:"234,57,67"}];
 function killZoneOccurrences(t0,t1){
   var out=[];
   KILLZONES.forEach(function(kz){
@@ -4302,10 +4388,10 @@ function computeLevels(){
           (function(dn){var g=groupHL(function(cd,i){return dayNums[i]===dn;});if(g){prevDay=g;prevDn=dn;}})(dnum);
         }
         if(prevDay){
-          if(lv.pdh)out.push({price:prevDay.hi,label:"PDH سقف روز قبل",color:"#d6b15e",term:"pdhl",dash:[8,4],
+          if(lv.pdh)out.push({price:prevDay.hi,label:"PDH",prio:90,title:"PDH سقف روز قبل",color:"#d6b15e",term:"pdhl",dash:[8,4],
             detail:"مبنای این خط: بالاترین قیمت روز معاملاتی قبل ("+dayLabel(prevDn)+" به وقت کابل) یعنی "+fmt(prevDay.hi,dec)+
               " است؛ بالای آن حد ضرر فروشنده‌ها جمع می‌شود، پس نقدینگی مهمی است."});
-          if(lv.pdl)out.push({price:prevDay.lo,label:"PDL کف روز قبل",color:"#d6b15e",term:"pdhl",dash:[8,4],
+          if(lv.pdl)out.push({price:prevDay.lo,label:"PDL",prio:90,title:"PDL کف روز قبل",color:"#d6b15e",term:"pdhl",dash:[8,4],
             detail:"مبنای این خط: پایین‌ترین قیمت روز معاملاتی قبل ("+dayLabel(prevDn)+" به وقت کابل) یعنی "+fmt(prevDay.lo,dec)+
               " است؛ پایین آن حد ضرر خریداران جمع می‌شود، پس نقدینگی مهمی است."});
         }
@@ -4318,9 +4404,9 @@ function computeLevels(){
             if(g){prevWeek=g;prevWs=start;}})(ws-w*7);
         }
         if(prevWeek){
-          if(lv.pwh)out.push({price:prevWeek.hi,label:"PWH سقف هفته قبل",color:"#a855f7",term:"pdhl",dash:[2,4],
+          if(lv.pwh)out.push({price:prevWeek.hi,label:"PWH",prio:86,title:"PWH سقف هفته قبل",color:"#a855f7",term:"pdhl",dash:[2,4],
             detail:"مبنای این خط: بالاترین قیمت هفتهٔ قبل (از "+dayLabel(prevWs)+" به وقت کابل) یعنی "+fmt(prevWeek.hi,dec)+" است؛ نقدینگی هفتگی بالای آن جمع می‌شود."});
-          if(lv.pwl)out.push({price:prevWeek.lo,label:"PWL کف هفته قبل",color:"#a855f7",term:"pdhl",dash:[2,4],
+          if(lv.pwl)out.push({price:prevWeek.lo,label:"PWL",prio:86,title:"PWL کف هفته قبل",color:"#a855f7",term:"pdhl",dash:[2,4],
             detail:"مبنای این خط: پایین‌ترین قیمت هفتهٔ قبل (از "+dayLabel(prevWs)+" به وقت کابل) یعنی "+fmt(prevWeek.lo,dec)+" است؛ نقدینگی هفتگی پایین آن جمع می‌شود."});
         }
       }
@@ -4335,9 +4421,9 @@ function computeLevels(){
         var g=groupHL(function(cd){return cd.t>=occ.open&&cd.t<occ.close;});
         if(g){
           var whenTxt=kabulHM(occ.open)+" تا "+kabulHM(occ.close)+" به وقت کابل";
-          if(lv.sessionH)out.push({price:g.hi,label:"سقف "+sess.short,color:sess.color,term:"sessionhl",dash:[5,4],x1t:occ.open,x2t:occ.close,
+          if(lv.sessionH)out.push({price:g.hi,label:sess.short+" \u2191",prio:70,title:"سقف سشن "+sess.fa,color:sess.color,term:"sessionhl",dash:[5,4],x1t:occ.open,x2t:occ.close,
             detail:"مبنای این خط: بالاترین قیمت آخرین سشن "+sess.fa+" ("+whenTxt+") یعنی "+fmt(g.hi,dec)+" است؛ بالای آن نقدینگی جمع می‌شود."});
-          if(lv.sessionL)out.push({price:g.lo,label:"کف "+sess.short,color:sess.color,term:"sessionhl",dash:[5,4],x1t:occ.open,x2t:occ.close,
+          if(lv.sessionL)out.push({price:g.lo,label:sess.short+" \u2193",prio:70,title:"کف سشن "+sess.fa,color:sess.color,term:"sessionhl",dash:[5,4],x1t:occ.open,x2t:occ.close,
             detail:"مبنای این خط: پایین‌ترین قیمت آخرین سشن "+sess.fa+" ("+whenTxt+") یعنی "+fmt(g.lo,dec)+" است؛ پایین آن نقدینگی جمع می‌شود."});
         }
       });
@@ -4346,9 +4432,9 @@ function computeLevels(){
       var sw=computeSMC().swings,lastHigh=null,lastLow=null;
       sw.forEach(function(x){if(x.type==="high")lastHigh=x;else lastLow=x;});
       var sens=chart.settings.sensitivity;
-      if(lv.swingH&&lastHigh)out.push({price:lastHigh.price,label:"سقف سوئینگ",color:"#93c5fd",term:"swing",dash:[6,4],x1i:lastHigh.i,
+      if(lv.swingH&&lastHigh)out.push({price:lastHigh.price,label:"سوئینگ \u2191",prio:68,title:"سقف سوئینگ",color:"#93c5fd",term:"swing",dash:[6,4],x1i:lastHigh.i,
         detail:"مبنای این خط: آخرین سقف سوئینگ؛ کندلی که سقفش از "+faNum(sens)+" کندل قبل و بعدش بالاتر است ("+fmt(lastHigh.price,dec)+"). شکستش با بدنه یعنی BOS صعودی."});
-      if(lv.swingL&&lastLow)out.push({price:lastLow.price,label:"کف سوئینگ",color:"#93c5fd",term:"swing",dash:[6,4],x1i:lastLow.i,
+      if(lv.swingL&&lastLow)out.push({price:lastLow.price,label:"سوئینگ \u2193",prio:68,title:"کف سوئینگ",color:"#93c5fd",term:"swing",dash:[6,4],x1i:lastLow.i,
         detail:"مبنای این خط: آخرین کف سوئینگ؛ کندلی که کفش از "+faNum(sens)+" کندل قبل و بعدش پایین‌تر است ("+fmt(lastLow.price,dec)+"). شکستش با بدنه یعنی BOS نزولی."});
     }
     levelsCache={key:key,val:out.slice()};
@@ -4360,7 +4446,7 @@ function computeLevels(){
       [1,2,2.5,5,10].forEach(function(m){if(Math.abs(m*pow-rawStep)<Math.abs(step-rawStep))step=m*pow;});
       var startP=Math.ceil(plot.min/step)*step;
       for(var rp=startP;rp<=plot.max&&out.length<40;rp+=step){
-        out.push({price:rp,label:"عدد رُند",color:"rgba(154,163,181,.8)",term:"round",dash:[1,5],round:true,
+        out.push({price:rp,label:"",title:"عدد رُند",color:"rgba(154,163,181,.8)",term:"round",dash:[1,5],round:true,
           detail:"مبنای این خط: عدد رُند "+fmt(rp,dec)+" است؛ معامله‌گران سفارش و حد ضرر را زیاد روی عددهای رُند می‌گذارند، پس آنجا واکنش و نقدینگی بیشتر است."});
       }
     }
@@ -4373,33 +4459,105 @@ function resizeChart(){
   var wrap=$("chartwrap"),rect=wrap.getBoundingClientRect();
   var head=wrap.querySelector(".chart-head");
   var headH=head?head.offsetHeight:0;
+  /* CSS-rotated landscape: layout viewport is the swapped screen size */
+  var rot=wrap.classList.contains("rotated");
+  var vw=rot?window.innerHeight:window.innerWidth;
+  var vh=rot?window.innerWidth:window.innerHeight;
   /* big chart area: most of the phone screen in portrait, and in
      landscape the chart fills the whole screen height under its bar */
   var base;
-  if(window.innerWidth>window.innerHeight)
-    base=Math.max(280,window.innerHeight-headH-6);
-  else if(window.innerWidth<=640)
-    base=Math.round(Math.min(Math.max(window.innerHeight*0.74,500),860));
+  if(vw>vh)
+    base=Math.max(280,vh-headH-6);
+  else if(vw<=640)
+    base=Math.round(Math.min(Math.max(vh*0.74,500),860));
   else
-    base=Math.round(Math.min(Math.max(window.innerHeight*0.72,560),900));
-  var h=wrap.classList.contains("fs")?Math.max(240,window.innerHeight-headH):base;
+    base=Math.round(Math.min(Math.max(vh*0.72,560),900));
+  var h=(wrap.classList.contains("fs")||rot)?Math.max(240,vh-headH):base;
   var dpr=window.devicePixelRatio||1;
-  cv.width=Math.max(1,Math.round(rect.width*dpr));cv.height=Math.round(h*dpr);
+  var layoutW=wrap.clientWidth||rect.width;
+  cv.width=Math.max(1,Math.round(layoutW*dpr));cv.height=Math.round(h*dpr);
   cv.style.height=h+"px";
-  plot.w=rect.width;plot.h=h;
+  plot.w=layoutW;plot.h=h;
   drawChart();
+}
+/* ---- compact annotation labels ----
+   Every SMC/level/session/kill-zone/indicator label is QUEUED while
+   the chart is drawn, then flushed once, most important first, as a
+   small semi-transparent pill at the edge of its zone/line. A label
+   that would overlap an already-placed one tries a few nearby spots
+   and is hidden if none is free, so labels never cover each other or
+   bury the candles; the full Persian explanation stays one tap away
+   on the line/zone itself. The left ~68px is kept clear because the
+   drawing toolbar floats there. */
+function annoLabelPx(){
+  var v=chart.settings&&chart.settings.annoLabelSize;
+  return v==="off"?0:v==="medium"?11:9;
+}
+function queueAnno(text,x,y,color,prio,anchor){
+  if(!text||!annoLabelPx())return;
+  if(!chart._annoLabels)chart._annoLabels=[];
+  chart._annoLabels.push({text:text,x:x,y:y,color:color,prio:prio||50,
+    anchor:anchor||"center",seq:chart._annoLabels.length});
+}
+function flushAnnoLabels(ctx,pw,ph){
+  var list=chart._annoLabels||[];chart._annoLabels=[];
+  var fs=annoLabelPx();if(!fs||!list.length)return;
+  /* zoomed far out the chart is crowded: keep only important labels */
+  var minPrio=chart.view.count>240?75:chart.view.count>150?55:0;
+  list=list.filter(function(L){return L.prio>=minPrio&&L.y>-14&&L.y<ph+14;});
+  list.sort(function(a,b){return b.prio-a.prio||b.x-a.x||b.seq-a.seq;});
+  var maxLabels=pw<420?16:26,placed=[],drawn=0;
+  ctx.font="800 "+fs+"px Vazirmatn, Tahoma, sans-serif";ctx.textAlign="center";
+  list.forEach(function(L){
+    if(drawn>=maxLabels)return;
+    var w=ctx.measureText(L.text).width+10,h=fs+6;
+    var cx0=L.anchor==="left"?L.x+w/2:L.anchor==="right"?L.x-w/2:L.x;
+    var minCx=pw<200?w/2+2:68+w/2;
+    var cands=[[cx0,L.y],[cx0,L.y-h-3],[cx0,L.y+h+3],
+               [cx0-w-4,L.y],[cx0+w+4,L.y],
+               [cx0,L.y-2*(h+3)],[cx0,L.y+2*(h+3)]];
+    for(var ci=0;ci<cands.length;ci++){
+      var cx=clampNum(cands[ci][0],minCx,Math.max(minCx,pw-w/2-3));
+      var cy=clampNum(cands[ci][1],h/2+2,Math.max(h/2+2,ph-h/2-2));
+      var box={x1:cx-w/2-2,x2:cx+w/2+2,y1:cy-h/2-2,y2:cy+h/2+2},hit=false;
+      for(var pi=0;pi<placed.length;pi++){
+        var q=placed[pi];
+        if(box.x1<q.x2&&box.x2>q.x1&&box.y1<q.y2&&box.y2>q.y1){hit=true;break;}
+      }
+      if(hit)continue;
+      placed.push(box);drawn++;
+      ctx.beginPath();
+      if(ctx.roundRect)ctx.roundRect(cx-w/2,cy-h/2,w,h,h/2);
+      else ctx.rect(cx-w/2,cy-h/2,w,h);
+      ctx.fillStyle="rgba(13,17,25,.62)";ctx.fill();
+      ctx.globalAlpha=0.45;ctx.strokeStyle=L.color;ctx.lineWidth=1;ctx.stroke();
+      ctx.globalAlpha=1;ctx.fillStyle=L.color;
+      ctx.fillText(L.text,cx,cy+fs/2-2);
+      break;
+    }
+  });
 }
 function drawSessions(ctx,r,pw,ph){
   var t0=Math.max(timeOfIndex(r.start),sessionCutoff()),t1=timeOfIndex(r.end);
   if(!(t1>t0))return;
   var op=chart.settings.sessionOpacity;
-  sessionOccurrences(t0,t1).forEach(function(o){
+  var occs=sessionOccurrences(t0,t1);
+  /* name each session once (its latest wide range in view), not on
+     every day's range, so the top of the chart stays clear */
+  var lastLabel={};
+  occs.forEach(function(o,oi){
+    if(!sessionEnabled(o.s.id)||o.close<=t0)return;
+    var lx1=Math.max(0,xOfIndex(indexOfTime(Math.max(o.open,t0)),r));
+    var lx2=Math.min(pw,xOfIndex(indexOfTime(o.close),r));
+    if(lx2-lx1>18)lastLabel[o.s.id]=oi;
+  });
+  occs.forEach(function(o,oi){
     if(!sessionEnabled(o.s.id))return;
     if(o.close<=t0)return;
     var x1=xOfIndex(indexOfTime(Math.max(o.open,t0)),r),x2=xOfIndex(indexOfTime(o.close),r);
     if(x2<0||x1>pw)return;
     var bx1=Math.max(0,x1),bx2=Math.min(pw,x2);
-    ctx.fillStyle="rgba("+o.s.rgb+","+(0.085*op).toFixed(3)+")";ctx.fillRect(bx1,0,bx2-bx1,ph);
+    ctx.fillStyle="rgba("+o.s.rgb+","+(0.06*op).toFixed(3)+")";ctx.fillRect(bx1,0,bx2-bx1,ph);
     ctx.strokeStyle="rgba("+o.s.rgb+","+Math.min(0.85,0.5*op).toFixed(3)+")";ctx.lineWidth=1;ctx.setLineDash([3,4]);
     [x1,x2].forEach(function(x){
       if(x>0&&x<pw){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,ph);ctx.stroke();}
@@ -4407,16 +4565,10 @@ function drawSessions(ctx,r,pw,ph){
     ctx.setLineDash([]);
     /* label at the top of the range; rows staggered per session so
        overlapping sessions (e.g. London+New York) stay readable */
-    if(chart.settings.sessionLabels&&bx2-bx1>18){
+    if(chart.settings.sessionLabels&&bx2-bx1>18&&lastLabel[o.s.id]===oi){
       var idx=SESSIONS.indexOf(o.s);
-      ctx.font="800 10px Vazirmatn, Tahoma, sans-serif";
-      var label=o.s.short,tw=ctx.measureText(label).width;
-      var cx=clampNum((bx1+bx2)/2,tw/2+8,Math.max(tw/2+8,pw-tw/2-8));
-      var y=13+idx*15;
-      ctx.fillStyle="rgba(13,17,25,.72)";
-      ctx.fillRect(cx-tw/2-5,y-10,tw+10,14);
-      ctx.fillStyle=o.s.color;ctx.textAlign="center";
-      ctx.fillText(label,cx,y+1);
+      var y=11+idx*16;
+      queueAnno(o.s.short,bx1+3,y,o.s.color,30,"left");
       chart._featureHits.push({x1:bx1,x2:bx2,y:y,y1:0,y2:ph,prio:3,term:"session",title:"سشن "+o.s.fa,
         text:"مبنای این محدودهٔ رنگی: ساعت کاری بازار "+o.s.fa+" از "+kabulHM(o.open)+" تا "+kabulHM(o.close)+" به وقت کابل است (با ساعت تابستانی آن منطقه خودکار جابه‌جا می‌شود). در این ساعت معامله‌گران آن منطقه فعال‌اند و نقدینگی و نوسان بیشتر است."});
     }
@@ -4436,45 +4588,41 @@ function indLine(ctx,series,r,iStart,iEnd,yFn,color,width,dash){
   return points;
 }
 function indLabel(ctx,text,x,y,color,pw,ph){
-  ctx.font="800 10.5px Vazirmatn, Tahoma, sans-serif";
-  var tw=ctx.measureText(text).width;
-  var lx=clampNum(x-tw-8,50,Math.max(50,pw-tw-8)),ly=clampNum(y,12,ph-6);
-  ctx.fillStyle="rgba(13,17,25,.82)";ctx.fillRect(lx-4,ly-11,tw+8,15);
-  ctx.fillStyle=color;ctx.textAlign="left";ctx.fillText(text,lx,ly);
+  queueAnno(text,x-4,y,color,50,"right");
 }
 function drawOverlayIndicators(ctx,r,pw,ph,iStart,iEnd,a,data){
   var ind=chart.settings.indicators,pr=chart.settings.indParams,last=chart.candles[chart.candles.length-1];
   function rel(v){return last&&v!=null?(last.c>=v?"قیمت فعلی بالای آن است":"قیمت فعلی پایین آن است"):"";}
-  function overlay(series,label,color,term,detail,dash){
+  function overlay(series,label,short,color,term,detail,dash){
     if(!series)return;
     var pts=indLine(ctx,series,r,iStart,iEnd,yOfPrice,color,1.7,dash);
     var v=lastVal(series);
     if(pts.length&&v!=null){
       var p=pts[pts.length-1];
-      indLabel(ctx,label+" "+fmt(v,a.decimals),p.x,p.y-8,color,pw,ph);
+      indLabel(ctx,short,p.x,p.y-9,color,pw,ph);
       chart._featureHits.push({points:pts,term:term,title:label+" · "+fmt(v,a.decimals),
         text:detail+" مقدار فعلی "+fmt(v,a.decimals)+" و "+rel(v)+".",prio:1});
     }
   }
   if(ind.bb&&data.bb){
     /* shaded band between the two outer bands */
-    ctx.fillStyle="rgba(59,130,246,.08)";ctx.beginPath();var started=false;
+    ctx.fillStyle="rgba(59,130,246,.05)";ctx.beginPath();var started=false;
     for(var i=iStart;i<=iEnd;i++){if(data.bb.up[i]==null)continue;
       var x=xOfIndex(i,r);if(!started){ctx.moveTo(x,yOfPrice(data.bb.up[i]));started=true;}
       else ctx.lineTo(x,yOfPrice(data.bb.up[i]));}
     for(var j=iEnd;j>=iStart;j--){if(data.bb.lo[j]==null)continue;ctx.lineTo(xOfIndex(j,r),yOfPrice(data.bb.lo[j]));}
     ctx.closePath();ctx.fill();
-    overlay(data.bb.up,"BB بالا","#93c5fd","bb","مبنای این خط: میانگین "+faNum(pr.bb)+" کندل آخر به‌علاوهٔ "+pr.bbMult+" برابر انحراف معیار قیمت در همان بازه است.");
-    overlay(data.bb.mid,"BB وسط","rgba(147,197,253,.75)","bb","مبنای این خط: میانگین سادهٔ "+faNum(pr.bb)+" کندل آخر (خط وسط بولینگر) است.");
-    overlay(data.bb.lo,"BB پایین","#93c5fd","bb","مبنای این خط: میانگین "+faNum(pr.bb)+" کندل آخر منهای "+pr.bbMult+" برابر انحراف معیار قیمت در همان بازه است.");
+    overlay(data.bb.up,"BB بالا","BB H","#93c5fd","bb","مبنای این خط: میانگین "+faNum(pr.bb)+" کندل آخر به‌علاوهٔ "+pr.bbMult+" برابر انحراف معیار قیمت در همان بازه است.");
+    overlay(data.bb.mid,"BB وسط","BB M","rgba(147,197,253,.75)","bb","مبنای این خط: میانگین سادهٔ "+faNum(pr.bb)+" کندل آخر (خط وسط بولینگر) است.");
+    overlay(data.bb.lo,"BB پایین","BB L","#93c5fd","bb","مبنای این خط: میانگین "+faNum(pr.bb)+" کندل آخر منهای "+pr.bbMult+" برابر انحراف معیار قیمت در همان بازه است.");
   }
-  if(ind.ema20)overlay(data.ema20,"EMA 20","#38bdf8","ema","مبنای این خط: میانگین نمایی قیمت بسته‌شدن ۲۰ کندل آخر است؛ به کندل‌های تازه وزن بیشتری می‌دهد، پس سریع‌تر از میانگین ساده واکنش نشان می‌دهد.");
-  if(ind.ema50)overlay(data.ema50,"EMA 50","#f59e0b","ema","مبنای این خط: میانگین نمایی قیمت بسته‌شدن ۵۰ کندل آخر است و روند میان‌مدت را نشان می‌دهد.");
-  if(ind.ema200)overlay(data.ema200,"EMA 200","#e879f9","ema","مبنای این خط: میانگین نمایی قیمت بسته‌شدن ۲۰۰ کندل آخر است و جهت روند بلندمدت را نشان می‌دهد.");
-  if(ind.sma)overlay(data.sma,"SMA "+pr.sma,"#a3e635","sma","مبنای این خط: میانگین سادهٔ قیمت بسته‌شدن "+faNum(pr.sma)+" کندل آخر است؛ همهٔ کندل‌های بازه وزن برابر دارند.");
+  if(ind.ema20)overlay(data.ema20,"EMA 20","EMA20","#38bdf8","ema","مبنای این خط: میانگین نمایی قیمت بسته‌شدن ۲۰ کندل آخر است؛ به کندل‌های تازه وزن بیشتری می‌دهد، پس سریع‌تر از میانگین ساده واکنش نشان می‌دهد.");
+  if(ind.ema50)overlay(data.ema50,"EMA 50","EMA50","#f59e0b","ema","مبنای این خط: میانگین نمایی قیمت بسته‌شدن ۵۰ کندل آخر است و روند میان‌مدت را نشان می‌دهد.");
+  if(ind.ema200)overlay(data.ema200,"EMA 200","EMA200","#e879f9","ema","مبنای این خط: میانگین نمایی قیمت بسته‌شدن ۲۰۰ کندل آخر است و جهت روند بلندمدت را نشان می‌دهد.");
+  if(ind.sma)overlay(data.sma,"SMA "+pr.sma,"SMA"+pr.sma,"#a3e635","sma","مبنای این خط: میانگین سادهٔ قیمت بسته‌شدن "+faNum(pr.sma)+" کندل آخر است؛ همهٔ کندل‌های بازه وزن برابر دارند.");
   if(ind.vwap){
-    if(data.hasVolume)overlay(data.vwap,"VWAP","#facc15","vwap","مبنای این خط: میانگین قیمت امروز به وقت کابل، وزن‌داده‌شده با حجم معاملهٔ هر کندل است و هر روز از نو حساب می‌شود.",[6,4]);
-    else indLabel(ctx,"VWAP: حجم در داده نیست",pw,26,"#facc15",pw,ph);
+    if(data.hasVolume)overlay(data.vwap,"VWAP","VWAP","#facc15","vwap","مبنای این خط: میانگین قیمت امروز به وقت کابل، وزن‌داده‌شده با حجم معاملهٔ هر کندل است و هر روز از نو حساب می‌شود.",[6,4]);
+    else indLabel(ctx,"VWAP",pw,26,"#facc15",pw,ph);
   }
 }
 function fmtVol(v){
@@ -4509,17 +4657,17 @@ function drawSubPanels(ctx,r,pw,ph,totalPh,iStart,iEnd,a,data){
       });
     }
     function head(label,color){
-      ctx.font="800 11px Vazirmatn, Tahoma, sans-serif";ctx.textAlign="left";
+      ctx.font="800 10px Vazirmatn, Tahoma, sans-serif";ctx.textAlign="left";
       var tw=ctx.measureText(label).width;
-      ctx.fillStyle="rgba(13,17,25,.82)";ctx.fillRect(48,y0+3,tw+10,16);
-      ctx.fillStyle=color;ctx.fillText(label,53,y0+15);
+      ctx.fillStyle="rgba(13,17,25,.55)";ctx.fillRect(70,y0+3,tw+10,15);
+      ctx.fillStyle=color;ctx.fillText(label,75,y0+14);
     }
     function hit(term,title,text){
       chart._featureHits.push({x1:0,x2:pw,y:(y0+y1)/2,y1:y0,y2:y1,term:term,title:title,text:text,prio:2});
     }
     if(kind==="volume"){
       var vmax=0;for(var i=iStart;i<=iEnd;i++)vmax=Math.max(vmax,chart.candles[i].v||0);
-      head("حجم Volume"+(data.hasVolume?" · آخرین "+fmtVol(chart.candles[chart.candles.length-1].v||0):""),"#9aa3b5");
+      head("Volume"+(data.hasVolume?" · "+fmtVol(chart.candles[chart.candles.length-1].v||0):""),"#9aa3b5");
       if(!data.hasVolume||!(vmax>0)){
         ctx.fillStyle="#9aa3b5";ctx.font="700 12px Vazirmatn, Tahoma, sans-serif";ctx.textAlign="center";
         ctx.fillText("حجم در دادهٔ این منبع نیست",pw/2,(y0+y1)/2+4);
@@ -4546,7 +4694,7 @@ function drawSubPanels(ctx,r,pw,ph,totalPh,iStart,iEnd,a,data){
       guides(yFn2,[20,80]);
       indLine(ctx,data.stoch.k,r,iStart,iEnd,yFn2,"#38bdf8",1.7);
       indLine(ctx,data.stoch.d,r,iStart,iEnd,yFn2,"#f59e0b",1.4);
-      head("Stochastic "+pr.stochK+","+pr.stochD+(kv!=null?" · %K "+fmt(kv,1)+" · %D "+fmt(dv,1):""),"#38bdf8");
+      head("Stoch "+pr.stochK+","+pr.stochD+(kv!=null?" · %K "+fmt(kv,1)+" · %D "+fmt(dv,1):""),"#38bdf8");
       hit("stoch","Stochastic "+pr.stochK+","+pr.stochD,
         "مبنای این خط‌ها: جای قیمت بسته‌شدن نسبت به بالاترین و پایین‌ترین "+faNum(pr.stochK)+" کندل آخر (%K) و میانگین "+faNum(pr.stochD)+" کندلی آن (%D). بالای ۸۰ خرید افراطی و پایین ۲۰ فروش افراطی است.");
     }else if(kind==="macd"){
@@ -4606,7 +4754,7 @@ function drawChart(){
   var panels=activePanels(),totalPh=plot.h-plot.timeH;
   plot.mainH=totalPh-panels.length*panelHeight(plot.h);
   var r=computeScale(),pw=plot.w-plot.axisW,ph=plot.mainH;
-  chart._featureHits=[];chart._levelPrices=[];
+  chart._featureHits=[];chart._levelPrices=[];chart._annoLabels=[];
   var indData=computeIndicators();
   updateGoLatest();
   /* clip candles/drawings to the plot area so panning past the edges never
@@ -4638,38 +4786,41 @@ function drawChart(){
   /* ICT kill zones (same day-range limit as sessions, to stay clean) */
   if(chart.smc.killzone){
     var kzT0=Math.max(timeOfIndex(r.start),sessionCutoff()),kzT1=timeOfIndex(r.end);
-    if(kzT1>kzT0)killZoneOccurrences(kzT0,kzT1).forEach(function(o){
+    if(kzT1>kzT0){
+      var kzOccs=killZoneOccurrences(kzT0,kzT1),kzLast={};
+      kzOccs.forEach(function(o,oi){
+        var lx1=Math.max(0,xOfIndex(indexOfTime(Math.max(o.open,kzT0)),r));
+        var lx2=Math.min(pw,xOfIndex(indexOfTime(o.close),r));
+        if(lx2-lx1>34)kzLast[o.kz.id]=oi;
+      });
+      kzOccs.forEach(function(o,oi){
       var kx1=Math.max(0,xOfIndex(indexOfTime(Math.max(o.open,kzT0)),r));
       var kx2=Math.min(pw,xOfIndex(indexOfTime(o.close),r));
       if(kx2<0||kx1>pw||kx2-kx1<3)return;
-      ctx.fillStyle="rgba("+o.kz.color+",.13)";ctx.fillRect(kx1,0,kx2-kx1,ph);
+      ctx.fillStyle="rgba("+o.kz.color+",.07)";ctx.fillRect(kx1,0,kx2-kx1,ph);
       ctx.strokeStyle="rgba("+o.kz.color+",.65)";ctx.lineWidth=1;ctx.setLineDash([2,3]);
       [kx1,kx2].forEach(function(x){if(x>0&&x<pw){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,ph);ctx.stroke();}});
       ctx.setLineDash([]);
-      if(kx2-kx1>34){
-        ctx.font="800 10px Vazirmatn, Tahoma, sans-serif";ctx.textAlign="center";
-        var kl=o.kz.fa,ktw=ctx.measureText(kl).width;
-        var kcx=clampNum((kx1+kx2)/2,ktw/2+6,Math.max(ktw/2+6,pw-ktw/2-6));
-        ctx.fillStyle="rgba(13,17,25,.78)";ctx.fillRect(kcx-ktw/2-5,ph-24,ktw+10,15);
-        ctx.fillStyle="rgb("+o.kz.color+")";ctx.fillText(kl,kcx,ph-13);
+      if(kx2-kx1>34&&kzLast[o.kz.id]===oi){
+        queueAnno(o.kz.short,kx1+3,ph-11,"rgb("+o.kz.color+")",35,"left");
         chart._featureHits.push({x1:kx1,x2:kx2,y:ph-17,y1:0,y2:ph,prio:3,term:"killzone",title:o.kz.fa,
           text:"مبنای این محدوده: "+o.kz.fa+" در روش ICT ساعت ثابتی به وقت نیویورک است که اینجا "+kabulHM(o.open)+" تا "+kabulHM(o.close)+" به وقت کابل می‌شود. ساعت‌هایی که پول هوشمند معمولاً حرکت اصلی را شروع می‌کند؛ ورودها را بیشتر در این بازه‌ها برنامه‌ریزی کن."});
       }
-    });
+      });
+    }
   }
   /* premium / discount dealing range */
   if(chart.smc.premium&&smc.premium){
     var pr=smc.premium,px1=Math.max(0,xOfIndex(pr.x1,r));
     var yTop=yOfPrice(pr.top),yEq=yOfPrice(pr.eq),yBot=yOfPrice(pr.bottom);
-    ctx.fillStyle="rgba(234,57,67,.07)";ctx.fillRect(px1,Math.max(0,yTop),pw-px1,Math.max(0,Math.min(ph,yEq)-Math.max(0,yTop)));
-    ctx.fillStyle="rgba(22,199,132,.07)";ctx.fillRect(px1,Math.max(0,yEq),pw-px1,Math.max(0,Math.min(ph,yBot)-Math.max(0,yEq)));
+    ctx.fillStyle="rgba(234,57,67,.045)";ctx.fillRect(px1,Math.max(0,yTop),pw-px1,Math.max(0,Math.min(ph,yEq)-Math.max(0,yTop)));
+    ctx.fillStyle="rgba(22,199,132,.045)";ctx.fillRect(px1,Math.max(0,yEq),pw-px1,Math.max(0,Math.min(ph,yBot)-Math.max(0,yEq)));
     ctx.strokeStyle="rgba(245,240,230,.55)";ctx.setLineDash([7,5]);ctx.lineWidth=1.2;
     if(yEq>0&&yEq<ph){ctx.beginPath();ctx.moveTo(px1,yEq);ctx.lineTo(pw,yEq);ctx.stroke();}
     ctx.setLineDash([]);
-    ctx.font="800 11px Vazirmatn, Tahoma, sans-serif";ctx.textAlign="left";
-    if(yTop>-10&&yEq>16){ctx.fillStyle="#f87171";ctx.fillText("Premium گران",px1+8,clampNum((yTop+yEq)/2+4,14,ph-4));}
-    if(yBot<ph+10&&yEq<ph-16){ctx.fillStyle="#4ade80";ctx.fillText("Discount ارزان",px1+8,clampNum((yEq+yBot)/2+4,14,ph-4));}
-    if(yEq>0&&yEq<ph){ctx.fillStyle="#f5f0e6";ctx.fillText("EQ 50%",px1+8,yEq-6);
+    if(yTop>-10&&yEq>16)queueAnno("Premium",px1+3,clampNum(yTop+10,10,ph-10),"#f87171",40,"left");
+    if(yBot<ph+10&&yEq<ph-16)queueAnno("Discount",px1+3,clampNum(yBot-10,10,ph-10),"#4ade80",40,"left");
+    if(yEq>0&&yEq<ph){queueAnno("EQ",px1+3,yEq-10,"#f5f0e6",45,"left");
       chart._featureHits.push({x1:px1,x2:pw,y:yEq,y1:Math.max(0,yTop),y2:Math.min(ph,yBot),prio:2,term:"premium",title:"Premium / Discount",text:pr.detail});}
   }
   /* SMC zones under candles */
@@ -4677,13 +4828,12 @@ function drawChart(){
     if((z.kind==="ob"&&!chart.smc.ob)||(z.kind==="fvg"&&!chart.smc.fvg)||(z.kind==="breaker"&&!chart.smc.breaker)||(z.kind==="mitigation"&&!chart.smc.mitigation))return;
     var x1=xOfIndex(z.x1,r),x2=xOfIndex(z.x2,r),y1=yOfPrice(z.top),y2=yOfPrice(z.bottom);
     if(x2<0||x1>pw)return;
-    ctx.fillStyle=z.color+"0.13)";ctx.fillRect(x1,y1,x2-x1,Math.max(2,y2-y1));
-    ctx.strokeStyle=z.color+"0.45)";ctx.strokeRect(x1,y1,x2-x1,Math.max(2,y2-y1));
-    ctx.fillStyle=z.color+"0.95)";ctx.font="800 11px Vazirmatn, Tahoma, sans-serif";ctx.textAlign="center";
-    ctx.fillText(z.label,clampNum((x1+x2)/2,24,Math.max(24,pw-24)),clampNum((y1+y2)/2+4,14,ph-4));
+    ctx.fillStyle=z.color+"0.07)";ctx.fillRect(x1,y1,x2-x1,Math.max(2,y2-y1));
+    ctx.strokeStyle=z.color+"0.35)";ctx.strokeRect(x1,y1,x2-x1,Math.max(2,y2-y1));
+    queueAnno(z.label,Math.max(0,x1)+3,clampNum(y1+9,9,ph-9),z.color+"0.95)",84,"left");
     chart._featureHits.push({x1:Math.max(0,x1),x2:Math.min(pw,x2),y:clampNum((y1+y2)/2,0,ph),
       y1:Math.min(y1,y2),y2:Math.max(y1,y2),prio:2,term:z.term||"ob",text:z.detail,
-      title:z.label+" · "+fmt(z.bottom,a.decimals)+" تا "+fmt(z.top,a.decimals)});
+      title:(z.title||z.label)+" · "+fmt(z.bottom,a.decimals)+" تا "+fmt(z.top,a.decimals)});
   });
   /* price series: candles / Heikin Ashi / line / area */
   var spacing=pw/chart.view.count,bodyW=clampNum(spacing*0.65,1,36);
@@ -4740,19 +4890,15 @@ function drawChart(){
     if(x2<0||x1>pw)return;
     if(l.kind==="liq"){
       /* liquidity pool: a shaded band, gold while untaken, grey once taken */
-      ctx.fillStyle=l.taken?"rgba(138,147,166,.10)":"rgba(214,177,94,.16)";
-      ctx.fillRect(Math.max(0,x1),y-7,Math.min(pw,x2)-Math.max(0,x1),14);
+      ctx.fillStyle=l.taken?"rgba(138,147,166,.05)":"rgba(214,177,94,.08)";
+      ctx.fillRect(Math.max(0,x1),y-5,Math.min(pw,x2)-Math.max(0,x1),10);
     }
     ctx.strokeStyle=l.color;ctx.lineWidth=l.kind==="liq"?1.6:1.2;ctx.setLineDash(l.kind==="liq"?[5,4]:[]);
     ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x2,y);ctx.stroke();ctx.setLineDash([]);
-    ctx.font="800 11px Vazirmatn, Tahoma, sans-serif";ctx.textAlign="center";
-    if(y>-6&&y<ph+14){
-      var ltw=ctx.measureText(l.label).width,lcx=clampNum((x1+x2)/2,ltw/2+8,Math.max(ltw/2+8,pw-ltw/2-8));
-      ctx.fillStyle="rgba(13,17,25,.82)";ctx.fillRect(lcx-ltw/2-5,y-24,ltw+10,16);
-      ctx.fillStyle=l.color;ctx.fillText(l.label,lcx,y-12);
-    }
+    if(y>-6&&y<ph+14)
+      queueAnno(l.label,Math.min(pw-3,x2),y-10,l.color,l.kind==="liq"?90:85,"right");
     if(y>0&&y<ph)chart._featureHits.push({x1:Math.max(0,x1),x2:Math.min(pw,x2),y:y,prio:1,term:l.term||"bos",text:l.detail,
-      title:l.label+" · "+fmt(l.price,a.decimals)});
+      title:(l.title||l.label)+" · "+fmt(l.price,a.decimals)});
   });
   /* liquidity sweep / Judas markers */
   if(chart.smc.sweep)smc.sweeps.forEach(function(sw){
@@ -4764,9 +4910,8 @@ function drawChart(){
     if(above){ctx.moveTo(sx,sy-14);ctx.lineTo(sx-6,sy-24);ctx.lineTo(sx+6,sy-24);}
     else{ctx.moveTo(sx,sy+14);ctx.lineTo(sx-6,sy+24);ctx.lineTo(sx+6,sy+24);}
     ctx.closePath();ctx.fill();
-    ctx.font="800 10px Vazirmatn, Tahoma, sans-serif";ctx.textAlign="center";
-    ctx.fillText(sw.label,clampNum(sx,26,Math.max(26,pw-26)),above?sy-28:sy+38);
-    chart._featureHits.push({x1:sx-16,x2:sx+16,y:sy,prio:1,term:sw.term,text:sw.detail,title:sw.label+" · "+fmt(sw.price,a.decimals)});
+    queueAnno(sw.label,sx,above?sy-32:sy+32,sw.judas?"#f59e0b":"#d6b15e",85,"center");
+    chart._featureHits.push({x1:sx-16,x2:sx+16,y:sy,prio:1,term:sw.term,text:sw.detail,title:(sw.title||sw.label)+" · "+fmt(sw.price,a.decimals)});
   });
   /* important highs/lows: PDH/PDL, PWH/PWL, session & swing H/L, round numbers */
   computeLevels().forEach(function(lv){
@@ -4779,14 +4924,12 @@ function drawChart(){
     if(lx2-lx1<8)lx2=pw;
     ctx.strokeStyle=lv.color;ctx.lineWidth=lv.round?1:1.4;ctx.setLineDash(lv.dash||[]);
     ctx.beginPath();ctx.moveTo(lx1,y);ctx.lineTo(lx2,y);ctx.stroke();ctx.setLineDash([]);
-    var txt=lv.label+" "+fmt(lv.price,a.decimals);
-    ctx.font="800 10.5px Vazirmatn, Tahoma, sans-serif";
-    var tw=ctx.measureText(txt).width;
-    var tx=clampNum(lx2-tw-14,4,Math.max(4,pw-tw-14));
-    ctx.fillStyle="rgba(13,17,25,.82)";ctx.fillRect(tx-4,y-19,tw+8,15);
-    ctx.fillStyle=lv.color;ctx.textAlign="left";ctx.fillText(txt,tx,y-8);
+    var txt=(lv.title||lv.label)+" "+fmt(lv.price,a.decimals);
+    if(lv.label)queueAnno(lv.label,Math.min(pw-3,lx2),y-10,lv.color,lv.prio||88,"right");
     chart._featureHits.push({x1:lx1,x2:lx2,y:y,prio:1,term:lv.term||"pdhl",text:lv.detail,title:txt});
   });
+  /* annotation pills on top of candles/lines, under user drawings */
+  flushAnnoLabels(ctx,pw,ph);
   /* last price line */
   var last=chart.candles[chart.candles.length-1],ly=last?yOfPrice(last.c):-1;
   if(last&&ly>0&&ly<ph){
@@ -5119,7 +5262,7 @@ function drawOne(ctx,d,r,selected){
     var fx1=Math.min(p1.x,p2.x),fx2=Math.max(p1.x,p2.x,p1.x+70);
     if(d.extend==="left"||d.extend==="both")fx1=0;
     if(d.extend==="right"||d.extend==="both")fx2=pw;
-    ctx.font="800 10.5px Vazirmatn, Tahoma, sans-serif";ctx.textAlign="left";
+    ctx.font="800 9.5px Vazirmatn, Tahoma, sans-serif";ctx.textAlign="left";
     fibLevelsOf(d).forEach(function(L){
       if(!L.on)return;
       var pr=d.p1.price+(d.p2.price-d.p1.price)*L.v,fy=yOfPrice(pr);
@@ -5127,8 +5270,12 @@ function drawOne(ctx,d,r,selected){
       ctx.lineWidth=Math.max(1,(d.width||2)*0.75);
       ctx.setLineDash(lineDashOf(d));
       ctx.beginPath();ctx.moveTo(fx1,fy);ctx.lineTo(fx2,fy);ctx.stroke();ctx.setLineDash([]);
+      var fibTxt=fibPct(L.v)+(d.priceLabels===false?"":"  "+fmt(pr,a.decimals));
+      var fibX=Math.max(70,fx1+4);
+      ctx.fillStyle="rgba(13,17,25,.55)";
+      ctx.fillRect(fibX-3,fy-12,ctx.measureText(fibTxt).width+6,13);
       ctx.fillStyle=L.color;
-      ctx.fillText(fibPct(L.v)+(d.priceLabels===false?"":"  "+fmt(pr,a.decimals)),fx1+4,fy-3);
+      ctx.fillText(fibTxt,fibX,fy-3);
     });
     ctx.strokeStyle="#787b86";ctx.lineWidth=1;ctx.setLineDash([3,4]);
     ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();ctx.setLineDash([]);
@@ -5173,9 +5320,11 @@ function drawOne(ctx,d,r,selected){
     var labelPx=d.textSize||12;
     ctx.font="800 "+labelPx+"px Vazirmatn, Tahoma, sans-serif";
     var tw=ctx.measureText(label).width;
-    var lx=d.type==="hline"?8:Math.max(4,Math.min(pw-tw-12,(p1.x+p2.x)/2-tw/2));
+    var lx=d.labelSide==="right"?Math.max(4,pw-tw-10)
+      :d.type==="hline"?8:Math.max(4,Math.min(pw-tw-12,(p1.x+p2.x)/2-tw/2));
     var ly=d.type==="text"?p1.y-8:Math.min(p1.y,p2.y)-10;
     if(d.type==="rect")ly=(p1.y+p2.y)/2+4;
+    if(d.labelSide==="right"&&d.type==="hline")ly=p1.y+4;
     ctx.globalAlpha=0.88;ctx.fillStyle="#12161f";
     ctx.fillRect(lx-5,ly-labelPx-2,tw+10,labelPx+8);ctx.globalAlpha=1;
     ctx.fillStyle=d.color||"#d6b15e";ctx.textAlign="left";ctx.fillText(label,lx,ly+1);
@@ -5759,7 +5908,8 @@ function paintChartMenus(){
   [["sessions","menu-sessions-btn","menu-sessions"],["positions","menu-positions-btn","menu-positions"],
    ["indicators","menu-indicators-btn","menu-indicators"],["algo","menu-algo-btn","menu-algo"],
    ["levels","menu-levels-btn","menu-levels"],["learn","menu-learn-btn","menu-learn"],
-   ["settings","menu-settings-btn","menu-settings"]].forEach(function(p){
+   ["settings","menu-settings-btn","menu-settings"],
+   ["alerts","menu-alerts-btn","menu-alerts"]].forEach(function(p){
     var on=chartMenuOpen===p[0],btn=$(p[1]),panel=$(p[2]);
     if(btn){btn.classList.toggle("on",on);btn.setAttribute("aria-expanded",String(on));}
     if(!panel)return;
@@ -5780,6 +5930,7 @@ function openChartMenu(name){
   else if(name==="levels")renderLevelsMenu();
   else if(name==="learn")renderLearnMenu();
   else if(name==="settings")renderSettingsMenu();
+  else if(name==="alerts")renderAlertsMenu();
   paintChartMenus();
   /* Android back closes the dropdown instead of leaving the page */
   if(!chartMenuPushed){try{history.pushState({chartMenu:1},"");chartMenuPushed=true;}catch(e){}}
@@ -6183,6 +6334,13 @@ function renderSettingsMenu(){
     '<p class="cm-subhead" style="margin-top:0">برچسب پوزیشن روی چارت</p>'+
     posLabelSettingsHtml()+
     '<p class="cm-note">پیش‌فرض فقط پیپ TP و SL با متن کوچک در سمت راست خط‌ها دیده می‌شود تا فضای معامله گرفته نشود؛ اطلاعات کامل در منوی تنظیمات خود پوزیشن است (روی پوزیشن بزن، بعد دکمهٔ دندانه‌دار تنظیمات).</p>'+
+    '<p class="cm-subhead">برچسب‌های چارت (SMC و سطوح)</p>'+
+    '<div class="cm-seg" role="group" aria-label="اندازهٔ برچسب‌های چارت">'+
+    [["small","کوچک"],["medium","متوسط"],["off","خاموش"]].map(function(p){
+      var on=(st.annoLabelSize||"small")===p[0];
+      return '<button type="button" data-set-annolabel="'+p[0]+'" aria-pressed="'+on+'" class="'+(on?"on":"")+'">'+p[1]+'</button>';
+    }).join("")+'</div>'+
+    '<p class="cm-note">روی چارت فقط نام کوتاه (SSL، BSL، OB، FVG، PDH…) با متن کوچک کنار لبهٔ ناحیه یا خط دیده می‌شود تا دید کندل‌ها گرفته نشود؛ روی هر خط یا ناحیه بزن تا توضیح کامل فارسی‌اش باز شود. برچسب‌های شلوغ و کم‌اهمیت خودکار پنهان می‌شوند.</p>'+
     '<p class="cm-subhead">نوع چارت</p><div class="cm-seg" role="group" aria-label="نوع چارت">'+
     [["candles","کندلی"],["line","خطی"],["area","ناحیه‌ای"],["heikin","هیکن‌آشی"]].map(function(p){
       var on=(st.chartType||"candles")===p[0];
@@ -6212,6 +6370,11 @@ function renderSettingsMenu(){
     saveSettings();renderChartSettings();renderSettingsMenu();
     if(chart.mode==="own")drawChart();
   });});
+  box.querySelectorAll("[data-set-annolabel]").forEach(function(b){b.addEventListener("click",function(){
+    chart.settings.annoLabelSize=b.getAttribute("data-set-annolabel");
+    saveSettings();renderChartSettings();renderSettingsMenu();
+    if(chart.mode==="own")drawChart();
+  });});
   box.querySelectorAll("[data-set-charttype]").forEach(function(b){b.addEventListener("click",function(){
     chart.settings.chartType=b.getAttribute("data-set-charttype");
     saveSettings();syncChartTypeUi();renderSettingsMenu();
@@ -6237,11 +6400,249 @@ function renderSettingsMenu(){
     if(chart.mode==="own")drawChart();
   });
 }
+/* ================= price alerts + phone notifications =================
+   Alerts persist in this browser (localStorage). They are checked on
+   every live price refresh (8s while the page is visible). There is no
+   server push: a notification can only fire while the site/app is open
+   (or the installed PWA is running) — the panel says so honestly.
+   Crossing logic: an alert fires when the price crosses its level in
+   the chosen direction since the last seen price; then it switches
+   itself off so it never spams. Re-enabling re-arms from the current
+   price. */
+var ALERTS_KEY="gh-trade-price-alerts-v1";
+var priceAlerts=(function(){
+  var saved=load(ALERTS_KEY,[]);
+  if(!Array.isArray(saved))return[];
+  return saved.filter(function(a){
+    return a&&typeof a.symbol==="string"&&isFinite(Number(a.price))&&Number(a.price)>0&&
+      (a.cond==="up"||a.cond==="down");
+  }).map(function(a){
+    return{id:a.id!=null?a.id:Date.now()+Math.random(),symbol:a.symbol,
+      price:Number(a.price),cond:a.cond,note:String(a.note||"").slice(0,80),
+      enabled:a.enabled!==false,createdAt:a.createdAt||null,
+      lastPrice:isFinite(Number(a.lastPrice))?Number(a.lastPrice):null,
+      triggeredAt:a.triggeredAt||null};
+  });
+})();
+function savePriceAlerts(){store(ALERTS_KEY,priceAlerts);syncAlertBadge();}
+function syncAlertBadge(){
+  var el=$("menu-alert-count");if(!el)return;
+  var n=priceAlerts.filter(function(a){return a.enabled;}).length;
+  el.textContent=n?" ("+faNum(n)+")":"";
+}
+function alertExists(symbol,price,cond){
+  return priceAlerts.some(function(a){
+    return a.symbol===symbol&&a.cond===cond&&Math.abs(a.price-price)<1e-9;
+  });
+}
+function addPriceAlert(symbol,price,cond,note){
+  price=Number(price);
+  if(!symbol||!(price>0)||(cond!=="up"&&cond!=="down"))return null;
+  if(alertExists(symbol,price,cond))return null;
+  var q=state.quotes[symbol];
+  var a={id:Date.now()+Math.floor(Math.random()*1000),symbol:symbol,price:price,
+    cond:cond,note:String(note||"").slice(0,80),enabled:true,
+    createdAt:new Date().toISOString(),
+    lastPrice:q&&q.price!=null?q.price:null,triggeredAt:null};
+  priceAlerts.unshift(a);savePriceAlerts();
+  return a;
+}
+var HYPE_PLAN_ALERTS=[
+  {price:72.6,cond:"up",note:"شکست سقف ضعیف HYPE"},
+  {price:70.5,cond:"down",note:"برگشت به ناحیهٔ ورود پولبک HYPE"},
+  {price:67,cond:"down",note:"ابطال پلن HYPE"}
+];
+function hypePlanAlertsMissing(){
+  return HYPE_PLAN_ALERTS.filter(function(h){
+    return !alertExists("HYPEUSDT",h.price,h.cond);
+  });
+}
+function addHypePlanAlerts(){
+  var added=0;
+  HYPE_PLAN_ALERTS.forEach(function(h){
+    if(addPriceAlert("HYPEUSDT",h.price,h.cond,h.note))added++;
+  });
+  return added;
+}
+function alertToast(html){
+  var box=$("alert-toast");if(!box)return;
+  box.innerHTML='<span class="at-text">'+html+'</span>'+
+    '<button type="button" id="alert-toast-close" aria-label="بستن هشدار">بستن</button>';
+  box.hidden=false;
+  $("alert-toast-close").addEventListener("click",function(){box.hidden=true;});
+  clearTimeout(alertToast._t);
+  alertToast._t=setTimeout(function(){box.hidden=true;},12000);
+}
+function fireAlertNotification(title,body,tag){
+  if(!("Notification" in window)||Notification.permission!=="granted")return;
+  var opts={body:body,tag:tag,dir:"rtl",lang:"fa",
+    icon:"data:image/png;base64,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",badge:"data:image/png;base64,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"};
+  try{
+    if(navigator.serviceWorker&&navigator.serviceWorker.ready){
+      navigator.serviceWorker.ready.then(function(reg){
+        return reg.showNotification(title,opts);
+      }).catch(function(){try{new Notification(title,opts);}catch(e){}});
+    }else new Notification(title,opts);
+  }catch(e){}
+}
+function checkPriceAlerts(){
+  var changed=false,fired=false;
+  priceAlerts.forEach(function(a){
+    if(!a.enabled)return;
+    var q=state.quotes[a.symbol];
+    if(!q||q.price==null||q.stale)return; /* live prices only */
+    var now=q.price,prev=a.lastPrice;
+    a.lastPrice=now;changed=true;
+    if(prev==null)return; /* first sighting only arms the alert */
+    var hit=a.cond==="up"?(prev<a.price&&now>=a.price)
+                          :(prev>a.price&&now<=a.price);
+    if(!hit)return;
+    a.enabled=false;a.triggeredAt=new Date().toISOString();fired=true;
+    var asset=assetOf(a.symbol);
+    var title="هشدار قیمت "+asset.nameFa+" ("+a.symbol+")";
+    var body="قیمت به "+fmt(a.price,asset.decimals)+" رسید"+
+      (a.cond==="up"?" (عبور به بالا ▲)":" (عبور به پایین ▼)")+
+      " · قیمت الآن "+fmt(now,asset.decimals)+(a.note?" · "+a.note:"");
+    alertToast("<b>🔔 "+esc(title)+"</b><br>"+esc(body));
+    fireAlertNotification(title,body,"price-alert-"+a.id);
+    if(typeof navigator!=="undefined"&&navigator.vibrate){
+      try{navigator.vibrate([120,60,120]);}catch(e){}
+    }
+  });
+  if(changed)savePriceAlerts();
+  if(fired&&chartMenuOpen==="alerts")renderAlertsMenu();
+}
+function notifState(){
+  if(!("Notification" in window))return"unsupported";
+  return Notification.permission; /* default | granted | denied */
+}
+function renderAlertsMenu(){
+  var box=$("menu-alerts");if(!box)return;
+  var a=assetOf(chart.symbol),q=state.quotes[a.symbol];
+  var cur=q&&q.price!=null?q.price:null;
+  var ns=notifState();
+  var notifHtml;
+  if(ns==="granted")
+    notifHtml='<p class="cm-note" style="margin-top:0"><b style="color:#4ade80">نوتیفیکیشن گوشی روشن است.</b> وقتی قیمت به سطح هشدار برسد، روی گوشی پیام می‌آید.</p>';
+  else if(ns==="denied")
+    notifHtml='<p class="cm-note" style="margin-top:0"><b class="red">نوتیفیکیشن در مرورگر مسدود است.</b> از تنظیمات مرورگر/سایت، اجازهٔ نوتیفیکیشن را فعال کن؛ تا آن وقت هشدار فقط داخل همین صفحه نشان داده می‌شود.</p>';
+  else if(ns==="unsupported")
+    notifHtml='<p class="cm-note" style="margin-top:0">این مرورگر نوتیفیکیشن گوشی را پشتیبانی نمی‌کند؛ هشدار فقط داخل همین صفحه نشان داده می‌شود. برای نوتیفیکیشن، سایت را با دکمهٔ «نصب برنامه» روی صفحهٔ اصلی گوشی نصب کن.</p>';
+  else
+    notifHtml='<button type="button" class="cm-master" id="al-notif-btn" aria-label="فعال کردن نوتیفیکیشن گوشی برای هشدار قیمت">فعال کردن نوتیفیکیشن گوشی</button>'+
+      '<p class="cm-note">با زدن این دکمه، مرورگر اجازهٔ فرستادن نوتیفیکیشن روی گوشی را می‌خواهد؛ فقط برای همین هشدارهای قیمت است.</p>';
+  var hypeBtn=(chart.symbol==="HYPEUSDT"&&hypePlanAlertsMissing().length)
+    ?'<button type="button" class="al-hype" id="al-hype-btn" aria-label="افزودن هر سه هشدار پلن HYPE">+ افزودن هشدارهای پلن HYPE: ‏72.6 بالا · 70.5 پایین · 67 پایین</button>'
+    :"";
+  var rows=priceAlerts.length?priceAlerts.map(function(al){
+    var asset=assetOf(al.symbol),lq=state.quotes[al.symbol];
+    var dist=lq&&lq.price!=null&&!lq.stale
+      ?' · فاصله تا سطح: <span dir="ltr" class="num">'+fmt(Math.abs(al.price-lq.price),asset.decimals)+'</span>'
+      :"";
+    var stat=al.enabled
+      ?'<span style="color:#4ade80;font-weight:900">● فعال</span>'
+      :(al.triggeredAt
+        ?'<span class="gold" style="font-weight:900">رسید · '+kabulDateTime(al.triggeredAt)+' کابل</span>'
+        :'<span class="dim" style="font-weight:900">خاموش</span>');
+    return '<div class="cm-row'+(al.enabled?"":" off")+'">'+
+      '<div class="cm-info"><div class="cm-name">'+esc(asset.nameFa)+
+      ' <span class="sen">'+al.symbol+'</span></div>'+
+      '<div class="cm-stat">'+(al.cond==="up"?'عبور به بالا ▲ از ':'عبور به پایین ▼ از ')+
+      '<span dir="ltr" class="num" style="font-weight:900">'+fmt(al.price,asset.decimals)+'</span>'+
+      dist+'<br>'+stat+(al.note?' · '+esc(al.note):"")+'</div></div>'+
+      '<button type="button" class="cm-toggle'+(al.enabled?" on":"")+'" data-al-toggle="'+al.id+'" aria-pressed="'+al.enabled+'" aria-label="'+(al.enabled?"خاموش کردن":"فعال کردن دوبارهٔ")+' هشدار '+al.symbol+' در '+al.price+'">'+(al.enabled?"خاموش کن":(al.triggeredAt?"دوباره فعال کن":"روشن کن"))+'</button>'+
+      '<button type="button" class="cm-toggle" data-al-del="'+al.id+'" aria-label="حذف هشدار '+al.symbol+' در '+al.price+'" style="color:var(--red);border-color:rgba(234,57,67,.6)">حذف</button></div>';
+  }).join("")
+  :'<div class="cm-empty">هنوز هشداری نساخته‌ای.<br>قیمت و جهت عبور را انتخاب کن تا وقتی قیمت به آن سطح رسید، خبرت کنم.</div>';
+  box.innerHTML=
+    '<div class="cm-head"><b>هشدارهای قیمت</b><span class="small dim">'+esc(a.nameFa)+' · قیمت الآن '+
+    (cur!=null?'<span dir="ltr" class="num">'+fmt(cur,a.decimals)+'</span>':"—")+
+    '</span><button type="button" class="cm-close" data-cm-close aria-label="بستن این پنل">بستن ✕</button></div>'+
+    notifHtml+hypeBtn+
+    '<form class="al-form" id="al-form">'+
+      '<div class="al-row"><input type="number" id="al-price" inputmode="decimal" step="any" min="0" dir="ltr" style="text-align:left" placeholder="قیمت هشدار" aria-label="قیمت هشدار برای '+esc(a.nameFa)+'" value="'+(cur!=null?cur:"")+'"></div>'+
+      '<div class="al-row"><span class="al-cond" role="group" aria-label="جهت عبور قیمت">'+
+        '<button type="button" id="al-cond-up" aria-pressed="true" class="on">عبور به بالا ▲</button>'+
+        '<button type="button" id="al-cond-down" aria-pressed="false">عبور به پایین ▼</button></span></div>'+
+      '<div class="al-row"><input type="text" id="al-note" maxlength="80" placeholder="یادداشت (اختیاری)؛ مثلاً شکست سقف" aria-label="یادداشت هشدار">'+
+      '<button type="submit" class="al-add" aria-label="ساختن هشدار قیمت برای '+esc(a.nameFa)+'">ساختن هشدار</button></div>'+
+      '<p class="cm-note" id="al-msg" style="margin:0"></p>'+
+    '</form>'+rows+
+    '<p class="cm-note">هشدار وقتی فعال می‌شود که قیمت از سطح انتخابی در جهت انتخابی <b>عبور</b> کند؛ بعد خودش خاموش می‌شود تا تکرار نشود و با «دوباره فعال کن» از قیمت فعلی دوباره مسلح می‌شود. قیمت‌ها هر ۸ ثانیه تازه می‌شوند.</p>'+
+    '<p class="cm-note"><b>محدودیت مهم:</b> نوتیفیکیشن فقط وقتی می‌رسد که سایت یا برنامهٔ نصب‌شده باز باشد (حتی در پس‌زمینهٔ مرورگر). اگر برنامه کاملاً بسته شود، مرورگر بدون سرور نمی‌تواند پیام بفرستد؛ برای اطمینان بیشتر، برنامه را نصب‌شده و باز نگه دار.</p>';
+  var cond="up";
+  function setCond(c){
+    cond=c;
+    $("al-cond-up").classList.toggle("on",c==="up");
+    $("al-cond-up").setAttribute("aria-pressed",String(c==="up"));
+    $("al-cond-down").classList.toggle("on",c==="down");
+    $("al-cond-down").setAttribute("aria-pressed",String(c==="down"));
+  }
+  $("al-cond-up").addEventListener("click",function(){setCond("up");});
+  $("al-cond-down").addEventListener("click",function(){setCond("down");});
+  /* sensible default direction from the typed price vs current price */
+  $("al-price").addEventListener("input",function(){
+    var v=Number(this.value);
+    if(cur!=null&&v>0&&v!==cur)setCond(v>cur?"up":"down");
+  });
+  $("al-form").addEventListener("submit",function(e){
+    e.preventDefault();
+    var v=Number($("al-price").value),msg=$("al-msg");
+    if(!(v>0)){msg.innerHTML='<span class="red" style="font-weight:900">قیمت هشدار را درست وارد کن.</span>';return;}
+    var made=addPriceAlert(chart.symbol,v,cond,$("al-note").value.trim());
+    if(!made){
+      msg.innerHTML='<span class="gold" style="font-weight:900">همین هشدار از قبل هست.</span>';
+      return;
+    }
+    renderAlertsMenu();
+    var m2=$("al-msg");
+    if(m2)m2.innerHTML='<span style="color:#4ade80;font-weight:900">هشدار ساخته شد؛ وقتی قیمت '+(cond==="up"?"به بالا از ":"به پایین از ")+
+      '<span dir="ltr" class="num">'+fmt(v,a.decimals)+'</span> عبور کند خبرت می‌کنم.</span>';
+  });
+  var nb=$("al-notif-btn");
+  if(nb)nb.addEventListener("click",function(){
+    Notification.requestPermission().then(function(){
+      renderAlertsMenu();
+      if(Notification.permission==="granted")
+        fireAlertNotification("هشدارهای قیمت فعال شد",
+          "از این به بعد وقتی قیمت به سطح هشدارت برسد، همین‌جا روی گوشی خبرت می‌کنم.",
+          "price-alerts-enabled");
+    }).catch(function(){renderAlertsMenu();});
+  });
+  var hb=$("al-hype-btn");
+  if(hb)hb.addEventListener("click",function(){
+    var n=addHypePlanAlerts();
+    renderAlertsMenu();
+    var m2=$("al-msg");
+    if(m2&&n)m2.innerHTML='<span style="color:#4ade80;font-weight:900">'+faNum(n)+' هشدار پلن HYPE ساخته شد.</span>';
+  });
+  box.querySelectorAll("[data-al-toggle]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var id=b.getAttribute("data-al-toggle");
+      var al=priceAlerts.filter(function(x){return String(x.id)===id;})[0];
+      if(!al)return;
+      al.enabled=!al.enabled;
+      if(al.enabled){
+        var qq=state.quotes[al.symbol];
+        al.lastPrice=qq&&qq.price!=null?qq.price:null;
+        al.triggeredAt=null;
+      }
+      savePriceAlerts();renderAlertsMenu();
+    });
+  });
+  box.querySelectorAll("[data-al-del]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var id=b.getAttribute("data-al-del");
+      priceAlerts=priceAlerts.filter(function(x){return String(x.id)!==id;});
+      savePriceAlerts();renderAlertsMenu();
+    });
+  });
+}
 function bindChartMenus(){
   [["sessions","menu-sessions-btn"],["positions","menu-positions-btn"],
    ["indicators","menu-indicators-btn"],["algo","menu-algo-btn"],
    ["levels","menu-levels-btn"],["learn","menu-learn-btn"],
-   ["settings","menu-settings-btn"]].forEach(function(pair){
+   ["settings","menu-settings-btn"],["alerts","menu-alerts-btn"]].forEach(function(pair){
     var btn=$(pair[1]);
     if(btn)btn.addEventListener("click",function(){openChartMenu(pair[0]);});
   });
@@ -6267,6 +6668,7 @@ function bindChartMenus(){
     if(chartMenuPopGuard){chartMenuPopGuard=false;return;}
     if(chartMenuOpen)closeChartMenus(true);
   });
+  syncAlertBadge();
   renderSessionsMenu();renderPositionsMenu();renderIndicatorsMenu();
   renderAlgoMenu();renderLevelsMenu();renderLearnMenu();paintChartMenus();
 }
@@ -6420,6 +6822,12 @@ function renderChartSettings(){
    '<div class="setgroup"><h4>اندیکاتورها</h4><div class="chips2">'+
      IND_ITEMS.map(function(it){return setToggle("indicators",it[0],it[1]);}).join("")+
    '</div><p class="small dim" style="margin:.3rem 0 0">دوره و تنظیم هر اندیکاتور و توضیح مبنای محاسبه‌اش در لیست «اندیکاتورها» بالای خود چارت است؛ همان‌جا «آموزش» مبنای همهٔ بخش‌ها را یکجا دارد.</p></div>'+
+   '<div class="setgroup"><h4>برچسب‌های چارت</h4><div class="chips2">'+
+     [["small","برچسب کوچک (پیش‌فرض)"],["medium","برچسب متوسط"],["off","بدون برچسب"]].map(function(p){
+       var on=(st.annoLabelSize||"small")===p[0];
+       return '<button type="button" data-setannolabel="'+p[0]+'" aria-pressed="'+on+'" class="'+(on?"on":"")+'">'+(on?"\u2713 ":"")+p[1]+'</button>';
+     }).join("")+
+   '</div><p class="small dim" style="margin:.3rem 0 0">برچسب‌ها کوتاه‌اند (SSL، OB، PDH…) و کنار لبهٔ خط یا ناحیه می‌نشینند تا کندل‌ها دیده شوند؛ توضیح کامل فارسی با زدن روی همان خط یا ناحیه باز می‌شود.</p></div>'+
    '<div class="setgroup"><h4>رسم و حساسیت</h4><div class="chips2">'+
      setToggle("root","magnet","آهن‌ربا (چسبیدن به کندل و سطوح مهم)")+
      [[2,"حساسیت سوئینگ: زیاد"],[3,"حساسیت سوئینگ: معمولی"],[5,"حساسیت سوئینگ: کم"]].map(function(p){
@@ -6440,6 +6848,12 @@ function renderChartSettings(){
   box.querySelectorAll("[data-setsens]").forEach(function(b){b.addEventListener("click",function(){
     chart.settings.sensitivity=Number(b.getAttribute("data-setsens"));
     saveSettings();renderChartSettings();if(typeof syncChartControls==="function")syncChartControls();
+    if(chart.mode==="own")drawChart();
+  });});
+  box.querySelectorAll("[data-setannolabel]").forEach(function(b){b.addEventListener("click",function(){
+    chart.settings.annoLabelSize=b.getAttribute("data-setannolabel");
+    saveSettings();renderChartSettings();
+    if(typeof renderSettingsMenu==="function")renderSettingsMenu();
     if(chart.mode==="own")drawChart();
   });});
   $("settings-reset").addEventListener("click",function(){
@@ -6702,7 +7116,7 @@ function showFeatureInfo(hit){
   var use=(g&&g.trade)||(info&&info.use);
   if(use)html+="<p><b>کاربرد در معامله:</b> "+esc(use)+"</p>";
   if(info&&info.caution)html+="<p><b>احتیاط:</b> "+esc(info.caution)+"</p>";
-  box.innerHTML=html;box.hidden=false;box.scrollTop=0;
+  box.innerHTML=html;box.hidden=false;box.scrollTop=0;box.dataset.plan="";syncPlanInfoBtn();
   $("feature-close").addEventListener("click",function(){box.hidden=true;});
 }
 function hideFeatureInfo(){var box=$("chart-info");if(box)box.hidden=true;}
@@ -6736,6 +7150,99 @@ function syncChartTypeUi(){
     lb.setAttribute("aria-pressed",String(!!chart.settings.logScale));
   }
 }
+/* ---- rotate chart to landscape fullscreen ----
+   Native path: element fullscreen + screen.orientation.lock("landscape")
+   (Android Chrome / installed PWA). Fallback: CSS-rotated chart filling
+   the sideways screen (iOS Safari, in-app webviews). Tap again = portrait. */
+var chartRotated=false,rotateNative=false;
+function setRotateUi(on){
+  var b=$("rotatebtn");if(!b)return;
+  b.classList.toggle("on",on);
+  b.setAttribute("aria-pressed",String(on));
+  b.setAttribute("aria-label",on?"بازگشت به حالت عمودی":"چرخش افقی چارت");
+  b.title=on?"عمودی کردن چارت":"افقی کردن چارت";
+}
+function syncFsBtn(on){
+  var b=$("fsbtn");if(!b)return;
+  b.setAttribute("aria-label",on?"خروج از تمام‌صفحه":"تمام‌صفحه چارت");
+  b.setAttribute("aria-pressed",String(on));
+  b.title=on?"خروج از تمام‌صفحه":"تمام‌صفحه";
+}
+async function enterRotate(){
+  var wrap=$("chartwrap");
+  chartRotated=true;setRotateUi(true);
+  document.body.style.overflow="hidden";
+  try{
+    if(!wrap.requestFullscreen||!screen.orientation||!screen.orientation.lock)
+      throw new Error("orientation lock unsupported");
+    await wrap.requestFullscreen();
+    await screen.orientation.lock("landscape");
+    rotateNative=true;
+    wrap.classList.add("fs");syncFsBtn(true);
+  }catch(err){
+    rotateNative=false;
+    if(document.fullscreenElement&&document.exitFullscreen){
+      try{await document.exitFullscreen();}catch(e2){}
+    }
+    if(chartRotated)wrap.classList.add("rotated");
+  }
+  [60,350].forEach(function(ms){setTimeout(resizeChart,ms);});
+}
+function exitRotate(){
+  if(!chartRotated)return;
+  chartRotated=false;
+  var wrap=$("chartwrap");
+  wrap.classList.remove("rotated");
+  if(rotateNative){
+    rotateNative=false;
+    try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(err){}
+    if(document.fullscreenElement&&document.exitFullscreen){
+      var pr=document.exitFullscreen();if(pr&&pr.catch)pr.catch(function(){});
+    }
+    wrap.classList.remove("fs");syncFsBtn(false);
+  }
+  document.body.style.overflow="";
+  setRotateUi(false);
+  [60,350].forEach(function(ms){setTimeout(resizeChart,ms);});
+}
+/* ---- HYPE plan explanation panel (inside the chart, info icon) ---- */
+function syncPlanInfoBtn(){
+  var b=$("planinfo-btn"),box=$("chart-info");if(!b)return;
+  var on=!!(box&&!box.hidden&&box.dataset.plan==="hype");
+  b.classList.toggle("on",on);
+  b.setAttribute("aria-pressed",String(on));
+}
+function hideHypePlan(){
+  var box=$("chart-info");
+  if(box&&box.dataset.plan==="hype"){box.hidden=true;box.dataset.plan="";}
+  syncPlanInfoBtn();
+}
+function showHypePlan(){
+  var box=$("chart-info");if(!box)return;
+  box.innerHTML=
+    '<div class="ci-head"><span class="ci-title">پلن HYPE — سقف ضعیف، پولبک یا شکست</span>'+
+    '<button type="button" class="ci-close" id="hype-plan-close" aria-label="بستن توضیح پلن">بستن</button></div>'+
+    '<p class="dim" style="margin-top:0">مبنا: قیمت <span dir="ltr" class="num">72.2</span> در ۱ ژانویهٔ ۲۰۲۷، از چارت ۴ ساعته و روزانه. سطح‌ها روی چارت رسم شده‌اند و مثل هر رسم دیگری قابل جابه‌جایی، ویرایش و حذف‌اند.</p>'+
+    '<p><b>وضعیت:</b> بعد از جاروی کف تا حدود <span dir="ltr" class="num">60.8</span> قیمت سریع برگشت و <span dir="ltr">CHoCH</span> صعودی بالای <span dir="ltr" class="num">69.5</span> داد؛ جهت کوتاه‌مدت و روزانه هر دو صعودی‌اند، اما قیمت دقیقاً زیر سقف ضعیف <span dir="ltr" class="num">72.6</span> است و نقدینگی بالای آن جمع شده.</p>'+
+    '<p><b style="color:#4ade80">سناریوی شکست:</b> بستن کندل ۴ ساعته بالای <span dir="ltr" class="num">72.6</span> راه را تا هدف اول <span dir="ltr" class="num">75</span> و بعد <span dir="ltr" class="num">77–80</span> باز می‌کند.</p>'+
+    '<p><b style="color:#4ade80">سناریوی پولبک (ورود تمیزتر):</b> برگشت به ناحیهٔ سبز <span dir="ltr" class="num">69.5–70.5</span> با نشانهٔ برگشت؛ حد ضرر زیر <span dir="ltr" class="num">68.5</span>. خرید دقیقاً زیر سقف ضعیف تعقیبی است.</p>'+
+    '<p><b style="color:#60a5fa">ناحیهٔ تقاضای بزرگ:</b> <span dir="ltr" class="num">60.5–65.5</span>؛ اگر اصلاح عمیق‌تر شد، واکنش قیمت آن‌جا مهم است.</p>'+
+    '<p><b style="color:#f87171">ابطال:</b> بستن ۴ ساعته زیر <span dir="ltr" class="num">67</span> ساختار کوتاه‌مدت را خراب می‌کند. ردشدن از <span dir="ltr" class="num">72.6</span> و برگشت زیر <span dir="ltr" class="num">70.5</span> یعنی اصلاح تا <span dir="ltr" class="num">68</span> و بعد ناحیهٔ تقاضا محتمل است.</p>'+
+    (hypePlanAlertsMissing().length
+      ?'<p style="margin:.6rem 0 0"><button type="button" class="al-hype" id="hype-plan-alerts" aria-label="افزودن هشدارهای قیمت پلن HYPE" style="margin:0">🔔 افزودن هشدارهای این پلن: ‏72.6 بالا · 70.5 پایین · 67 پایین</button></p>'
+      :'<p class="dim" style="margin:.6rem 0 0">🔔 هشدارهای این پلن ساخته شده‌اند؛ از دکمهٔ «هشدارها» بالای چارت می‌توانی خاموش یا حذفشان کنی.</p>')+
+    '<p class="dim" style="margin-bottom:0">پرپچوال نوسان بالایی دارد؛ حجم را کم نگه دار و حد ضرر مشخص داشته باش. این توضیح آموزشی است، سیگنال قطعی خرید یا فروش نیست.</p>';
+  box.dataset.plan="hype";
+  box.hidden=false;box.scrollTop=0;
+  syncPlanInfoBtn();
+  $("hype-plan-close").addEventListener("click",hideHypePlan);
+  var hab=$("hype-plan-alerts");
+  if(hab)hab.addEventListener("click",function(){
+    addHypePlanAlerts();
+    showHypePlan();
+    alertToast("<b>🔔 هشدارهای پلن HYPE ساخته شد.</b><br>برای آمدن نوتیفیکیشن روی گوشی، از دکمهٔ «هشدارها» بالای چارت، نوتیفیکیشن را فعال کن.");
+  });
+}
 function bindChart(){
   var cv=$("chartcv");
   /* the settings dialog is position:fixed; move it to <body> so the tab
@@ -6760,7 +7267,15 @@ function bindChart(){
     chart.selectedId=null;
     saveDrawings();drawChart();renderEditBar();renderDrawList();renderChartNote();
   });
-  function pos(e){var rect=cv.getBoundingClientRect();return{x:e.clientX-rect.left,y:e.clientY-rect.top};}
+  function pos(e){
+    var rect=cv.getBoundingClientRect();
+    if($("chartwrap").classList.contains("rotated")){
+      /* inverse of rotate(90deg): screen offset -> chart-local offset */
+      var cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
+      return{x:plot.w/2+(e.clientY-cy),y:plot.h/2-(e.clientX-cx)};
+    }
+    return{x:e.clientX-rect.left,y:e.clientY-rect.top};
+  }
   function plotW(){return plot.w-plot.axisW;}
   function plotH(){return mainPlotH();}
   function startPan(p){
@@ -7165,6 +7680,7 @@ function bindChart(){
   $("tfselect").innerHTML=TFS.map(function(t){return '<option value="'+t[0]+'"'+(t[0]===chart.tf?" selected":"")+'>'+t[0]+'</option>';}).join("");
   $("tfselect").addEventListener("change",function(){chart.tf=$("tfselect").value;loadCandles();renderTvTf();});
   $("fsbtn").addEventListener("click",function(){
+    if(chartRotated){exitRotate();return;}
     var wrap=$("chartwrap"),on=wrap.classList.toggle("fs");
     document.body.style.overflow=on?"hidden":"";
     $("fsbtn").setAttribute("aria-label",on?"خروج از تمام‌صفحه":"تمام‌صفحه چارت");
@@ -7173,6 +7689,7 @@ function bindChart(){
     setTimeout(resizeChart,60);
   });
   document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&chartRotated){exitRotate();return;}
     if(e.key==="Escape"&&$("chartwrap").classList.contains("fs")){
       $("chartwrap").classList.remove("fs");document.body.style.overflow="";
       $("fsbtn").setAttribute("aria-label","تمام‌صفحه چارت");
@@ -7182,6 +7699,24 @@ function bindChart(){
     }
   });
   window.addEventListener("resize",function(){if(state.tab==="chart"&&chart.mode==="own")resizeChart();});
+  $("rotatebtn").addEventListener("click",function(){
+    if(chartRotated)exitRotate();else enterRotate();
+  });
+  document.addEventListener("fullscreenchange",function(){
+    /* user left native fullscreen by gesture: drop back to portrait state */
+    if(chartRotated&&rotateNative&&!document.fullscreenElement){
+      chartRotated=false;rotateNative=false;
+      try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(err){}
+      $("chartwrap").classList.remove("fs");document.body.style.overflow="";
+      syncFsBtn(false);setRotateUi(false);
+      [60,350].forEach(function(ms){setTimeout(resizeChart,ms);});
+    }
+  });
+  $("planinfo-btn").addEventListener("click",function(){
+    var box=$("chart-info");
+    if(box&&!box.hidden&&box.dataset.plan==="hype")hideHypePlan();
+    else showHypePlan();
+  });
   $("mode-own").addEventListener("click",function(){setChartMode("own");});
   $("mode-tv").addEventListener("click",function(){setChartMode("tv");});
   $("pos-long").addEventListener("click",function(){pickTool("long");});
